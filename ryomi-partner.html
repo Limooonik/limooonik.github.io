@@ -1,1 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryomi Partner Program</title>
+  <meta name="description" content="Official Ryomi iOS animated widgets Partner Program — earn 20% to 40% commission paid in USDT.">
+  <meta name="theme-color" content="#0B0C10">
+  <link rel="icon" type="image/jpeg" href="RyomiIcon.jpg">
+  <style>
+    :root {
+      --bg: #0B0C10;
+      --bg-elevated: #12151C;
+      --bg-card: #161A23;
+      --bg-card-hover: #1B202B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F2F4F8;
+      --text-secondary: #9BA3B5;
+      --text-muted: #6E768A;
+      --accent: #7DA6FF;
+      --accent-soft: rgba(125, 166, 255, 0.12);
+      --warn-bg: rgba(245, 166, 35, 0.09);
+      --warn-border: rgba(245, 166, 35, 0.42);
+      --warn-text: #FFD27D;
+      --btn-primary-bg: #F2F4F8;
+      --btn-primary-text: #0B0C10;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 820px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(125, 166, 255, 0.11), transparent 70%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 12, 16, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-globe {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .lang-chevron {
+      position: absolute;
+      right: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 30px 7px 32px;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-select:hover,
+    .lang-select:focus {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .lang-select option {
+      background: #161A23;
+      color: #F2F4F8;
+    }
+
+    /* Main container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 20px 0 42px;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 22px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none !important;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .prose p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-size: 15.5px;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .highlight-note {
+      background: var(--accent-soft);
+      border: 1px solid rgba(125, 166, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text) !important;
+      font-weight: 500;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
+    }
+
+    .rate-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bullet-list strong {
+      color: var(--text);
+    }
+
+    /* Terms */
+    .terms-intro {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+
+    .terms-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .term-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .term-card h3 {
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .term-card p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+
+    .term-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .term-card ul {
+      list-style: disc;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .term-card li {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .term-card strong {
+      color: var(--text);
+    }
+
+    .term-card.important {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+    }
+
+    .term-card.important h3 {
+      color: var(--warn-text);
+    }
+
+    .term-card.important p,
+    .term-card.important li {
+      color: #EAECEF;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      padding: 0 20px 16px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Apply block */
+    .apply-box {
+      background: linear-gradient(180deg, rgba(125, 166, 255, 0.08), rgba(22, 26, 35, 0.95));
+      border: 1px solid rgba(125, 166, 255, 0.25);
+    }
+
+    .apply-steps {
+      list-style: none;
+      counter-reset: apply-step;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .apply-steps li {
+      counter-increment: apply-step;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .apply-steps li::before {
+      content: counter(apply-step);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .apply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 14.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .email-pill:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .copy-tag {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 28px 14px 56px;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+
+      .term-card {
+        padding: 15px 14px;
+      }
+
+      .btn, .email-pill {
+        width: 100%;
+        justify-content: center;
+      }
+
+      th, td {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="RyomiIcon.jpg" alt="Ryomi">
+        <span>Ryomi</span>
+      </div>
+      <div class="lang-wrap">
+        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="zh">简体中文</option>
+        </select>
+        <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Block 1: Hero -->
+    <section class="hero">
+      <img class="app-icon" src="RyomiIcon.jpg" alt="Ryomi App Icon">
+      <h1 id="heroTitle"></h1>
+      <div class="hero-actions">
+        <a href="#apply" class="btn btn-primary" id="heroApplyBtn"></a>
+        <a href="https://apps.apple.com/app/id6841514104" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroAppStoreBtn"></a>
+      </div>
+    </section>
+
+    <!-- Block 2: How It Works -->
+    <section class="section">
+      <h2 id="howTitle"></h2>
+      <div class="prose" id="howBody"></div>
+    </section>
+
+    <!-- Block 3: Commission Scale -->
+    <section class="section">
+      <h2 id="tiersTitle"></h2>
+      <div class="prose">
+        <p id="tiersIntro"></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thVolume"></th>
+              <th id="thRate"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>$0 – $99.99</td>
+              <td><span class="rate-badge">20%</span></td>
+            </tr>
+            <tr>
+              <td>$100 – $999.99</td>
+              <td><span class="rate-badge">30%</span></td>
+            </tr>
+            <tr>
+              <td>$1,000+</td>
+              <td><span class="rate-badge">40%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bullet-list" id="tiersNotes"></ul>
+    </section>
+
+    <!-- Block 4: Official Terms -->
+    <section class="section" id="terms">
+      <h2 id="termsTitle"></h2>
+      <p class="terms-intro" id="termsIntro"></p>
+      <div class="terms-list" id="termsList"></div>
+    </section>
+
+    <!-- Block 5: FAQ -->
+    <section class="section" id="faq">
+      <h2 id="faqTitle"></h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- Block 6: Apply -->
+    <section class="section apply-box" id="apply">
+      <h2 id="applyTitle"></h2>
+      <div class="prose">
+        <p id="applyIntro"></p>
+      </div>
+      <ol class="apply-steps" id="applySteps"></ol>
+      <div class="apply-actions">
+        <a id="applyMailBtn" class="btn btn-primary" href="#"></a>
+        <button type="button" id="copyEmailBtn" class="email-pill">
+          <span>nicklimoapps@gmail.com</span>
+          <span class="copy-tag" id="copyEmailLabel"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="footerCopy"></div>
+    <div class="footer-links">
+      <a href="https://apps.apple.com/app/id6841514104" target="_blank" rel="noopener noreferrer">App Store</a>
+      <a href="mailto:nicklimoapps@gmail.com">nicklimoapps@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      email: "nicklimoapps@gmail.com",
+      appStoreUrl: "https://apps.apple.com/app/id6841514104",
+      defaultLang: "en",
+      storageKey: "ryomi_partner_lang"
+    };
+
+    const I18N = {
+      en: {
+        pageTitle: "Ryomi Partner Program",
+        heroTitle: "Ryomi Partner Program",
+        heroApplyBtn: "Apply Now",
+        heroAppStoreBtn: "Download Ryomi on the App Store",
+        howTitle: "How It Works",
+        howParagraphs: [
+          "Send a free-form application email to <strong>nicklimoapps@gmail.com</strong>. Make sure to include your name, your USDT wallet address with the exact network name (where payouts will be sent), and confirmation that you accept the program terms.",
+          { highlight: true, html: "This email address will serve as the sole method of identifying you." },
+          "In a reply email, you will receive a promo code for <strong>30 days of free access</strong> to the Ryomi app. This promo code is unique and can only be redeemed once on one device (one Apple ID).",
+          "You will also receive your own unique partner promo code to share. This partner promo code gives a <strong>30% discount</strong> on the <strong>Pick Any 3 Animations</strong> pack (valid for both pack slots).",
+          "You choose how to share your partner promo code: posts, Reels, Shorts, recommending it to friends, or any other method.",
+          "Along with your code, you will receive a unique private link to track your partner promo code in real time. Online in your browser, you will see how many times your code was used, the buyer's country, refunds, estimated earnings, the unique purchase number (the last digits of the Apple transaction ID), and your payout history.",
+          "All transactions are verified through Apple's system and recorded on the server. Do not attempt to fake or manipulate purchases — forged requests are automatically rejected, and all refunds are also tracked by the system and automatically deducted from calculations."
+        ],
+        tiersTitle: "Commission Rates",
+        tiersIntro: "Commission is calculated from a fixed net base of <strong>$5.00 USD</strong> per sold copy of the Pick 3 pack using a partner code (this base already accounts for App Store fees, regional VAT/taxes, and currency exchange differences so calculations stay simple and predictable).",
+        thVolume: "Net Volume per Period",
+        thRate: "Your Rate",
+        tiersNotes: [
+          "<strong>How tier progression works:</strong> the achieved rate applies to your entire net volume for the current period. If a refund during the period or the 60-day hold drops your volume below a threshold, your rate is automatically recalculated based on actual volume.",
+          "<strong>Large creators and agencies:</strong> if you have a large audience and plan to drive high traffic volume, email <strong>nicklimoapps@gmail.com</strong> to arrange custom terms."
+        ],
+        termsTitle: "Official Partner Program Terms",
+        termsIntro: "By submitting an application and using an issued partner code, you agree to the following terms:",
+        terms: [
+          {
+            title: "1. Eligible Purchases",
+            body: [
+              "Commission is earned <strong>only</strong> on paid purchases of the “Pick Any 3 Animations” pack made with an applied partner code (both pack slots). Individual animations, “Unlock All Forever”, and the 30-day pass are not eligible for partner commission."
+            ]
+          },
+          {
+            title: "2. Promo Code and Sales Tracking",
+            body: [
+              "A partner code is a continuous string with no hyphens and is <strong>case-sensitive</strong>. A sale is credited only upon actual payment through the App Store with cryptographic verification of the Apple transaction. For transparency, your dashboard displays the date, buyer country, and the last digits of the Apple Transaction ID."
+            ]
+          },
+          {
+            title: "3. Fixed Net Base and Price Changes",
+            body: [
+              "Commission is calculated in USD using a fixed net base per sale (currently <strong>$5.00 USD</strong>), which accounts for Apple's fee, regional taxes/VAT, and currency fluctuations. The developer reserves the right to change App Store prices and the net base. Any changes apply <strong>only to new sales</strong> and never retroactively alter previously recorded sales."
+            ]
+          },
+          {
+            title: "4. Billing Period and New Partner Rule",
+            body: [
+              "The billing period follows the calendar month (from the 1st to the last day of the month, UTC) and aligns with Apple's financial reporting."
+            ],
+            list: [
+              "<strong>New partner rule:</strong> if your code is created with <strong>14 days or fewer</strong> remaining in the current month, those initial days are automatically merged with the following full calendar month into a single first billing period.",
+              "After each period ends, the tier progress counter resets for the next period."
+            ]
+          },
+          {
+            title: "5. 60-Day Hold Period and Refunds",
+            body: [
+              "All sales are subject to a mandatory <strong>60-calendar-day hold</strong> after the end of the billing period. This aligns with Apple's payout schedule and protects against App Store refunds."
+            ],
+            list: [
+              "When a purchase is refunded or revoked (REFUND / REVOKE), the sale is automatically voided and your final tier rate and payout amount are recalculated.",
+              "In the rare event that a refund or bank chargeback occurs after a period is closed, the corresponding commission amount is deducted from your future balance."
+            ]
+          },
+          {
+            title: "6. USDT Payouts, Threshold, and Network Fees",
+            list: [
+              "Payouts are sent manually in <strong>USDT</strong> to the wallet address and network you provide.",
+              "The program minimum payout threshold is <strong>$0</strong> — any amount exceeding the selected network fee and exchange technical withdrawal minimum is paid out. Smaller balances do not expire and automatically roll over to the next period.",
+              "<strong>Crypto exchange / network transfer fees are deducted from the payout amount.</strong> To minimize transfer costs, we recommend using low-fee networks (such as BEP20, TON, Arbitrum, etc.).",
+              "Your active payout details are always visible in your personal dashboard. You are solely responsible for providing the accurate address and network — funds sent to a wrong address or network cannot be recovered or reimbursed."
+            ]
+          },
+          {
+            important: true,
+            title: "7. IMPORTANT: Single Email Rule (Account Security)",
+            body: [
+              "The <strong>email address from which you submit your application and to which your promo code is issued</strong> is your sole official identifier in the program."
+            ],
+            list: [
+              "All correspondence, confirmations, and requests (including changing your USDT wallet) are accepted <strong>strictly from this email address</strong>.",
+              "Requests sent from any other email address are not processed and will be rejected.",
+              "Maintaining access to your email account is entirely your responsibility. If you lose access to your email, transferring your balance or account to another address is not possible; contacting us from a new email is treated as registering a new independent partner."
+            ]
+          },
+          {
+            title: "8. Anti-Fraud Policy",
+            body: [
+              "Spam, misleading advertising, impersonating an official representative of Ryomi or Apple, and artificial purchase inflation (including colluding to make purchases and subsequently request refunds) are strictly prohibited. If an abnormally high refund rate or signs of fraud are detected, the developer may pause the code, hold payouts pending review, and void fraudulent earnings."
+            ]
+          },
+          {
+            title: "9. Taxes and Independent Status",
+            body: [
+              "You participate in the program as an independent party (not an employee or agent) and are solely responsible for reporting income and paying any applicable taxes under the laws of your country."
+            ]
+          },
+          {
+            title: "10. Updates and Termination",
+            body: [
+              "The developer may update these terms (the current version is always published on this page) and may pause or terminate participation. All legitimately earned funds that have passed the 60-day hold and are not tied to violations will be paid out under the rules active at the time of the sales."
+            ]
+          }
+        ],
+        faqTitle: "Frequently Asked Questions",
+        faqs: [
+          {
+            q: "Why is the net base $5.00 if the user pays $6.99?",
+            a: "From $6.99, Apple deducts local VAT/sales taxes (up to 20–25% depending on the country) and the App Store commission. A fixed $5.00 net base keeps calculations simple and uniform across all countries."
+          },
+          {
+            q: "Do I need a login and password for my personal dashboard?",
+            a: "No. You receive a long private link with no login required. Keep this link confidential."
+          },
+          {
+            q: "Where can I check where my payouts will be sent?",
+            a: "Your registered email, USDT wallet address, and network are always displayed at the bottom of your personal dashboard."
+          },
+          {
+            q: "When will I receive my first payout?",
+            a: "60 days after the end of your billing month, as soon as your payable balance covers the selected network fee and exchange technical minimum."
+          },
+          {
+            q: "Can I change my USDT wallet?",
+            a: "Yes, by emailing strictly from your registered email address before the payout is sent."
+          }
+        ],
+        applyTitle: "How to Apply",
+        applyIntro: "Send a free-form email to <strong>nicklimoapps@gmail.com</strong> and include:",
+        applySteps: [
+          "Your name (or nickname)",
+          "Your USDT wallet address + exact network name (e.g., TRC20 / BEP20 / TON / Arbitrum)",
+          "Confirmation: “I have read and accept the Ryomi Partner Program Terms.”"
+        ],
+        applyMailBtn: "Send Application Email",
+        copyLabel: "Copy",
+        copiedLabel: "Copied",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Hi,\n\nI would like to join the Ryomi Partner Program.\n\n1. Name: \n2. USDT wallet address & exact network (e.g. TRC20 / BEP20 / TON / Arbitrum): \n3. I have read and accept the Ryomi Partner Program Terms.\n",
+        footerCopy: "© Ryomi. All rights reserved."
+      },
+
+      de: {
+        pageTitle: "Ryomi Partnerprogramm",
+        heroTitle: "Ryomi Partnerprogramm",
+        heroApplyBtn: "Jetzt bewerben",
+        heroAppStoreBtn: "Ryomi im App Store laden",
+        howTitle: "So funktioniert es",
+        howParagraphs: [
+          "Sende eine formlose Bewerbungs-E-Mail an <strong>nicklimoapps@gmail.com</strong>. Vergiss nicht, deinen Namen, deine USDT-Wallet-Adresse mit genauem Netzwerknamen (für die Auszahlungen) sowie die Bestätigung anzugeben, dass du die Programmbedingungen akzeptierst.",
+          { highlight: true, html: "Diese E-Mail-Adresse dient als einzige Methode zu deiner Identifikation." },
+          "In der Antwort-E-Mail erhältst du einen Promo-Code für <strong>30 Tage kostenlose Nutzung</strong> der Ryomi-App. Dieser Code ist einmalig und kann nur einmal auf einem Gerät (einer Apple-ID) eingelöst werden.",
+          "Außerdem erhältst du deinen persönlichen, einzigartigen Partner-Promo-Code zum Teilen. Dieser Partner-Code gewährt <strong>30 % Rabatt</strong> auf das Paket <strong>„Pick Any 3 Animations“</strong> (gilt für beide Paket-Slots).",
+          "Wie du den Partner-Code verbreitest, entscheidest du selbst: Posts, Reels, Shorts, Empfehlungen an Freunde oder beliebige andere Wege.",
+          "Zusammen mit dem Code erhältst du einen einzigartigen privaten Link, um die Aktivität deines Partner-Codes live zu verfolgen. Online im Browser siehst du, wie oft dein Code genutzt wurde, aus welchem Land der Kauf stammt, Rückerstattungen, den geschätzten Betrag, die eindeutige Kaufnummer (die letzten Ziffern der Apple-Transaktions-ID) sowie deine Auszahlungshistorie.",
+          "Alle Transaktionen werden über das Apple-System verifiziert und auf dem Server gespeichert. Versuche nicht, Käufe zu manipulieren — gefälschte Anfragen werden automatisch abgelehnt, und alle Rückerstattungen werden ebenfalls vom System erfasst und automatisch abgezogen."
+        ],
+        tiersTitle: "Provisionsstufen",
+        tiersIntro: "Die Provision wird auf Basis eines festen Nettobetrags von <strong>5,00 USD</strong> pro verkauftem Pick-3-Paket mit Partner-Code berechnet (dieser Betrag berücksichtigt bereits App-Store-Gebühren, regionale MwSt./Steuern und Wechselkursschwankungen für eine einfache und planbare Abrechnung).",
+        thVolume: "Nettoumsatz pro Zeitraum",
+        thRate: "Dein Satz",
+        tiersNotes: [
+          "<strong>So steigt dein Satz:</strong> Der erreichte Prozentsatz gilt für deinen gesamten Nettoumsatz des aktuellen Zeitraums. Fällt der Umsatz durch eine Rückerstattung während des Zeitraums oder der 60-tägigen Haltefrist unter eine Schwelle, wird der Satz automatisch anhand des tatsächlichen Umsatzes neu berechnet.",
+          "<strong>Große Creator und Agenturen:</strong> Wenn du eine große Reichweite hast und hohes Verkaufsvolumen planst, schreibe an <strong>nicklimoapps@gmail.com</strong> für individuelle Konditionen."
+        ],
+        termsTitle: "Offizielle Bedingungen des Partnerprogramms",
+        termsIntro: "Mit der Bewerbung und Nutzung eines ausgestellten Partner-Codes erklärst du dich mit folgenden Bedingungen einverstanden:",
+        terms: [
+          {
+            title: "1. Teilnahmeberechtigte Käufe",
+            body: [
+              "Provision wird <strong>ausschließlich</strong> für bezahlte Käufe des Pakets „Pick Any 3 Animations“ mit angewendetem Partner-Code gutgeschrieben (beide Paket-Slots). Einzelne Animationen, „Unlock All Forever“ und der 30-Tage-Pass sind vom Partnerprogramm ausgeschlossen."
+            ]
+          },
+          {
+            title: "2. Promo-Code und Verkaufserfassung",
+            body: [
+              "Der Partner-Code besteht aus einer durchgehenden Zeichenfolge ohne Bindestriche und berücksichtigt <strong>Groß- und Kleinschreibung (case-sensitive)</strong>. Ein Verkauf wird nur bei tatsächlicher Zahlung über den App Store mit kryptografischer Bestätigung der Apple-Transaktion angerechnet. Zur Transparenz werden im Dashboard Datum, Käuferland und die letzten Ziffern der Apple-Transaktions-ID angezeigt."
+            ]
+          },
+          {
+            title: "3. Feste Nettobasis und Preisänderungen",
+            body: [
+              "Die Berechnung erfolgt in USD auf Grundlage einer festen Nettobasis pro Verkauf (derzeit <strong>5,00 USD</strong>), die Apple-Gebühren, lokale Steuern/MwSt. und Währungsschwankungen ausgleicht. Der Entwickler darf App-Store-Preise und Nettobasis anpassen. Änderungen gelten <strong>ausschließlich für neue Verkäufe</strong> und verändern niemals rückwirkend bereits erfasste Verkäufe."
+            ]
+          },
+          {
+            title: "4. Abrechnungszeitraum und Regel für neue Partner",
+            body: [
+              "Der Abrechnungszeitraum entspricht dem Kalendermonat (vom 1. bis zum letzten Tag des Monats, UTC) und orientiert sich an der Finanzabrechnung von Apple."
+            ],
+            list: [
+              "<strong>Regel für Neueinsteiger:</strong> Wird dein Code erstellt, wenn bis zum Monatsende noch <strong>14 Tage oder weniger</strong> verbleiben, werden diese ersten Tage automatisch mit dem darauffolgenden vollen Kalendermonat zu einem ersten Abrechnungszeitraum zusammengefasst.",
+              "Nach Abschluss eines Zeitraums wird der Fortschrittszähler für den nächsten Zeitraum zurückgesetzt."
+            ]
+          },
+          {
+            title: "5. 60-tägige Haltefrist und Rückerstattungen",
+            body: [
+              "Alle Verkäufe unterliegen einer obligatorischen Haltefrist von <strong>60 Kalendertagen</strong> nach Ende des Abrechnungszeitraums, um mit Apple-Auszahlungen synchron zu bleiben und vor App-Store-Rückerstattungen zu schützen."
+            ],
+            list: [
+              "Bei einer Rückerstattung oder Stornierung (REFUND / REVOKE) wird der Verkauf automatisch storniert und der endgültige Provisionssatz sowie der Auszahlungsbetrag werden neu berechnet.",
+              "Sollte im seltenen Ausnahmefall nach Abschluss eines Zeitraums eine Rückerstattung oder Rückbuchung erfolgen, wird die entsprechende Provision vom künftigen Guthaben abgezogen."
+            ]
+          },
+          {
+            title: "6. USDT-Auszahlungen, Mindestbetrag und Netzwerkgebühren",
+            list: [
+              "Auszahlungen erfolgen manuell in <strong>USDT</strong> an die angegebene Wallet-Adresse im angegebenen Netzwerk.",
+              "Der programmseitige Mindestbetrag liegt bei <strong>0 $</strong> — ausgezahlt wird jeder Betrag, der die gewählte Netzwerkgebühr und das technische Auszahlungsminimum der Kryptobörse übersteigt. Kleinere Beträge verfallen nicht und werden automatisch in den nächsten Zeitraum übertragen.",
+              "<strong>Börsen- bzw. Netzwerkgebühren für den USDT-Transfer werden vom Auszahlungsbetrag abgezogen.</strong> Für geringe Gebühren empfehlen wir günstige Netzwerke (z. B. BEP20, TON, Arbitrum usw.).",
+              "Deine hinterlegten Auszahlungsdaten sind jederzeit im persönlichen Dashboard einsehbar. Du trägst die alleinige Verantwortung für die Richtigkeit von Adresse und Netzwerk — falsch gesendete Gelder können nicht wiederhergestellt oder erstattet werden."
+            ]
+          },
+          {
+            important: true,
+            title: "7. WICHTIG: Regel der einzigen E-Mail-Adresse (Kontosicherheit)",
+            body: [
+              "Die <strong>E-Mail-Adresse, von der deine Bewerbung gesendet und an die dein Code ausgegeben wurde</strong>, ist dein einziger offizieller Identifikator im Programm."
+            ],
+            list: [
+              "Die gesamte Kommunikation, Bestätigungen und Anfragen (einschließlich Änderungen der USDT-Wallet) werden <strong>ausschließlich von dieser E-Mail-Adresse</strong> akzeptiert.",
+              "Anfragen von anderen E-Mail-Adressen werden nicht bearbeitet und abgelehnt.",
+              "Die Sicherung des Zugangs zu deinem E-Mail-Postfach liegt allein in deiner Verantwortung. Bei Verlust des Zugangs ist eine Übertragung von Guthaben oder Konto auf eine andere Adresse ausgeschlossen; eine Nachricht von einer neuen E-Mail-Adresse gilt als Registrierung eines neuen, unabhängigen Partners."
+            ]
+          },
+          {
+            title: "8. Schutz vor Missbrauch (Anti-Fraud)",
+            body: [
+              "Spam, irreführende Werbung, das Auftreten als offizieller Vertreter von Ryomi oder Apple sowie künstliche Kaufmanipulation (einschließlich Absprachen zu Käufen mit anschließender Rückerstattung) sind streng untersagt. Bei ungewöhnlich hoher Rückerstattungsquote oder Betrugsverdacht darf der Entwickler den Code pausieren, Auszahlungen zur Prüfung zurückhalten und unrechtmäßige Gutschriften stornieren."
+            ]
+          },
+          {
+            title: "9. Steuern und unabhängiger Status",
+            body: [
+              "Du nimmst als unabhängige Person teil (kein Angestellter oder Handelsvertreter) und bist selbst für die Versteuerung deiner Einkünfte nach den Gesetzen deines Landes verantwortlich."
+            ]
+          },
+          {
+            title: "10. Änderungen und Beendigung",
+            body: [
+              "Der Entwickler kann diese Bedingungen aktualisieren (die aktuelle Fassung ist stets auf dieser Seite abrufbar) sowie die Teilnahme pausieren oder beenden. Alle rechtmäßig verdienten Beträge, die die 60-tägige Haltefrist durchlaufen haben und nicht mit Verstößen zusammenhängen, werden nach den zum Verkaufszeitpunkt geltenden Regeln ausgezahlt."
+            ]
+          }
+        ],
+        faqTitle: "Häufig gestellte Fragen",
+        faqs: [
+          {
+            q: "Warum beträgt die Nettobasis 5,00 $, wenn der Nutzer 6,99 $ zahlt?",
+            a: "Von den 6,99 $ zieht Apple die lokale MwSt./Steuern (je nach Land bis zu 20–25 %) sowie die App-Store-Provision ab. Die feste Basis von 5,00 $ sorgt für eine einfache und einheitliche Berechnung weltweit."
+          },
+          {
+            q: "Brauche ich Login und Passwort für das persönliche Dashboard?",
+            a: "Nein. Du erhältst einen langen privaten Link ohne Anmeldung. Bewahre diesen Link vertraulich auf."
+          },
+          {
+            q: "Wo kann ich prüfen, wohin meine Auszahlungen gehen?",
+            a: "Deine hinterlegte E-Mail-Adresse, USDT-Wallet und das Netzwerk werden immer ganz unten in deinem Dashboard angezeigt."
+          },
+          {
+            q: "Wann erhalte ich meine erste Auszahlung?",
+            a: "60 Tage nach Ende deines Abrechnungsmonats, sobald dein auszahlbares Guthaben die gewählte Netzwerkgebühr und das technische Minimum der Börse deckt."
+          },
+          {
+            q: "Kann ich meine USDT-Wallet ändern?",
+            a: "Ja, indem du vor Versand der Auszahlung ausschließlich von deiner registrierten E-Mail-Adresse schreibst."
+          }
+        ],
+        applyTitle: "So bewirbst du dich",
+        applyIntro: "Sende eine formlose E-Mail an <strong>nicklimoapps@gmail.com</strong> mit folgenden Angaben:",
+        applySteps: [
+          "Dein Name (oder Nickname)",
+          "Deine USDT-Wallet-Adresse + genauer Netzwerkname (z. B. TRC20 / BEP20 / TON / Arbitrum)",
+          "Bestätigung: „Ich habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.“"
+        ],
+        applyMailBtn: "Bewerbung per E-Mail senden",
+        copyLabel: "Kopieren",
+        copiedLabel: "Kopiert",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Hallo,\n\nich möchte am Ryomi Partnerprogramm teilnehmen.\n\n1. Name: \n2. USDT-Wallet-Adresse & genaues Netzwerk (z. B. TRC20 / BEP20 / TON / Arbitrum): \n3. Ich habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.\n",
+        footerCopy: "© Ryomi. Alle Rechte vorbehalten."
+      },
+
+      es: {
+        pageTitle: "Programa de Socios de Ryomi",
+        heroTitle: "Programa de Socios de Ryomi",
+        heroApplyBtn: "Solicitar acceso",
+        heroAppStoreBtn: "Descargar Ryomi en App Store",
+        howTitle: "Cómo funciona",
+        howParagraphs: [
+          "Envía una solicitud en formato libre por correo electrónico a <strong>nicklimoapps@gmail.com</strong>. No olvides indicar tu nombre, tu dirección de billetera USDT con el nombre exacto de la red (donde se enviarán los pagos) y la confirmación de que aceptas las reglas del programa.",
+          { highlight: true, html: "Esta dirección de correo electrónico será el único medio para identificarte." },
+          "En el correo de respuesta recibirás un código promocional para <strong>30 días de uso gratuito</strong> de la app Ryomi. Este código es único y solo puede usarse una vez y en un solo dispositivo (un Apple ID).",
+          "También recibirás tu código promocional de socio único para compartir. Este código otorga un <strong>30 % de descuento</strong> en el paquete <strong>“Pick Any 3 Animations”</strong> (válido para ambos espacios del paquete).",
+          "Tú eliges cómo difundir tu código de socio: publicaciones, Reels, Shorts, recomendaciones a amigos o cualquier otro método.",
+          "Junto con el código recibirás un enlace privado único para seguir la actividad de tu código en tiempo real. En tu navegador verás cuántas veces se usó tu código, desde qué país se realizó la compra, reembolsos, ganancias estimadas, el número único de compra (últimos dígitos de la transacción de Apple) y tu historial de pagos.",
+          "Todas las transacciones se verifican a través del sistema de Apple y se registran en el servidor. No intentes inflar ni falsificar compras: las solicitudes falsas se rechazan automáticamente y todos los reembolsos también se registran y se descuentan automáticamente del cálculo."
+        ],
+        tiersTitle: "Escala de comisiones",
+        tiersIntro: "La comisión se calcula sobre una base neta fija de <strong>$5.00 USD</strong> por cada paquete Pick 3 vendido con código de socio (esta base ya contempla la comisión del App Store, el IVA/impuestos locales de cada país y las diferencias cambiarias para que el cálculo sea siempre simple y predecible).",
+        thVolume: "Volumen neto por período",
+        thRate: "Tu porcentaje",
+        tiersNotes: [
+          "<strong>Cómo sube tu porcentaje:</strong> la tasa alcanzada se aplica a todo tu volumen neto del período actual. Si durante el período o los 60 días de retención ocurre un reembolso y tu volumen baja del umbral, el porcentaje se recalcula automáticamente según el volumen real.",
+          "<strong>Grandes creadores y agencias:</strong> si tienes una gran audiencia y planeas generar un alto volumen de tráfico, escríbenos a <strong>nicklimoapps@gmail.com</strong> para acordar condiciones personalizadas."
+        ],
+        termsTitle: "Términos oficiales del Programa de Socios",
+        termsIntro: "Al enviar tu solicitud y utilizar el código de socio emitido, aceptas las siguientes condiciones:",
+        terms: [
+          {
+            title: "1. Compras elegibles",
+            body: [
+              "La comisión se genera <strong>únicamente</strong> por compras pagadas del paquete “Pick Any 3 Animations” con un código de socio aplicado (ambos espacios del paquete). Las animaciones individuales, “Unlock All Forever” y el pase de 30 días no participan en el programa."
+            ]
+          },
+          {
+            title: "2. Código promocional y registro de ventas",
+            body: [
+              "El código de socio es una cadena continua sin guiones y <strong>distingue entre mayúsculas y minúsculas (case-sensitive)</strong>. Una venta solo se acredita cuando existe un pago real en el App Store con verificación criptográfica de la transacción de Apple. Para mayor transparencia, el panel muestra la fecha, el país del comprador y los últimos dígitos del Apple Transaction ID."
+            ]
+          },
+          {
+            title: "3. Base neta fija y cambios de precio",
+            body: [
+              "El cálculo se realiza en USD según una base neta fija por venta (actualmente <strong>$5.00 USD</strong>) que compensa la comisión de Apple, impuestos/IVA locales y fluctuaciones de divisas. El desarrollador puede modificar los precios del App Store y la base neta. Cualquier cambio se aplica <strong>solo a ventas nuevas</strong> y nunca altera retroactivamente ventas ya registradas."
+            ]
+          },
+          {
+            title: "4. Período de facturación y regla para nuevos socios",
+            body: [
+              "El período de facturación corresponde al mes calendario (del día 1 al último día del mes, UTC) y está alineado con los reportes financieros de Apple."
+            ],
+            list: [
+              "<strong>Regla para nuevos socios:</strong> si tu código se crea cuando quedan <strong>14 días o menos</strong> para finalizar el mes en curso, esos primeros días se combinan automáticamente con el siguiente mes calendario completo en un único primer período.",
+              "Al cerrar cada período, el contador de progreso se reinicia para el período siguiente."
+            ]
+          },
+          {
+            title: "5. Período de retención de 60 días y reembolsos",
+            body: [
+              "Todas las ventas pasan por una retención obligatoria de <strong>60 días calendario</strong> tras el cierre del período de facturación para sincronizarse con los pagos de Apple y proteger contra reembolsos del App Store."
+            ],
+            list: [
+              "Si una compra se reembolsa o revoca (REFUND / REVOKE), la venta se anula automáticamente y se recalculan tu porcentaje final y el monto a pagar.",
+              "En el caso poco frecuente de que llegue un reembolso o contracargo bancario después de cerrado el período, la comisión correspondiente se descuenta de tu saldo futuro."
+            ]
+          },
+          {
+            title: "6. Pagos en USDT, monto mínimo y comisiones de red",
+            list: [
+              "Los pagos se envían manualmente en <strong>USDT</strong> a la dirección de billetera y red indicadas por el socio.",
+              "El mínimo de pago por parte del programa es <strong>$0</strong>: se paga cualquier monto que supere la comisión de la red elegida y el mínimo técnico de retiro del exchange. Si el saldo es menor, no caduca y se transfiere automáticamente al siguiente período.",
+              "<strong>La comisión del exchange / red por la transferencia de USDT se descuenta del monto del pago.</strong> Para reducir costos, recomendamos elegir redes económicas (por ejemplo, BEP20, TON, Arbitrum, etc.).",
+              "Tus datos vigentes siempre son visibles en tu panel personal. El socio es totalmente responsable de la exactitud de la dirección y la red: los fondos enviados a una dirección o red incorrecta no se recuperan ni se reembolsan."
+            ]
+          },
+          {
+            important: true,
+            title: "7. IMPORTANTE: Regla de correo único (Seguridad de la cuenta)",
+            body: [
+              "El <strong>correo electrónico desde el cual enviaste la solicitud y al cual se emitió tu código</strong> es tu único identificador oficial en el programa."
+            ],
+            list: [
+              "Toda comunicación, confirmación o solicitud (incluido el cambio de billetera USDT) se acepta <strong>exclusivamente desde este correo electrónico</strong>.",
+              "Las solicitudes enviadas desde cualquier otro correo no se atienden y serán rechazadas.",
+              "Mantener el acceso a tu correo es total responsabilidad del socio. Si pierdes acceso a tu correo, no es posible transferir el saldo ni la cuenta a otra dirección; escribir desde un correo nuevo se considera un registro de socio nuevo e independiente."
+            ]
+          },
+          {
+            title: "8. Política antifraude",
+            body: [
+              "Están estrictamente prohibidos el spam, la publicidad engañosa, hacerse pasar por representante oficial de Ryomi o Apple y la inflación artificial de compras (incluida la colusión para comprar y luego pedir reembolso). Ante una tasa anormalmente alta de reembolsos o indicios de fraude, el desarrollador puede pausar el código, retener pagos para revisión y anular ganancias fraudulentas."
+            ]
+          },
+          {
+            title: "9. Impuestos y condición independiente",
+            body: [
+              "Participas en el programa como persona independiente (no como empleado ni agente) y eres el único responsable de declarar ingresos y pagar los impuestos aplicables según las leyes de tu país."
+            ]
+          },
+          {
+            title: "10. Modificaciones y terminación",
+            body: [
+              "El desarrollador puede actualizar estos términos (la versión vigente siempre está publicada en esta página), así como pausar o finalizar la participación. Todos los fondos ganados legítimamente que hayan superado los 60 días de retención y no estén vinculados a infracciones se pagarán conforme a las reglas vigentes al momento de las ventas."
+            ]
+          }
+        ],
+        faqTitle: "Preguntas frecuentes",
+        faqs: [
+          {
+            q: "¿Por qué la base neta es de $5.00 si el usuario paga $6.99?",
+            a: "De los $6.99, Apple descuenta el IVA/impuestos locales (hasta 20–25 % según el país) y la comisión del App Store. La base fija de $5.00 mantiene el cálculo simple y uniforme para todos los países."
+          },
+          {
+            q: "¿Necesito usuario y contraseña para mi panel personal?",
+            a: "No. Recibirás un enlace privado largo sin inicio de sesión. Guárdalo de forma confidencial."
+          },
+          {
+            q: "¿Dónde puedo verificar adónde se enviará mi dinero?",
+            a: "Tu correo registrado, billetera USDT y red siempre aparecen en la parte inferior de tu panel personal."
+          },
+          {
+            q: "¿Cuándo recibiré mi primer pago?",
+            a: "60 días después de finalizar tu mes de facturación, en cuanto tu saldo disponible cubra la comisión de la red elegida y el mínimo técnico de transferencia."
+          },
+          {
+            q: "¿Puedo cambiar mi billetera USDT?",
+            a: "Sí, escribiendo estrictamente desde tu correo electrónico registrado antes de que se envíe el pago."
+          }
+        ],
+        applyTitle: "Cómo solicitar acceso",
+        applyIntro: "Envía un correo en formato libre a <strong>nicklimoapps@gmail.com</strong> indicando:",
+        applySteps: [
+          "Tu nombre (o apodo)",
+          "Tu dirección de billetera USDT + nombre exacto de la red (ej.: TRC20 / BEP20 / TON / Arbitrum)",
+          "Confirmación: “He leído y acepto los Términos del Programa de Socios de Ryomi.”"
+        ],
+        applyMailBtn: "Enviar solicitud por correo",
+        copyLabel: "Copiar",
+        copiedLabel: "Copiado",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Hola,\n\nQuiero unirme al Programa de Socios de Ryomi.\n\n1. Nombre: \n2. Dirección de billetera USDT y red exacta (ej.: TRC20 / BEP20 / TON / Arbitrum): \n3. He leído y acepto los Términos del Programa de Socios de Ryomi.\n",
+        footerCopy: "© Ryomi. Todos los derechos reservados."
+      },
+
+      fr: {
+        pageTitle: "Programme Partenaire Ryomi",
+        heroTitle: "Programme Partenaire Ryomi",
+        heroApplyBtn: "Postuler",
+        heroAppStoreBtn: "Télécharger Ryomi sur l’App Store",
+        howTitle: "Comment ça fonctionne",
+        howParagraphs: [
+          "Envoyez votre demande en format libre par e-mail à <strong>nicklimoapps@gmail.com</strong>. N’oubliez pas d’indiquer votre nom, votre adresse de portefeuille USDT avec le nom exact du réseau (pour recevoir vos paiements) ainsi que votre confirmation d’acceptation des règles du programme.",
+          { highlight: true, html: "Cette adresse e-mail sera votre unique moyen d’identification." },
+          "En réponse, vous recevrez un code promo offrant <strong>30 jours d’utilisation gratuite</strong> de l’application Ryomi. Ce code est unique et ne peut être utilisé qu’une seule fois et sur un seul appareil (un seul identifiant Apple).",
+          "Vous recevrez également votre code promo partenaire unique à diffuser. Ce code offre <strong>30 % de réduction</strong> sur le pack <strong>« Pick Any 3 Animations »</strong> (valable sur les deux emplacements du pack).",
+          "Vous choisissez librement comment partager votre code partenaire : publications, Reels, Shorts, recommandations à vos amis ou tout autre moyen.",
+          "Avec votre code, vous recevrez un lien privé unique pour suivre l’activité de votre code en ligne et en temps réel. Dans votre navigateur, vous verrez le nombre d’utilisations, le pays d’achat, les remboursements, le montant estimé, le numéro unique d’achat (les derniers chiffres de la transaction Apple) ainsi que l’historique des paiements.",
+          "Toutes les transactions sont vérifiées par le système Apple et enregistrées sur le serveur. N’essayez pas de gonfler artificiellement les achats : les requêtes falsifiées sont automatiquement rejetées et tous les remboursements sont également pris en compte et automatiquement déduits."
+        ],
+        tiersTitle: "Barème des commissions",
+        tiersIntro: "La commission est calculée sur une base nette fixe de <strong>5,00 USD</strong> par pack Pick 3 vendu avec un code partenaire (cette base tient déjà compte de la commission App Store, de la TVA/taxes locales et des écarts de change afin que le calcul reste simple et prévisible).",
+        thVolume: "Volume net par période",
+        thRate: "Votre taux",
+        tiersNotes: [
+          "<strong>Fonctionnement des paliers :</strong> le taux atteint s’applique à l’ensemble de votre volume net de la période en cours. Si un remboursement pendant la période ou la retenue de 60 jours fait repasser votre volume sous un seuil, le taux est automatiquement recalculé selon le volume réel.",
+          "<strong>Grands créateurs et agences :</strong> si vous disposez d’une large audience et prévoyez un volume important, écrivez à <strong>nicklimoapps@gmail.com</strong> pour convenir de conditions personnalisées."
+        ],
+        termsTitle: "Conditions officielles du Programme Partenaire",
+        termsIntro: "En soumettant votre demande et en utilisant le code partenaire attribué, vous acceptez les conditions suivantes :",
+        terms: [
+          {
+            title: "1. Achats éligibles",
+            body: [
+              "La commission est versée <strong>uniquement</strong> pour les achats payés du pack « Pick Any 3 Animations » effectués avec un code partenaire appliqué (les deux emplacements du pack). Les animations individuelles, « Unlock All Forever » et le pass 30 jours ne sont pas inclus dans le programme."
+            ]
+          },
+          {
+            title: "2. Code promo et suivi des ventes",
+            body: [
+              "Le code partenaire est une chaîne continue sans tirets et <strong>sensible à la casse (case-sensitive)</strong>. Une vente n’est comptabilisée qu’après paiement réel sur l’App Store avec vérification cryptographique de la transaction Apple. Pour plus de transparence, votre tableau de bord affiche la date, le pays d’achat et les derniers chiffres de l’Apple Transaction ID."
+            ]
+          },
+          {
+            title: "3. Base nette fixe et évolution des prix",
+            body: [
+              "Le calcul s’effectue en USD sur une base nette fixe par vente (actuellement <strong>5,00 USD</strong>) couvrant les frais Apple, taxes/TVA locales et fluctuations de devises. Le développeur peut modifier les prix sur l’App Store et la base nette. Toute modification s’applique <strong>uniquement aux nouvelles ventes</strong> et ne modifie jamais rétroactivement les ventes déjà enregistrées."
+            ]
+          },
+          {
+            title: "4. Période de calcul et règle pour les nouveaux partenaires",
+            body: [
+              "La période de calcul correspond au mois calendaire (du 1er au dernier jour du mois, UTC) et s’aligne sur les rapports financiers d’Apple."
+            ],
+            list: [
+              "<strong>Règle pour les nouveaux partenaires :</strong> si votre code est créé lorsqu’il reste <strong>14 jours ou moins</strong> avant la fin du mois en cours, ces premiers jours sont automatiquement fusionnés avec le mois calendaire complet suivant en une seule première période.",
+              "À la fin de chaque période, le compteur de progression est réinitialisé pour la période suivante."
+            ]
+          },
+          {
+            title: "5. Période de retenue de 60 jours et remboursements",
+            body: [
+              "Toutes les ventes sont soumises à une période de retenue obligatoire de <strong>60 jours calendaires</strong> après la fin de la période de calcul afin de se synchroniser avec les versements Apple et de couvrir les remboursements App Store."
+            ],
+            list: [
+              "En cas de remboursement ou révocation (REFUND / REVOKE), la vente est automatiquement annulée et votre taux final ainsi que le montant à verser sont recalculés.",
+              "Dans le rare cas d’un remboursement ou d’une contestation bancaire après clôture de la période, la commission correspondante est déduite de votre solde futur."
+            ]
+          },
+          {
+            title: "6. Paiements en USDT, seuil minimum et frais réseau",
+            list: [
+              "Les paiements sont effectués manuellement en <strong>USDT</strong> vers l’adresse de portefeuille et le réseau indiqués par le partenaire.",
+              "Le seuil minimum du programme est de <strong>0 $</strong> — tout montant supérieur aux frais du réseau choisi et au minimum technique de retrait de la plateforme d’échange est versé. Les montants inférieurs n’expirent pas et sont automatiquement reportés à la période suivante.",
+              "<strong>Les frais de transfert réseau / plateforme d’échange en USDT sont déduits du montant versé.</strong> Pour limiter les frais, nous recommandons des réseaux économiques (BEP20, TON, Arbitrum, etc.).",
+              "Vos coordonnées actuelles restent toujours visibles dans votre tableau de bord. Vous êtes seul responsable de l’exactitude de l’adresse et du réseau : des fonds envoyés vers une mauvaise adresse ou un mauvais réseau ne peuvent être ni récupérés ni remboursés."
+            ]
+          },
+          {
+            important: true,
+            title: "7. IMPORTANT : Règle de l’e-mail unique (Sécurité du compte)",
+            body: [
+              "L’<strong>adresse e-mail utilisée pour votre demande et sur laquelle votre code a été envoyé</strong> est votre unique identifiant officiel dans le programme."
+            ],
+            list: [
+              "Toute correspondance, confirmation ou demande (y compris le changement de portefeuille USDT) est acceptée <strong>exclusivement depuis cette adresse e-mail</strong>.",
+              "Les demandes envoyées depuis une autre adresse e-mail ne sont pas traitées et sont refusées.",
+              "La conservation de l’accès à votre boîte e-mail relève de votre entière responsabilité. En cas de perte d’accès, aucun transfert de solde ou de compte vers une autre adresse n’est possible ; tout contact depuis un nouvel e-mail est traité comme l’inscription d’un nouveau partenaire indépendant."
+            ]
+          },
+          {
+            title: "8. Lutte contre la fraude",
+            body: [
+              "Le spam, la publicité trompeuse, l’usurpation de l’identité d’un représentant officiel de Ryomi ou d’Apple ainsi que la manipulation artificielle des achats (y compris les achats concertés suivis de remboursements) sont strictement interdits. En cas de taux de remboursement anormalement élevé ou de suspicion de fraude, le développeur peut suspendre le code, bloquer les paiements pendant vérification et annuler les gains frauduleux."
+            ]
+          },
+          {
+            title: "9. Fiscalité et statut indépendant",
+            body: [
+              "Vous participez en tant qu’indépendant (ni salarié ni agent) et assumez l’entière responsabilité de déclarer vos revenus et de payer les impôts applicables dans votre pays."
+            ]
+          },
+          {
+            title: "10. Modifications et résiliation",
+            body: [
+              "Le développeur peut mettre à jour ces conditions (la version en vigueur est toujours publiée sur cette page) et suspendre ou mettre fin à la participation. Tous les fonds légitimement acquis ayant passé la retenue de 60 jours et non liés à une infraction sont versés selon les règles applicables au moment des ventes."
+            ]
+          }
+        ],
+        faqTitle: "Questions fréquentes",
+        faqs: [
+          {
+            q: "Pourquoi la base nette est-elle de 5,00 $ si l’utilisateur paie 6,99 $ ?",
+            a: "Sur 6,99 $, Apple prélève la TVA/taxes locales (jusqu’à 20–25 % selon le pays) ainsi que la commission App Store. La base fixe de 5,00 $ rend le calcul simple et uniforme dans le monde entier."
+          },
+          {
+            q: "Ai-je besoin d’un identifiant et d’un mot de passe pour mon tableau de bord ?",
+            a: "Non. Vous recevez un long lien privé sans connexion requise. Conservez ce lien en lieu sûr."
+          },
+          {
+            q: "Où puis-je vérifier les coordonnées de paiement enregistrées ?",
+            a: "Votre e-mail enregistré, votre portefeuille USDT et votre réseau sont toujours affichés en bas de votre tableau de bord personnel."
+          },
+          {
+            q: "Quand recevrai-je mon premier paiement ?",
+            a: "60 jours après la fin de votre mois de calcul, dès que votre solde payable couvre les frais du réseau choisi et le minimum technique de transfert."
+          },
+          {
+            q: "Puis-je modifier mon portefeuille USDT ?",
+            a: "Oui, en écrivant exclusivement depuis votre adresse e-mail enregistrée avant l’envoi du paiement."
+          }
+        ],
+        applyTitle: "Comment postuler",
+        applyIntro: "Envoyez un e-mail en format libre à <strong>nicklimoapps@gmail.com</strong> en indiquant :",
+        applySteps: [
+          "Votre nom (ou pseudo)",
+          "Votre adresse de portefeuille USDT + le nom exact du réseau (ex. : TRC20 / BEP20 / TON / Arbitrum)",
+          "Confirmation : « J’ai lu et j’accepte les conditions du Programme Partenaire Ryomi. »"
+        ],
+        applyMailBtn: "Envoyer la demande par e-mail",
+        copyLabel: "Copier",
+        copiedLabel: "Copié",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Bonjour,\n\nJe souhaite rejoindre le Programme Partenaire Ryomi.\n\n1. Nom : \n2. Adresse du portefeuille USDT et réseau exact (ex. : TRC20 / BEP20 / TON / Arbitrum) : \n3. J’ai lu et j’accepte les conditions du Programme Partenaire Ryomi.\n",
+        footerCopy: "© Ryomi. Tous droits réservés."
+      },
+
+      pt: {
+        pageTitle: "Programa de Parceiros Ryomi",
+        heroTitle: "Programa de Parceiros Ryomi",
+        heroApplyBtn: "Candidatar-se",
+        heroAppStoreBtn: "Baixar Ryomi na App Store",
+        howTitle: "Como funciona",
+        howParagraphs: [
+          "Envie uma solicitação em formato livre para o e-mail <strong>nicklimoapps@gmail.com</strong>. Não se esqueça de informar seu nome, seu endereço de carteira USDT com o nome exato da rede (para onde os pagamentos serão enviados) e a confirmação de que aceita as regras do programa.",
+          { highlight: true, html: "Este endereço de e-mail será o único meio de identificação da sua conta." },
+          "Na resposta por e-mail, você receberá um código promocional de <strong>30 dias de uso gratuito</strong> do app Ryomi. Este código é único e pode ser usado apenas uma vez e em um único dispositivo (um Apple ID).",
+          "Você também receberá seu código promocional de parceiro exclusivo para divulgar. Esse código oferece <strong>30% de desconto</strong> no pacote <strong>“Pick Any 3 Animations”</strong> (válido para os dois espaços do pacote).",
+          "Você escolhe livremente como divulgar o código: posts, Reels, Shorts, indicação para amigos ou qualquer outro canal.",
+          "Junto com o código, você receberá um link privado exclusivo para acompanhar o desempenho do seu código online em tempo real. No navegador, você verá quantas vezes seu código foi usado, o país da compra, reembolsos, valor estimado, número único da compra (últimos dígitos da transação da Apple) e seu histórico de pagamentos.",
+          "Todas as transações são verificadas pelo sistema da Apple e registradas no servidor. Não tente forjar ou inflar compras — solicitações falsas são rejeitadas automaticamente e todos os reembolsos também são registrados e descontados automaticamente do cálculo."
+        ],
+        tiersTitle: "Tabela de comissões",
+        tiersIntro: "A comissão é calculada sobre uma base líquida fixa de <strong>$5.00 USD</strong> por pacote Pick 3 vendido com código de parceiro (essa base já considera a taxa da App Store, impostos/IVA locais e variações cambiais para manter o cálculo simples e previsível).",
+        thVolume: "Volume líquido no período",
+        thRate: "Sua taxa",
+        tiersNotes: [
+          "<strong>Como funciona a progressão de faixa:</strong> o percentual atingido aplica-se a todo o seu volume líquido do período atual. Se um reembolso durante o período ou durante os 60 dias de retenção reduzir o volume abaixo do limite, a taxa será recalculada automaticamente conforme o volume real.",
+          "<strong>Grandes criadores e agências:</strong> se você tem uma grande audiência e planeja alto volume de vendas, escreva para <strong>nicklimoapps@gmail.com</strong> para combinarmos condições personalizadas."
+        ],
+        termsTitle: "Termos Oficiais do Programa de Parceiros",
+        termsIntro: "Ao enviar sua solicitação e utilizar o código de parceiro emitido, você concorda com os termos abaixo:",
+        terms: [
+          {
+            title: "1. Compras elegíveis",
+            body: [
+              "A comissão é gerada <strong>apenas</strong> em compras pagas do pacote “Pick Any 3 Animations” com código de parceiro aplicado (ambos os espaços do pacote). Animações avulsas, “Unlock All Forever” e o passe de 30 dias não participam do programa."
+            ]
+          },
+          {
+            title: "2. Código promocional e rastreamento de vendas",
+            body: [
+              "O código de parceiro é uma sequência contínua sem hífens e <strong>diferencia maiúsculas de minúsculas (case-sensitive)</strong>. Uma venda só é contabilizada mediante pagamento real na App Store com verificação criptográfica da transação da Apple. Para transparência, o painel exibe data, país da compra e os últimos dígitos do Apple Transaction ID."
+            ]
+          },
+          {
+            title: "3. Base líquida fixa e alterações de preço",
+            body: [
+              "O cálculo é feito em USD sobre uma base líquida fixa por venda (atualmente <strong>$5.00 USD</strong>), que compensa a taxa da Apple, impostos/IVA regionais e variações cambiais. O desenvolvedor pode alterar preços na App Store e a base líquida. Alterações aplicam-se <strong>somente a novas vendas</strong> e nunca alteram retroativamente vendas já registradas."
+            ]
+          },
+          {
+            title: "4. Período de apuração e regra para novos parceiros",
+            body: [
+              "O período de apuração segue o mês calendário (do dia 1 ao último dia do mês, UTC) e acompanha o calendário financeiro da Apple."
+            ],
+            list: [
+              "<strong>Regra para novos parceiros:</strong> se seu código for criado faltando <strong>14 dias ou menos</strong> para o fim do mês atual, esses primeiros dias serão automaticamente somados ao mês calendário completo seguinte em um único primeiro período.",
+              "Ao encerrar o período, o contador de progresso zera para o período seguinte."
+            ]
+          },
+          {
+            title: "5. Período de retenção de 60 dias e reembolsos",
+            body: [
+              "Todas as vendas passam por uma retenção obrigatória de <strong>60 dias corridos</strong> após o fim do período de apuração para sincronização com os repasses da Apple e proteção contra reembolsos da App Store."
+            ],
+            list: [
+              "Em caso de reembolso ou revogação (REFUND / REVOKE), a venda é anulada automaticamente e sua taxa final e valor a receber são recalculados.",
+              "No caso raro de um reembolso ou estorno bancário ocorrer após o fechamento do período, a comissão correspondente será descontada do seu saldo futuro."
+            ]
+          },
+          {
+            title: "6. Pagamentos em USDT, valor mínimo e taxas de rede",
+            list: [
+              "Os pagamentos são feitos manualmente em <strong>USDT</strong> para o endereço de carteira e rede informados pelo parceiro.",
+              "O valor mínimo de saque do programa é <strong>$0</strong> — paga-se qualquer quantia superior à taxa da rede escolhida e ao mínimo técnico de saque da corretora. Saldos menores não expiram e acumulam automaticamente para o período seguinte.",
+              "<strong>A taxa da corretora / rede pela transferência em USDT é descontada do valor do pagamento.</strong> Para reduzir custos, recomendamos redes de taxa baixa (como BEP20, TON, Arbitrum, etc.).",
+              "Seus dados atuais ficam sempre visíveis no seu painel pessoal. O parceiro é totalmente responsável pela exatidão do endereço e da rede — valores enviados para endereço ou rede incorretos não podem ser recuperados nem ressarcidos."
+            ]
+          },
+          {
+            important: true,
+            title: "7. IMPORTANTE: Regra de e-mail único (Segurança da conta)",
+            body: [
+              "O <strong>e-mail pelo qual você enviou a solicitação e recebeu seu código</strong> é o seu único identificador oficial no programa."
+            ],
+            list: [
+              "Toda correspondência, confirmação e solicitação (inclusive troca de carteira USDT) é aceita <strong>exclusivamente a partir desse e-mail</strong>.",
+              "Solicitações enviadas de outros endereços de e-mail não serão atendidas e serão recusadas.",
+              "Manter o acesso ao seu e-mail é de inteira responsabilidade do parceiro. Em caso de perda de acesso, não é possível transferir saldo ou conta para outro endereço; contato de um novo e-mail será tratado como cadastro de um novo parceiro independente."
+            ]
+          },
+          {
+            title: "8. Política antifraude",
+            body: [
+              "São proibidos spam, publicidade enganosa, se passar por representante oficial da Ryomi ou da Apple e manipulação artificial de compras (incluindo combinação para comprar e pedir reembolso depois). Diante de taxa anormalmente alta de reembolsos ou indícios de fraude, o desenvolvedor pode pausar o código, reter pagamentos para análise e cancelar ganhos irregulares."
+            ]
+          },
+          {
+            title: "9. Impostos e vínculo independente",
+            body: [
+              "Você participa do programa de forma independente (não é funcionário nem representante) e é o único responsável por declarar rendimentos e pagar impostos conforme as leis do seu país."
+            ]
+          },
+          {
+            title: "10. Alterações e encerramento",
+            body: [
+              "O desenvolvedor pode atualizar estes termos (a versão vigente permanece publicada nesta página) e pausar ou encerrar a participação. Todos os valores legitimamente ganhos que concluíram a retenção de 60 dias e não estejam ligados a violações serão pagos conforme as regras vigentes na data das vendas."
+            ]
+          }
+        ],
+        faqTitle: "Perguntas frequentes",
+        faqs: [
+          {
+            q: "Por que a base líquida é $5.00 se o usuário paga $6.99?",
+            a: "Dos $6.99, a Apple retém impostos locais/IVA (até 20–25% dependendo do país) e a comissão da App Store. A base fixa de $5.00 torna o cálculo simples e padronizado para todos os países."
+          },
+          {
+            q: "Preciso de login e senha para acessar meu painel pessoal?",
+            a: "Não. Você recebe um link privado longo sem necessidade de login. Mantenha esse link em sigilo."
+          },
+          {
+            q: "Onde posso conferir para onde o dinheiro será enviado?",
+            a: "Seu e-mail cadastrado, endereço da carteira USDT e rede ficam sempre exibidos na parte inferior do seu painel pessoal."
+          },
+          {
+            q: "Quando receberei meu primeiro pagamento?",
+            a: "60 dias após o encerramento do seu mês de apuração, assim que seu saldo disponível cobrir a taxa da rede escolhida e o mínimo técnico de transferência."
+          },
+          {
+            q: "Posso alterar minha carteira USDT?",
+            a: "Sim, escrevendo estritamente do seu e-mail cadastrado antes do envio do pagamento."
+          }
+        ],
+        applyTitle: "Como se candidatar",
+        applyIntro: "Envie um e-mail em formato livre para <strong>nicklimoapps@gmail.com</strong> informando:",
+        applySteps: [
+          "Seu nome (ou apelido)",
+          "Endereço da carteira USDT + nome exato da rede (ex.: TRC20 / BEP20 / TON / Arbitrum)",
+          "Confirmação: “Li e aceito os Termos do Programa de Parceiros Ryomi.”"
+        ],
+        applyMailBtn: "Enviar solicitação por e-mail",
+        copyLabel: "Copiar",
+        copiedLabel: "Copiado",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Olá,\n\nGostaria de participar do Programa de Parceiros Ryomi.\n\n1. Nome: \n2. Endereço da carteira USDT e rede exata (ex.: TRC20 / BEP20 / TON / Arbitrum): \n3. Li e aceito os Termos do Programa de Parceiros Ryomi.\n",
+        footerCopy: "© Ryomi. Todos os direitos reservados."
+      },
+
+      ru: {
+        pageTitle: "Партнёрская программа Ryomi",
+        heroTitle: "Партнёрская программа Ryomi",
+        heroApplyBtn: "Подать заявку",
+        heroAppStoreBtn: "Скачать Ryomi в App Store",
+        howTitle: "Как это работает",
+        howParagraphs: [
+          "Вы присылаете заявку на электронную почту <strong>nicklimoapps@gmail.com</strong> в свободной форме. Не забудьте указать имя, адрес USDT-кошелька с точным названием сети (куда будут переводиться выплаты) и подтверждение, что вы принимаете правила программы.",
+          { highlight: true, html: "Этот электронный адрес будет являться единственным способом вашей идентификации." },
+          "Ответным письмом вы получите промокод на <strong>30 дней бесплатного использования</strong> приложения Ryomi. Этот промокод является уникальным и может быть использован только один раз и только на одном устройстве (одном Apple ID).",
+          "Также вы получите специальный уникальный партнёрский промокод, который будете распространять. Этот партнёрский промокод даёт <strong>скидку 30%</strong> на пакет <strong>«Выбери 3 анимации»</strong> (Pick Any 3 Animations — действует на оба слота пакета).",
+          "Способ распространения партнёрского промокода вы выбираете самостоятельно: посты, Reels, Shorts, рекомендации друзьям или любые другие способы.",
+          "Вместе с промокодом вы получите уникальную приватную ссылку для отслеживания работы вашего партнёрского промокода. В браузере в режиме онлайн вы будете видеть, сколько раз воспользовались вашим промокодом, из какой страны совершена покупка, возвраты, расчётную сумму и уникальный номер покупки (последние цифры транзакции Apple), а также историю выплат.",
+          "Все транзакции подтверждаются через систему Apple и фиксируются на сервере. Не пытайтесь накручивать покупки — поддельные запросы автоматически отклоняются, а все возвраты также учитываются системой и автоматически вычитаются из расчёта."
+        ],
+        tiersTitle: "Процентная шкала",
+        tiersIntro: "Комиссия рассчитывается от фиксированной чистой базы <strong>$5.00 USD</strong> за одну проданную копию пакета Pick 3 по партнёрскому коду (эта база уже учитывает комиссию App Store, налоги/НДС разных стран и курсовые разницы, чтобы расчёт всегда был простым и предсказуемым).",
+        thVolume: "Чистый объём за период",
+        thRate: "Ваша ставка",
+        tiersNotes: [
+          "<strong>Как работает рост ставки:</strong> достигнутый процент применяется ко всему чистому объёму за текущий период. Если в течение периода или 60-дневного холда происходит возврат и объём опускается ниже порога, ставка автоматически пересчитывается по фактическому объёму.",
+          "<strong>Крупным блогерам и агентствам:</strong> если у вас большая аудитория и вы планируете высокий объём трафика — напишите на <strong>nicklimoapps@gmail.com</strong>, мы согласуем индивидуальные условия."
+        ],
+        termsTitle: "Официальные правила партнёрской программы",
+        termsIntro: "Подавая заявку и используя выданный партнёрский код, вы соглашаетесь со следующими условиями:",
+        terms: [
+          {
+            title: "1. Участвующие покупки",
+            body: [
+              "Вознаграждение начисляется <strong>только</strong> за оплаченные покупки пакета «Pick Any 3 Animations» с применённым партнёрским кодом (оба слота пакета). Поштучные анимации, пакет «Unlock All Forever» и 30-дневный пропуск в партнёрской программе не участвуют."
+            ]
+          },
+          {
+            title: "2. Промокод и учёт продаж",
+            body: [
+              "Партнёрский код состоит из сплошной строки без дефисов и <strong>чувствителен к регистру (case-sensitive)</strong>. Продажа засчитывается только при фактической оплате через App Store с криптографическим подтверждением транзакции Apple. Для прозрачности в личном кабинете отображаются дата, страна покупки и последние символы Apple Transaction ID."
+            ]
+          },
+          {
+            title: "3. Фиксированная чистая база и изменение цен",
+            body: [
+              "Расчёт комиссии ведётся в USD по фиксированной чистой базе за 1 продажу (текущее значение — <strong>$5.00 USD</strong>), которая компенсирует комиссию Apple, налоги/НДС стран покупателей и колебания валют. Разработчик вправе изменять цены в App Store и размер чистой базы. Любые изменения применяются <strong>только к новым продажам</strong> и никогда не пересчитывают уже зафиксированные прошлые покупки."
+            ]
+          },
+          {
+            title: "4. Расчётный период и правило для новых партнёров",
+            body: [
+              "Расчётный период привязан к календарному месяцу (с 1-го по последнее число месяца по UTC) и синхронизирован с финансовой отчётностью Apple."
+            ],
+            list: [
+              "<strong>Правило для новичков:</strong> если ваш код создан, когда до конца текущего месяца осталось <strong>14 дней или меньше</strong>, ваши первые дни автоматически объединяются со следующим полным календарным месяцем в один общий первый расчётный период.",
+              "По завершении периода счётчик прогресса для следующего периода обнуляется."
+            ]
+          },
+          {
+            title: "5. Период удержания (холд 60 дней) и возвраты",
+            body: [
+              "Все продажи проходят обязательный период удержания <strong>60 календарных дней</strong> после окончания расчётного периода. Это необходимо для синхронизации с выплатами Apple и защиты от возвратов App Store."
+            ],
+            list: [
+              "При возврате покупки (REFUND / REVOKE) продажа автоматически аннулируется, а итоговая ставка и сумма к выплате пересчитываются.",
+              "В редком случае, если возврат или банковский чарджбэк поступил после закрытия периода, соответствующая сумма комиссии вычитается из вашего будущего баланса."
+            ]
+          },
+          {
+            title: "6. Выплаты в USDT, порог и комиссия сети",
+            list: [
+              "Выплаты производятся вручную в <strong>USDT</strong> на адрес кошелька и в сеть, указанные вами.",
+              "Минимальный порог выплаты со стороны программы — <strong>$0</strong> (выплачивается любая сумма, которая превышает комиссию выбранной сети и технический минимум перевода криптобиржи; если сумма меньше — она не сгорает и автоматически переносится на следующий период).",
+              "<strong>Комиссия криптобиржи / сети за перевод USDT вычитается из суммы выплаты.</strong> Чтобы минимизировать расходы на перевод, рекомендуем указывать сети с низкой комиссией (например, BEP20, TON, Arbitrum и др.).",
+              "Актуальные реквизиты всегда видны в вашем личном кабинете. Вы несёте полную ответственность за точность адреса и выбранной сети — средства, отправленные на неверный адрес или в неверную сеть, не восстанавливаются и не компенсируются."
+            ]
+          },
+          {
+            important: true,
+            title: "7. ВАЖНО: Правило единого Email (Безопасность аккаунта)",
+            body: [
+              "Ваш <strong>email, с которого подана заявка и на который выдан промокод</strong>, является вашим единственным официальным идентификатором в программе."
+            ],
+            list: [
+              "Вся переписка, подтверждения и любые запросы (в том числе смена USDT-кошелька) принимаются <strong>исключительно с этого email</strong>.",
+              "Запросы с других адресов электронной почты не рассматриваются и отклоняются.",
+              "Сохранность доступа к почтовому ящику — полностью ваша ответственность. При утере доступа к почте перенос баланса или аккаунта на другой адрес невозможен; обращение с нового email рассматривается как регистрация нового независимого партнёра."
+            ]
+          },
+          {
+            title: "8. Защита от злоупотреблений (Anti-Fraud)",
+            body: [
+              "Запрещены: спам, вводящая в заблуждение реклама, выдача себя за официального представителя Ryomi или Apple, а также искусственная накрутка покупок (включая сговор с целью покупок и последующего возврата средств). При выявлении аномально высокого процента возвратов или признаков мошенничества разработчик вправе приостановить действие кода, задержать выплату на время проверки и аннулировать недобросовестные начисления."
+            ]
+          },
+          {
+            title: "9. Налоги и статус партнёра",
+            body: [
+              "Вы участвуете в программе как независимое лицо (не являетесь сотрудником или агентом) и самостоятельно несёте ответственность за декларирование доходов и уплату налогов в соответствии с законами своей страны."
+            ]
+          },
+          {
+            title: "10. Изменение условий и прекращение участия",
+            body: [
+              "Разработчик вправе обновлять правила программы (актуальная редакция всегда опубликована на этой странице), а также приостанавливать или прекращать участие. Все честно заработанные средства, прошедшие 60-дневный холд и не связанные с нарушениями, выплачиваются по правилам, действовавшим на момент совершения продаж."
+            ]
+          }
+        ],
+        faqTitle: "Частые вопросы",
+        faqs: [
+          {
+            q: "Почему база $5.00, если пользователь платит $6.99?",
+            a: "Из $6.99 Apple удерживает местный НДС/налоги (до 20–25% в зависимости от страны) и комиссию App Store. Фиксированная база $5.00 делает расчёт простым и единым для всех стран."
+          },
+          {
+            q: "Нужен ли логин и пароль для личного кабинета?",
+            a: "Нет, вы получаете длинную приватную ссылку. Храните её в секрете."
+          },
+          {
+            q: "Где я могу проверить, куда придут деньги?",
+            a: "Ваш закреплённый email, USDT-кошелёк и сеть всегда указаны внизу вашего личного кабинета."
+          },
+          {
+            q: "Когда придёт первая выплата?",
+            a: "Через 60 дней после окончания вашего расчётного месяца, как только сумма на балансе «К выплате» покроет комиссию выбранной сети и технический минимум перевода."
+          },
+          {
+            q: "Могу ли я изменить свой USDT-кошелёк?",
+            a: "Да, но только написав строго со своего зарегистрированного email до момента отправки выплаты."
+          }
+        ],
+        applyTitle: "Как подать заявку",
+        applyIntro: "Отправьте письмо в свободной форме на <strong>nicklimoapps@gmail.com</strong> и укажите:",
+        applySteps: [
+          "Ваше имя (или никнейм)",
+          "Адрес USDT-кошелька + точное название сети (например, TRC20 / BEP20 / TON / Arbitrum)",
+          "Подтверждение: «Я прочитал(а) и принимаю правила партнёрской программы Ryomi»"
+        ],
+        applyMailBtn: "Отправить заявку на почту",
+        copyLabel: "Копировать",
+        copiedLabel: "Скопировано",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "Здравствуйте!\n\nХочу участвовать в партнёрской программе Ryomi.\n\n1. Имя: \n2. Адрес USDT-кошелька и точная сеть (например, TRC20 / BEP20 / TON / Arbitrum): \n3. Я прочитал(а) и принимаю правила партнёрской программы Ryomi.\n",
+        footerCopy: "© Ryomi. Все права защищены."
+      },
+
+      ja: {
+        pageTitle: "Ryomi パートナープログラム",
+        heroTitle: "Ryomi パートナープログラム",
+        heroApplyBtn: "申し込む",
+        heroAppStoreBtn: "App Store で Ryomi をダウンロード",
+        howTitle: "仕組み",
+        howParagraphs: [
+          "自由形式で <strong>nicklimoapps@gmail.com</strong> まで応募メールをお送りください。お名前、報酬受取用の USDT ウォレットアドレスと正確なネットワーク名、およびプログラム規約に同意する旨を必ずご記載ください。",
+          { highlight: true, html: "このメールアドレスが、ご本人様を確認する唯一の手段となります。" },
+          "返信メールにて、Ryomi アプリを <strong>30日間無料</strong>でご利用いただけるプロモコードをお送りします。このコードは固有のもので、1つの端末（1つの Apple ID）につき1回のみ使用できます。",
+          "あわせて、共有用の固有パートナープロモコードも発行されます。このパートナーコードを使うと、<strong>「Pick Any 3 Animations」</strong>パックが <strong>30% オフ</strong>になります（両方のパックスロットに適用）。",
+          "パートナーコードの共有方法は自由です。SNS 投稿、Reels、Shorts、友人への紹介など、お好きな方法で広めていただけます。",
+          "コードと一緒に、利用状況をリアルタイムで確認できる専用の非公開リンクをお送りします。ブラウザ上で、コードの使用回数、購入者の国、返金、見込み報酬額、購入固有番号（Apple トランザクション ID の末尾数桁）、および支払い履歴をオンラインで確認できます。",
+          "すべての取引は Apple のシステムを通じて検証され、サーバーに記録されます。購入の不正な水増しは行わないでください。偽装されたリクエストは自動的に拒否され、すべての返金もシステムで記録され計算から自動的に差し引かれます。"
+        ],
+        tiersTitle: "報酬率テーブル",
+        tiersIntro: "報酬は、パートナーコード経由で販売された Pick 3 パック 1件あたりの固定純額ベース <strong>$5.00 USD</strong> を基準に計算されます（App Store 手数料、各国の消費税・VAT、為替差を考慮した固定ベースにより、シンプルで予測しやすい計算を実現しています）。",
+        thVolume: "期間内の純売上額",
+        thRate: "報酬率",
+        tiersNotes: [
+          "<strong>ランクアップの仕組み：</strong>達成した報酬率は、当期の純売上額全体に適用されます。期間中または60日間の保留期間中に返金が発生し売上額が基準を下回った場合、実際の売上額に応じて報酬率が自動的に再計算されます。",
+          "<strong>大規模クリエイター・代理店の方へ：</strong>大きなフォロワー基盤をお持ちで高い販売ボリュームが見込まれる場合は、<strong>nicklimoapps@gmail.com</strong> までご連絡ください。個別条件をご相談いただけます。"
+        ],
+        termsTitle: "パートナープログラム公式規約",
+        termsIntro: "応募および発行されたパートナーコードの利用をもって、以下の規約に同意したものとみなされます。",
+        terms: [
+          {
+            title: "1. 対象となる購入",
+            body: [
+              "報酬の対象は、パートナーコードを適用して決済された「Pick Any 3 Animations」パックの購入（両スロット対象）<strong>のみ</strong>です。単品アニメーション、「Unlock All Forever」、30日間パスは対象外です。"
+            ]
+          },
+          {
+            title: "2. プロモコードと売上計測",
+            body: [
+              "パートナーコードはハイフンなしの連続した文字列で、<strong>大文字・小文字を区別（case-sensitive）</strong>します。App Store で実際の決済が完了し、Apple トランザクションの暗号検証を通過した場合のみ売上として計上されます。透明性のため、ダッシュボードには購入日時、国、Apple Transaction ID の末尾数桁が表示されます。"
+            ]
+          },
+          {
+            title: "3. 固定純額ベースと価格変更",
+            body: [
+              "報酬は 1件あたりの固定純額ベース（現在 <strong>$5.00 USD</strong>）をもとに USD で計算されます。開発者は App Store 価格および純額ベースを変更する権利を有しますが、変更は<strong>新規売上のみ</strong>に適用され、確定済みの過去売上を遡って変更することはありません。"
+            ]
+          },
+          {
+            title: "4. 集計期間と新規パートナー優遇ルール",
+            body: [
+              "集計期間は暦月（UTC 基準で毎月1日〜末日）とし、Apple の財務レポートサイクルと連動します。"
+            ],
+            list: [
+              "<strong>新規パートナールール：</strong>コード発行時点で当月末までの残り日数が <strong>14日以下</strong>の場合、その初月の日数は翌暦月全体と自動的に合算され、1つの初回集計期間として扱われます。",
+              "各期間の終了後、次期に向けて進捗カウンターはリセットされます。"
+            ]
+          },
+          {
+            title: "5. 60日間の保留期間と返金",
+            body: [
+              "Apple からの入金スケジュールとの同期および App Store 返金への対策として、すべての売上は集計期間終了後 <strong>60暦日間</strong>の保留期間を経ます。"
+            ],
+            list: [
+              "購入が返金・取消（REFUND / REVOKE）された場合、その売上は自動的に無効となり、最終報酬率および支払額が再計算されます。",
+              "稀に期間確定後に返金やチャージバックが発生した場合は、該当する報酬額が次回以降の残高から差し引かれます。"
+            ]
+          },
+          {
+            title: "6. USDT 支払い、最低支払額、送金手数料",
+            list: [
+              "報酬は、ご指定のウォレットアドレスおよびネットワーク宛に <strong>USDT</strong> で手動送金されます。",
+              "プログラム側の最低支払額は <strong>$0</strong> です（選択したネットワーク手数料および取引所の技術的最低出金額を上回る金額が支払われます。それに満たない残高は失効せず、自動的に翌期へ繰り越されます）。",
+              "<strong>USDT 送金にかかる取引所・ネットワーク手数料は支払額から差し引かれます。</strong>手数料を抑えるため、低コストなネットワーク（BEP20、TON、Arbitrum など）の指定をおすすめします。",
+              "登録済みの受取情報は専用ダッシュボード下部に常時表示されます。アドレスおよびネットワークの正確性についてはパートナーご自身の責任となり、誤送金された資金の復旧・補償は行えません。"
+            ]
+          },
+          {
+            important: true,
+            title: "7. 重要：単一メールアドレス規約（アカウント保護）",
+            body: [
+              "<strong>応募メールを送信し、コードの通知を受け取ったメールアドレス</strong>が、本プログラムにおける唯一の公式識別子となります。"
+            ],
+            list: [
+              "すべての連絡、確認、各種変更依頼（USDT ウォレット変更を含む）は、<strong>この登録メールアドレスからのみ</strong>受け付けます。",
+              "他のメールアドレスからの依頼は一切受け付けず、却下されます。",
+              "メールアカウントへのアクセス管理はすべてパートナーご自身の責任です。アクセスを失った場合、残高やアカウントの別アドレスへの移行はできません。新しいメールアドレスからの連絡は、別の新規パートナーとしての登録扱いとなります。"
+            ]
+          },
+          {
+            title: "8. 不正防止ポリシー（Anti-Fraud）",
+            body: [
+              "スパム行為、誤解を招く広告、Ryomi または Apple の公式関係者を装う行為、および購入の不正操作（購入後の組織的な返金など）は禁止されています。異常に高い返金率や不正の兆候が確認された場合、開発者はコードを一時停止し、確認のため支払いを保留し、不正な報酬を取り消すことができます。"
+            ]
+          },
+          {
+            title: "9. 税金および独立した立場",
+            body: [
+              "パートナーは独立した立場で参加するものとし（従業員・代理人ではありません）、居住国の法令に従って所得申告および納税を行う責任を負います。"
+            ]
+          },
+          {
+            title: "10. 規約の変更および参加終了",
+            body: [
+              "開発者は本規約を更新する権利（最新版は常に本ページに掲載）および参加を一時停止・終了する権利を有します。違反に関与せず60日間の保留期間を通過した正当な報酬は、販売時点の規約に従って支払われます。"
+            ]
+          }
+        ],
+        faqTitle: "よくある質問",
+        faqs: [
+          {
+            q: "ユーザーは $6.99 を支払うのに、なぜ純額ベースは $5.00 なのですか？",
+            a: "$6.99 から Apple が各国の消費税・VAT（国により最大20〜25%）および App Store 手数料を差し引くためです。固定の $5.00 ベースにより、全世界でシンプルかつ均一な計算が可能になります。"
+          },
+          {
+            q: "専用ダッシュボードにログイン ID やパスワードは必要ですか？",
+            a: "いいえ。ログイン不要の長い非公開リンクをお送りします。リンクは厳重に保管してください。"
+          },
+          {
+            q: "報酬の送金先はどこで確認できますか？",
+            a: "ご登録のメールアドレス、USDT ウォレットアドレス、ネットワーク名は、専用ダッシュボードの最下部に常時表示されます。"
+          },
+          {
+            q: "初回支払いはいつになりますか？",
+            a: "集計月の終了から60日後、支払可能残高が選択したネットワーク手数料および取引所の技術的最低額を上回った時点で送金されます。"
+          },
+          {
+            q: "USDT ウォレットを変更できますか？",
+            a: "はい。送金実行前に、必ずご登録済みのメールアドレスからご連絡ください。"
+          }
+        ],
+        applyTitle: "応募方法",
+        applyIntro: "<strong>nicklimoapps@gmail.com</strong> 宛に自由形式で以下をご記載のうえ送信してください。",
+        applySteps: [
+          "お名前（またはニックネーム）",
+          "USDT ウォレットアドレス ＋ 正確なネットワーク名（例：TRC20 / BEP20 / TON / Arbitrum）",
+          "同意の記載：「Ryomi パートナープログラム規約を読み、同意します。」"
+        ],
+        applyMailBtn: "応募メールを作成する",
+        copyLabel: "コピー",
+        copiedLabel: "コピー済み",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "こんにちは。\n\nRyomi パートナープログラムへの参加を希望します。\n\n1. お名前：\n2. USDT ウォレットアドレスと正確なネットワーク名（例：TRC20 / BEP20 / TON / Arbitrum）：\n3. Ryomi パートナープログラム規約を読み、同意します。\n",
+        footerCopy: "© Ryomi. All rights reserved."
+      },
+
+      ko: {
+        pageTitle: "Ryomi 파트너 프로그램",
+        heroTitle: "Ryomi 파트너 프로그램",
+        heroApplyBtn: "지원하기",
+        heroAppStoreBtn: "App Store에서 Ryomi 다운로드",
+        howTitle: "진행 방식",
+        howParagraphs: [
+          "<strong>nicklimoapps@gmail.com</strong>으로 자유 형식의 신청 이메일을 보내주세요. 이름, 정산받을 USDT 지갑 주소와 정확한 네트워크명, 그리고 프로그램 규정 동의 여부를 반드시 기재해 주세요.",
+          { highlight: true, html: "이 이메일 주소는 귀하를 식별하는 유일한 수단으로 사용됩니다." },
+          "답장 이메일로 Ryomi 앱 <strong>30일 무료 이용</strong> 프로모션 코드를 보내드립니다. 이 코드는 고유 코드이며 하나의 기기(하나의 Apple ID)에서 1회만 사용할 수 있습니다.",
+          "또한 홍보에 사용할 고유 파트너 프로모션 코드도 함께 발급됩니다. 이 파트너 코드는 <strong>“Pick Any 3 Animations”</strong> 팩에 <strong>30% 할인</strong>을 제공합니다(두 개의 팩 슬롯 모두 적용).",
+          "파트너 코드 홍보 방식은 자유롭게 선택할 수 있습니다. 게시물, 릴스, 쇼츠, 지인 추천 등 어떤 방식이든 가능합니다.",
+          "코드와 함께 파트너 코드 실적을 실시간으로 확인할 수 있는 전용 비공개 링크가 제공됩니다. 웹 브라우저에서 코드 사용 횟수, 구매 국가, 환불 내역, 예상 수익, 고유 구매 번호(Apple 거래 ID 끝자리), 정산 내역을 온라인으로 확인할 수 있습니다.",
+          "모든 거래는 Apple 시스템을 통해 검증되어 서버에 기록됩니다. 허위 구매를 시도하지 마세요 — 위조된 요청은 자동으로 거부되며, 모든 환불 역시 시스템에 반영되어 정산에서 자동 차감됩니다."
+        ],
+        tiersTitle: "수수료 구간",
+        tiersIntro: "수수료는 파트너 코드로 판매된 Pick 3 팩 1건당 고정 순매출 기준 <strong>$5.00 USD</strong>로 계산됩니다(App Store 수수료, 국가별 부가가치세/세금, 환율 변동을 반영하여 항상 단순하고 예측 가능하게 정산됩니다).",
+        thVolume: "기간별 순매출",
+        thRate: "적용 비율",
+        tiersNotes: [
+          "<strong>구간 상승 방식:</strong> 달성한 비율은 해당 기간의 전체 순매출에 적용됩니다. 기간 중 또는 60일 보류 기간 중 환불이 발생해 매출이 기준 아래로 내려가면 실제 매출에 따라 비율이 자동으로 재계산됩니다.",
+          "<strong>대형 크리에이터 및 에이전시:</strong> 대규모 팔로워를 보유하고 높은 판매량을 계획 중이라면 <strong>nicklimoapps@gmail.com</strong>으로 문의해 별도 조건을 협의할 수 있습니다."
+        ],
+        termsTitle: "공식 파트너 프로그램 약관",
+        termsIntro: "신청서를 제출하고 발급된 파트너 코드를 사용함으로써 다음 조건에 동의하게 됩니다.",
+        terms: [
+          {
+            title: "1. 정산 대상 구매",
+            body: [
+              "수수료는 파트너 코드가 적용된 “Pick Any 3 Animations” 팩의 유료 구매(두 슬롯 모두 해당)에 <strong>한해서만</strong> 지급됩니다. 개별 애니메이션, “Unlock All Forever”, 30일 이용권은 프로그램 대상에서 제외됩니다."
+            ]
+          },
+          {
+            title: "2. 프로모션 코드 및 판매 집계",
+            body: [
+              "파트너 코드는 하이픈 없는 연속 문자열이며 <strong>대소문자를 구분(case-sensitive)</strong>합니다. App Store에서 실제 결제가 이루어지고 Apple 거래의 암호화 검증을 통과한 경우에만 판매로 인정됩니다. 투명성을 위해 대시보드에 날짜, 구매 국가, Apple Transaction ID 끝자리가 표시됩니다."
+            ]
+          },
+          {
+            title: "3. 고정 순매출 기준 및 가격 변경",
+            body: [
+              "정산은 판매 1건당 고정 순매출 기준(현재 <strong>$5.00 USD</strong>)을 바탕으로 USD로 계산됩니다. 개발자는 App Store 가격과 순매출 기준을 변경할 수 있으며, 변경 사항은 <strong>신규 판매에만 적용</strong>되고 이미 기록된 과거 판매에는 소급 적용되지 않습니다."
+            ]
+          },
+          {
+            title: "4. 정산 기간 및 신규 파트너 규정",
+            body: [
+              "정산 기간은 달력 월 기준(UTC 1일~말일)이며 Apple 재무 보고 일정과 연동됩니다."
+            ],
+            list: [
+              "<strong>신규 파트너 규정:</strong> 코드 생성 시점 기준으로 당월 말까지 <strong>14일 이하</strong>가 남은 경우, 해당 잔여 일수는 다음 달 전체와 자동으로 합산되어 하나의 첫 정산 기간으로 집계됩니다.",
+              "기간이 종료되면 다음 기간을 위해 진행도 카운터가 초기화됩니다."
+            ]
+          },
+          {
+            title: "5. 60일 보류 기간 및 환불",
+            body: [
+              "모든 판매는 Apple 정산 일정 동기화 및 App Store 환불 방지를 위해 정산 기간 종료 후 <strong>60일(달력 기준)</strong>의 필수 보류 기간을 거칩니다."
+            ],
+            list: [
+              "구매가 환불 또는 취소(REFUND / REVOKE)되면 해당 판매는 자동 무효 처리되며 최종 수수료율과 지급액이 재계산됩니다.",
+              "드물게 기간 마감 이후 환불이나 카드사 지불 거절이 발생할 경우 해당 수수료는 향후 잔액에서 차감됩니다."
+            ]
+          },
+          {
+            title: "6. USDT 지급, 최소 기준 및 네트워크 수수료",
+            list: [
+              "정산금은 파트너가 제공한 지갑 주소와 네트워크로 <strong>USDT</strong> 수동 송금됩니다.",
+              "프로그램 자체 최소 출금 기준은 <strong>$0</strong>입니다(선택한 네트워크 수수료 및 거래소 기술적 최소 출금액을 초과하는 모든 금액이 지급되며, 그 미만 잔액은 소멸되지 않고 다음 기간으로 자동 이월됩니다).",
+              "<strong>USDT 송금 시 발생하는 거래소/네트워크 수수료는 지급액에서 차감됩니다.</strong> 수수료를 줄이려면 저렴한 네트워크(BEP20, TON, Arbitrum 등)를 권장합니다.",
+              "등록된 지급 정보는 개인 대시보드 하단에 항상 표시됩니다. 주소와 네트워크의 정확성에 대한 책임은 전적으로 파트너에게 있으며, 잘못된 주소나 네트워크로 전송된 자금은 복구되거나 보상되지 않습니다."
+            ]
+          },
+          {
+            important: true,
+            title: "7. 중요: 단일 이메일 규정 (계정 보안)",
+            body: [
+              "<strong>신청서를 보내고 코드를 발급받은 이메일 주소</strong>가 본 프로그램에서 귀하의 유일한 공식 식별자입니다."
+            ],
+            list: [
+              "모든 연락, 확인 및 요청(USDT 지갑 변경 포함)은 <strong>반드시 이 등록 이메일 주소로만</strong> 접수됩니다.",
+              "다른 이메일 주소로 보낸 요청은 처리되지 않으며 거절됩니다.",
+              "이메일 계정 접근 권한 관리는 전적으로 파트너 본인의 책임입니다. 이메일 접근 권한을 잃은 경우 다른 주소로 잔액이나 계정을 이전할 수 없으며, 새 이메일로 연락 시 별도의 신규 파트너 등록으로 간주됩니다."
+            ]
+          },
+          {
+            title: "8. 부정 행위 방지 (Anti-Fraud)",
+            body: [
+              "스팸, 허위·과장 광고, Ryomi 또는 Apple 공식 관계자 사칭, 인위적 구매 조작(구매 후 조직적 환불 포함)은 엄격히 금지됩니다. 비정상적으로 높은 환불률이나 부정 징후가 발견되면 개발자는 코드를 일시 중지하고 검토를 위해 지급을 보류하며 부정 수익을 취소할 수 있습니다."
+            ]
+          },
+          {
+            title: "9. 세금 및 독립적 지위",
+            body: [
+              "파트너는 독립적인 참여자로 활동하며(직원이나 대리인이 아님), 거주 국가의 법률에 따라 소득 신고 및 납세 의무를 스스로 부담합니다."
+            ]
+          },
+          {
+            title: "10. 약관 변경 및 참여 종료",
+            body: [
+              "개발자는 본 약관을 업데이트할 수 있으며(최신 버전은 항상 이 페이지에 게시됨) 참여를 일시 중지하거나 종료할 수 있습니다. 위반과 무관하고 60일 보류 기간을 통과한 정당한 수익은 판매 시점의 규정에 따라 지급됩니다."
+            ]
+          }
+        ],
+        faqTitle: "자주 묻는 질문",
+        faqs: [
+          {
+            q: "사용자는 $6.99를 결제하는데 왜 순매출 기준이 $5.00인가요?",
+            a: "$6.99에서 Apple이 국가별 부가가치세/세금(최대 20~25%)과 App Store 수수료를 공제하기 때문입니다. 고정 $5.00 기준을 통해 전 세계 모든 국가에 단순하고 일관된 계산을 적용합니다."
+          },
+          {
+            q: "개인 대시보드에 로그인 아이디와 비밀번호가 필요한가요?",
+            a: "아니요. 별도 로그인 없이 접속할 수 있는 긴 비공개 링크가 제공됩니다. 링크를 안전하게 보관하세요."
+          },
+          {
+            q: "정산금이 어디로 입금되는지 어디서 확인할 수 있나요?",
+            a: "등록된 이메일, USDT 지갑 주소, 네트워크명은 개인 대시보드 하단에 항상 표시됩니다."
+          },
+          {
+            q: "첫 정산은 언제 받게 되나요?",
+            a: "정산 월 종료 후 60일이 지나고, 지급 가능 잔액이 선택한 네트워크 수수료 및 거래소 기술적 최소 송금액을 넘으면 지급됩니다."
+          },
+          {
+            q: "USDT 지갑 주소를 변경할 수 있나요?",
+            a: "네, 정산 송금 전에 반드시 등록된 이메일 주소로 연락해 주시면 변경 가능합니다."
+          }
+        ],
+        applyTitle: "지원 방법",
+        applyIntro: "<strong>nicklimoapps@gmail.com</strong>으로 자유 형식의 이메일을 보내 아래 내용을 포함해 주세요.",
+        applySteps: [
+          "이름 (또는 닉네임)",
+          "USDT 지갑 주소 + 정확한 네트워크명 (예: TRC20 / BEP20 / TON / Arbitrum)",
+          "동의 문구: “Ryomi 파트너 프로그램 약관을 읽고 이에 동의합니다.”"
+        ],
+        applyMailBtn: "신청 이메일 보내기",
+        copyLabel: "복사",
+        copiedLabel: "복사됨",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "안녕하세요,\n\nRyomi 파트너 프로그램에 참여하고 싶습니다.\n\n1. 이름: \n2. USDT 지갑 주소 및 정확한 네트워크 (예: TRC20 / BEP20 / TON / Arbitrum): \n3. Ryomi 파트너 프로그램 약관을 읽고 이에 동의합니다.\n",
+        footerCopy: "© Ryomi. All rights reserved."
+      },
+
+      zh: {
+        pageTitle: "Ryomi 合作伙伴计划",
+        heroTitle: "Ryomi 合作伙伴计划",
+        heroApplyBtn: "立即申请",
+        heroAppStoreBtn: "在 App Store 下载 Ryomi",
+        howTitle: "运作方式",
+        howParagraphs: [
+          "请以自由格式发送申请邮件至 <strong>nicklimoapps@gmail.com</strong>。邮件中请务必注明您的姓名、用于接收结算的 USDT 钱包地址及准确的网络名称，并确认您接受本计划规则。",
+          { highlight: true, html: "此电子邮箱地址将作为识别您身份的唯一凭证。" },
+          "我们会在回复邮件中发送一个 <strong>30天免费体验</strong> Ryomi 应用的兑换码。该兑换码为一次性专属码，仅限在 1 台设备（1 个 Apple ID）上使用一次。",
+          "同时，您还将获得专属的合作伙伴优惠码用于推广。使用该优惠码购买 <strong>“Pick Any 3 Animations”</strong> 组合包可享受 <strong>7折（立减30%）</strong>优惠（适用于两个组合包名额）。",
+          "推广方式完全由您自主决定：图文帖子、Reels、Shorts、推荐给朋友或任何其他方式均可。",
+          "随优惠码一同发送的还有一个专属私密链接，您可在浏览器中实时在线查看优惠码的使用次数、买家国家/地区、退款记录、预计收益、唯一购买编号（Apple 交易 ID 后几位数字）以及历史结算记录。",
+          "所有交易均通过 Apple 系统验证并记录在服务器上。请勿尝试刷单或伪造购买——伪造请求会被系统自动拦截，所有退款也会同步记录并自动从结算中扣除。"
+        ],
+        tiersTitle: "分成比例",
+        tiersIntro: "佣金按每份通过合作优惠码售出的 Pick 3 组合包固定净基数 <strong>$5.00 USD</strong> 计算（该基数已综合考虑 App Store 抽成、各国增值税/税费及汇率波动，确保结算始终清晰可预期）。",
+        thVolume: "周期净销售额",
+        thRate: "您的分成比例",
+        tiersNotes: [
+          "<strong>阶梯升级规则：</strong>达到的分成比例适用于您当期全部净销售额。如在周期内或 60 天冻结期内发生退款导致销售额回落至门槛以下，系统将按实际销售额自动重新计算比例。",
+          "<strong>大型创作者与机构：</strong>如果您拥有较大粉丝规模并计划带来较高转化量，欢迎发邮件至 <strong>nicklimoapps@gmail.com</strong> 洽谈定制合作方案。"
+        ],
+        termsTitle: "合作伙伴计划官方条款",
+        termsIntro: "提交申请并使用所发放的合作优惠码，即表示您同意以下条款：",
+        terms: [
+          {
+            title: "1. 适用购买项目",
+            body: [
+              "佣金<strong>仅</strong>针对使用合作优惠码付费购买的 “Pick Any 3 Animations” 组合包（两个名额均适用）。单个动画、 “Unlock All Forever” 以及 30 天通行证不参与合作伙伴分成。"
+            ]
+          },
+          {
+            title: "2. 优惠码与销售统计",
+            body: [
+              "合作优惠码为不含连字符的连续字符，且<strong>严格区分大小写（case-sensitive）</strong>。仅当用户通过 App Store 完成真实付款并通过 Apple 交易加密校验后，才计为有效销售。为保证透明，个人看板会显示日期、买家国家/地区及 Apple Transaction ID 后几位字符。"
+            ]
+          },
+          {
+            title: "3. 固定净基数与价格调整",
+            body: [
+              "佣金以 USD 计价，按每笔销售固定净基数（当前为 <strong>$5.00 USD</strong>）核算，用以覆盖 Apple 抽成、地区税费/增值税及汇率差异。开发者有权调整 App Store 售价及净基数，任何调整<strong>仅适用于新产生的销售</strong>，绝不追溯修改已记录的历史订单。"
+            ]
+          },
+          {
+            title: "4. 结算周期与新伙伴规则",
+            body: [
+              "结算周期按自然月计算（UTC 每月 1 日至月末最后一天），并与 Apple 财务结算周期对齐。"
+            ],
+            list: [
+              "<strong>新伙伴规则：</strong>若您的优惠码创建时距离当月末剩余 <strong>14 天或更少</strong>，首月剩余天数将自动与下一个完整自然月合并，作为一个共同的首个结算周期。",
+              "每个周期结束后，下一周期的阶梯进度将重新归零计算。"
+            ]
+          },
+          {
+            title: "5. 60 天冻结期与退款处理",
+            body: [
+              "所有销售在结算周期结束后均需经过 <strong>60 个自然日</strong>的强制冻结期，以同步 Apple 回款并防范 App Store 退款风险。"
+            ],
+            list: [
+              "若发生退款或撤销（REFUND / REVOKE），对应订单将自动作废，您的最终分成比例及应结金额将重新计算。",
+              "在极少数情况下，若周期关闭后出现退款或银行拒付，相应佣金将从您后续余额中扣除。"
+            ]
+          },
+          {
+            title: "6. USDT 结算、起付门槛与网络手续费",
+            list: [
+              "结算款项由开发者手动以 <strong>USDT</strong> 转账至您提供的钱包地址和对应网络。",
+              "本计划自身起付门槛为 <strong>$0</strong>——只要金额高于所选网络手续费及交易所技术最低提币额即可结算；若低于该金额，余额不会作废，将自动滚存至下一周期。",
+              "<strong>USDT 转账产生的交易所/链上手续费从结算金额中扣除。</strong>为减少手续费损耗，建议使用低费率网络（如 BEP20、TON、Arbitrum 等）。",
+              "您当前的收款信息会始终显示在个人看板底部。请务必确保地址与网络准确无误——因填写错误导致转错地址或网络的资金无法找回，亦不予补发。"
+            ]
+          },
+          {
+            important: true,
+            title: "7. 重要：单一邮箱规则（账户安全）",
+            body: [
+              "<strong>您提交申请并接收优惠码的电子邮箱地址</strong>是您在本计划中的唯一官方身份标识。"
+            ],
+            list: [
+              "所有沟通、确认及任何变更请求（包括更换 USDT 钱包地址）<strong>仅接受来自该注册邮箱的邮件</strong>。",
+              "来自任何其他邮箱的请求均不予受理并直接拒绝。",
+              "保管邮箱访问权限完全由您自行负责。若丢失邮箱权限，无法将余额或账户转移至其他邮箱；使用新邮箱联系将视为新注册的独立合作伙伴。"
+            ]
+          },
+          {
+            title: "8. 反作弊条款（Anti-Fraud）",
+            body: [
+              "严禁发送垃圾信息、虚假宣传、冒充 Ryomi 或 Apple 官方代表，以及任何人为刷单行为（包括串通购买后申请退款）。如检测到异常高的退款率或欺诈迹象，开发者有权暂停优惠码、在核查期间暂扣结算并取消违规收益。"
+            ]
+          },
+          {
+            title: "9. 税务与独立身份",
+            body: [
+              "您以独立合作方身份参与本计划（非雇员或代理），并自行负责按照所在国家/地区法律申报收入及缴纳相关税费。"
+            ]
+          },
+          {
+            title: "10. 条款变更与终止合作",
+            body: [
+              "开发者有权更新本计划条款（最新版本始终发布于本页面），并有权暂停或终止合作。所有合规赚取、通过 60 天冻结期且不涉及违规的收益，均按销售发生时有效的规则予以结算。"
+            ]
+          }
+        ],
+        faqTitle: "常见问题",
+        faqs: [
+          {
+            q: "用户支付 $6.99，为什么净基数是 $5.00？",
+            a: "用户支付的 $6.99 中，Apple 会扣除当地增值税/销售税（视国家/地区最高达 20–25%）以及 App Store 抽成。固定 $5.00 净基数让全球各地区的计算都简单统一。"
+          },
+          {
+            q: "查看个人数据看板需要账号和密码吗？",
+            a: "不需要。您会收到一条免登录的专属长链接，请妥善保管，切勿泄露。"
+          },
+          {
+            q: "在哪里可以核对我的收款信息？",
+            a: "您绑定的邮箱、USDT 钱包地址和网络名称会始终显示在个人看板最下方。"
+          },
+          {
+            q: "什么时候能收到第一笔结算？",
+            a: "在您的结算月结束 60 天后，只要可结算余额足以覆盖所选网络手续费及交易所技术最低转账额，就会为您打款。"
+          },
+          {
+            q: "可以更换 USDT 钱包地址吗？",
+            a: "可以，但必须在打款前严格使用您绑定的注册邮箱发邮件告知。"
+          }
+        ],
+        applyTitle: "如何申请",
+        applyIntro: "请以自由格式发邮件至 <strong>nicklimoapps@gmail.com</strong>，并注明以下信息：",
+        applySteps: [
+          "您的姓名（或昵称）",
+          "USDT 钱包地址 + 准确的网络名称（例如：TRC20 / BEP20 / TON / Arbitrum）",
+          "确认声明：“我已阅读并接受 Ryomi 合作伙伴计划条款。”"
+        ],
+        applyMailBtn: "发送申请邮件",
+        copyLabel: "复制",
+        copiedLabel: "已复制",
+        mailSubject: "Ryomi Partner Program Application",
+        mailBody: "您好，\n\n我希望加入 Ryomi 合作伙伴计划。\n\n1. 姓名：\n2. USDT 钱包地址及准确网络（例如 TRC20 / BEP20 / TON / Arbitrum）：\n3. 我已阅读并接受 Ryomi 合作伙伴计划条款。\n",
+        footerCopy: "© Ryomi. 保留所有权利。"
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const copyLabelEl = document.getElementById("copyEmailLabel");
+    let currentLang = SITE_CONFIG.defaultLang;
+    let copyTimer = null;
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      if (I18N[urlLang]) return urlLang;
+
+      try {
+        const saved = localStorage.getItem(SITE_CONFIG.storageKey);
+        if (saved && I18N[saved]) return saved;
+      } catch (_) {}
+
+      return SITE_CONFIG.defaultLang;
+    }
+
+    function renderLanguage(lang) {
+      const t = I18N[lang] || I18N.en;
+      currentLang = I18N[lang] ? lang : "en";
+
+      document.documentElement.lang = currentLang;
+      document.title = t.pageTitle;
+      langSelect.value = currentLang;
+
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
+      document.getElementById("heroAppStoreBtn").textContent = t.heroAppStoreBtn;
+      document.getElementById("heroAppStoreBtn").href = SITE_CONFIG.appStoreUrl;
+
+      document.getElementById("howTitle").textContent = t.howTitle;
+      document.getElementById("howBody").innerHTML = t.howParagraphs.map(item => {
+        if (typeof item === "object" && item.highlight) {
+          return `<p class="highlight-note">${item.html}</p>`;
+        }
+        return `<p>${item}</p>`;
+      }).join("");
+
+      document.getElementById("tiersTitle").textContent = t.tiersTitle;
+      document.getElementById("tiersIntro").innerHTML = t.tiersIntro;
+      document.getElementById("thVolume").textContent = t.thVolume;
+      document.getElementById("thRate").textContent = t.thRate;
+      document.getElementById("tiersNotes").innerHTML = t.tiersNotes.map(n => `<li>${n}</li>`).join("");
+
+      document.getElementById("termsTitle").textContent = t.termsTitle;
+      document.getElementById("termsIntro").textContent = t.termsIntro;
+      document.getElementById("termsList").innerHTML = t.terms.map(term => {
+        const bodyHtml = (term.body || []).map(p => `<p>${p}</p>`).join("");
+        const listHtml = term.list ? `<ul>${term.list.map(li => `<li>${li}</li>`).join("")}</ul>` : "";
+        return `
+          <article class="term-card${term.important ? " important" : ""}">
+            <h3>${term.title}</h3>
+            ${bodyHtml}
+            ${listHtml}
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("faqTitle").textContent = t.faqTitle;
+      document.getElementById("faqList").innerHTML = t.faqs.map(item => `
+        <details class="faq-item">
+          <summary>${item.q}</summary>
+          <div class="faq-answer">${item.a}</div>
+        </details>
+      `).join("");
+
+      document.getElementById("applyTitle").textContent = t.applyTitle;
+      document.getElementById("applyIntro").innerHTML = t.applyIntro;
+      document.getElementById("applySteps").innerHTML = t.applySteps.map(s => `<li><span>${s}</span></li>`).join("");
+
+      const mailBtn = document.getElementById("applyMailBtn");
+      mailBtn.textContent = t.applyMailBtn;
+      mailBtn.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
+
+      copyLabelEl.textContent = t.copyLabel;
+      document.getElementById("footerCopy").textContent = t.footerCopy;
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      const next = e.target.value;
+      try {
+        localStorage.setItem(SITE_CONFIG.storageKey, next);
+      } catch (_) {}
+      renderLanguage(next);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SITE_CONFIG.email);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = SITE_CONFIG.email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const t = I18N[currentLang] || I18N.en;
+      copyLabelEl.textContent = t.copiedLabel;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyLabelEl.textContent = (I18N[currentLang] || I18N.en).copyLabel;
+      }, 1800);
+    });
+
+    renderLanguage(detectInitialLang());
+  </script>
+</body>
+</html>
