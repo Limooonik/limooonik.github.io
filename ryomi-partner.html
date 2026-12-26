@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ryomi Partner Program</title>
-  <meta name="description" content="Official Ryomi iOS animated widgets Partner Program — earn 20% to 40% commission.">
+  <meta name="description" content="Official Ryomi iOS animated widgets Partner Program — earn a flat 30% commission.">
   <meta name="theme-color" content="#0B0C10">
   <link rel="icon" type="image/jpeg" href="RyomiIcon.jpg">
   <style>
@@ -287,7 +287,7 @@
     }
 
     th, td {
-      padding: 14px 18px;
+      padding: 14px 16px;
       text-align: left;
       font-size: 15px;
     }
@@ -295,7 +295,7 @@
     th {
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: rgba(255, 255, 255, 0.03);
@@ -312,9 +312,22 @@
       border-bottom: none;
     }
 
+    th:not(:first-child),
+    td:not(:first-child) {
+      white-space: nowrap;
+    }
+
     th:last-child,
     td:last-child {
       text-align: right;
+    }
+
+    .old-price {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-size: 13.5px;
+      margin-right: 6px;
+      font-weight: 400;
     }
 
     .rate-badge {
@@ -603,7 +616,8 @@
       }
 
       th, td {
-        padding: 12px 14px;
+        padding: 11px 12px;
+        font-size: 14px;
       }
     }
   </style>
@@ -657,37 +671,39 @@
       <div class="prose" id="howBody"></div>
     </section>
 
-    <!-- Block 3: Commission Scale -->
+    <!-- Block 3: Commission -->
     <section class="section">
-      <h2 id="tiersTitle"></h2>
+      <h2 id="commissionTitle"></h2>
       <div class="prose">
-        <p id="tiersIntro"></p>
+        <p id="commissionIntro"></p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th id="thVolume"></th>
-              <th id="thRate"></th>
+              <th id="thProduct"></th>
+              <th id="thPrice"></th>
+              <th id="thBase"></th>
+              <th id="thPayout"></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>$0 – $99.99</td>
-              <td><span class="rate-badge">20%</span></td>
+              <td><strong>Pick Any 3 Animations</strong></td>
+              <td><span class="old-price">$9.99</span>$6.99</td>
+              <td>$5.00</td>
+              <td><span class="rate-badge">$1.50</span></td>
             </tr>
             <tr>
-              <td>$100 – $999.99</td>
-              <td><span class="rate-badge">30%</span></td>
-            </tr>
-            <tr>
-              <td>$1,000+</td>
-              <td><span class="rate-badge">40%</span></td>
+              <td><strong>Everything Forever</strong></td>
+              <td><span class="old-price">$19.99</span>$13.99</td>
+              <td>$10.00</td>
+              <td><span class="rate-badge">$3.00</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <ul class="bullet-list" id="tiersNotes"></ul>
+      <ul class="bullet-list" id="commissionNotes"></ul>
     </section>
 
     <!-- Block 4: Official Terms -->
@@ -744,21 +760,22 @@
         heroAppStoreBtn: "Download Ryomi on the App Store",
         howTitle: "How It Works",
         howParagraphs: [
-          "Send a free-form application email to <strong>nicklimoapps@gmail.com</strong>. Include your preferred payout method (bank transfer, Payoneer, PayPal, etc.), your real recipient details (first and last name and account details), and confirmation that you accept the program terms.",
+          "Send a free-form email to <strong>nicklimoapps@gmail.com</strong> confirming that you accept the program terms. You do not need a blog, followers, or payout details to get started.",
           { highlight: true, html: "This email address will serve as the sole method of identifying you." },
-          "The partner program provides <strong>free promo access to Ryomi without watermarks</strong> for demonstrating and promoting the app. To receive promo access and be set up for payouts, you must provide your chosen payout method and real recipient details (first name, last name, and account details). <strong>Free promo access is issued only after verifying the authenticity and accuracy of these details.</strong>",
-          "If you would like to receive payouts in <strong>cryptocurrency</strong>, this option and the terms for issuing promo access are discussed individually by email.",
-          "In a reply email, you will receive your own unique partner promo code to share. This partner promo code gives a <strong>30% discount</strong> on the <strong>Pick Any 3 Animations</strong> pack (valid for both pack slots).",
-          "You choose how to share your partner promo code: posts, Reels, Shorts, recommending it to friends, or any other method.",
-          "Along with your code, you will receive a unique private link to track your partner promo code in real time. Online in your browser, you will see how many times your code was used, the buyer's country, refunds, estimated earnings, the unique purchase number (the last digits of the Apple transaction ID), and your payout history.",
-          "All transactions are verified through Apple's system and recorded on the server. Do not attempt to fake or manipulate purchases — forged requests are automatically rejected, and all refunds are also tracked by the system and automatically deducted from calculations."
+          "In a reply email, you will receive your unique partner promo code, a private link to your real-time stats page, and <strong>free 30-day promo access to Ryomi without watermarks</strong> so you can demonstrate the live widgets.",
+          "Your partner promo code gives buyers a <strong>30% discount</strong> on <strong>Pick Any 3 Animations</strong> ($9.99 → $6.99) and <strong>Everything Forever</strong> ($19.99 → $13.99), and you earn a flat <strong>30% commission</strong> on every sale.",
+          "You choose how to share your partner code: show your phone to friends, classmates, or coworkers, share in group chats, post Reels or Shorts, or any other method.",
+          "Online in your browser via your private link, you will see how many times your code was used, the buyer's country, refunds, estimated earnings, the unique purchase number (the last digits of the Apple transaction ID), and your payout history.",
+          "All transactions are verified through Apple's system and recorded on the server. When you are ready to withdraw available earnings, simply email us from your registered address to agree on your payout method and details."
         ],
-        tiersTitle: "Commission Rates",
-        tiersIntro: "Commission is calculated from a fixed net base of <strong>$5.00 USD</strong> per sold copy of the Pick 3 pack using a partner code (this base already accounts for App Store fees, regional VAT/taxes, and currency exchange differences so calculations stay simple and predictable).",
-        thVolume: "Net Volume per Period",
-        thRate: "Your Rate",
-        tiersNotes: [
-          "<strong>How tier progression works:</strong> the achieved rate applies to your entire net volume for the current period. If a refund during the period or the 60-day hold drops your volume below a threshold, your rate is automatically recalculated based on actual volume.",
+        commissionTitle: "Flat 30% Commission",
+        commissionIntro: "Your commission is a flat <strong>30%</strong> calculated from a fixed net base per sale (this base already accounts for App Store fees, regional VAT/taxes, and currency exchange differences so calculations stay simple and predictable).",
+        thProduct: "Eligible Purchase",
+        thPrice: "Price (-30%)",
+        thBase: "Net Base",
+        thPayout: "Your 30%",
+        commissionNotes: [
+          "<strong>No deadlines and no resets:</strong> your earnings accumulate indefinitely with no monthly targets — sell at your own pace over weeks, months, or a year.",
           "<strong>Large creators and agencies:</strong> if you have a large audience and plan to drive high traffic volume, email <strong>nicklimoapps@gmail.com</strong> to arrange custom terms."
         ],
         termsTitle: "Official Partner Program Terms",
@@ -767,7 +784,7 @@
           {
             title: "1. Eligible Purchases",
             body: [
-              "Commission is earned <strong>only</strong> on paid purchases of the “Pick Any 3 Animations” pack made with an applied partner code (both pack slots). Individual animations, “Unlock All Forever”, and the 30-day pass are not eligible for partner commission."
+              "Commission is earned <strong>only</strong> on paid purchases of “Pick Any 3 Animations” (both pack slots) and “Everything Forever” made with an applied partner code. Individual animations and the 30-day pass are not eligible for partner commission."
             ]
           },
           {
@@ -779,38 +796,38 @@
           {
             title: "3. Fixed Net Base and Price Changes",
             body: [
-              "Commission is calculated in USD using a fixed net base per sale (currently <strong>$5.00 USD</strong>), which accounts for Apple's fee, regional taxes/VAT, and currency fluctuations. The developer reserves the right to change App Store prices and the net base. Any changes apply <strong>only to new sales</strong> and never retroactively alter previously recorded sales."
+              "Commission is calculated in USD at a flat <strong>30%</strong> rate on a fixed net base per sale (currently <strong>$5.00 USD</strong> for “Pick Any 3 Animations” and <strong>$10.00 USD</strong> for “Everything Forever”), which accounts for Apple's fee, regional taxes/VAT, and currency fluctuations. The developer reserves the right to change App Store prices, commission rates, and the net base. Any changes apply <strong>only to new sales</strong> and never retroactively alter previously recorded sales."
             ]
           },
           {
-            title: "4. Billing Period and New Partner Rule",
+            title: "4. Lifetime Accumulation and Payout Requests",
             body: [
-              "The billing period follows the calendar month (from the 1st to the last day of the month, UTC) and aligns with Apple's financial reporting."
+              "There are no monthly billing periods, minimum sales quotas, or progress resets. Your sales and earnings accumulate indefinitely."
             ],
             list: [
-              "<strong>New partner rule:</strong> if your code is created with <strong>14 days or fewer</strong> remaining in the current month, those initial days are automatically merged with the following full calendar month into a single first billing period.",
-              "After each period ends, the tier progress counter resets for the next period."
+              "Payouts are initiated <strong>upon your request</strong> sent from your registered email address for any balance that has completed the 60-day hold period."
             ]
           },
           {
             title: "5. 60-Day Hold Period and Refunds",
             body: [
-              "All sales are subject to a mandatory <strong>60-calendar-day hold</strong> after the end of the billing period. This aligns with Apple's payout schedule and protects against App Store refunds."
+              "Every sale is subject to a mandatory <strong>60-calendar-day hold</strong> from the date of purchase. This aligns with Apple's payout schedule and protects against App Store refunds."
             ],
             list: [
-              "When a purchase is refunded or revoked (REFUND / REVOKE), the sale is automatically voided and your final tier rate and payout amount are recalculated.",
-              "In the rare event that a refund or bank chargeback occurs after a period is closed, the corresponding commission amount is deducted from your future balance."
+              "When a purchase is refunded or revoked (REFUND / REVOKE), the sale is automatically voided and its commission is removed from your balance.",
+              "In the rare event that a refund or bank chargeback occurs after a payout has been sent, the corresponding commission amount is deducted from your future balance."
             ]
           },
           {
             title: "6. Payout Methods, Threshold, and Fees",
             list: [
+              "Payout details are not required at signup — your payout method and recipient details are agreed upon via your registered email when you request a payout.",
               "Payouts are sent manually using available methods — <strong>bank transfer, Payoneer, PayPal</strong>, or another agreed option depending on your country, amount, and payment system availability. <strong>Cryptocurrency</strong> payouts are discussed individually by email.",
-              "The program minimum payout threshold is <strong>$0</strong>. The actual minimum transfer amount depends on your country, chosen payout method, and the payment provider's technical limits. If your balance is below that minimum or does not cover the transfer fee, it does not expire and automatically rolls over to the next period.",
+              "The program minimum payout threshold is <strong>$0</strong>. The actual minimum transfer amount depends on your country, chosen payout method, and the payment provider's technical limits. If your balance is below that minimum or does not cover the transfer fee, it never expires and remains on your balance.",
               "<strong>All payment provider, currency conversion, network, or recipient bank fees are deducted from the payout amount.</strong>",
-              "To clarify available payout methods, estimated minimums, and fees for your specific situation, email <strong>nicklimoapps@gmail.com</strong> before starting or prior to payout.",
+              "To clarify available payout methods, estimated minimums, and fees for your specific situation, email <strong>nicklimoapps@gmail.com</strong> at any time.",
               "Depending on the selected method (such as bank transfer or Payoneer), the payment provider requires the account holder's <strong>real first and last name in Latin characters</strong> matching the account details (transfers to third-party accounts are not supported in such cases). You are solely responsible for the accuracy of your provided details — funds sent using incorrect details cannot be recovered or reimbursed.",
-              "Free promo access to the app is issued manually after verifying payout details and remains at the developer's discretion."
+              "Free 30-day promo access to the app is issued manually via an App Store code and remains at the developer's discretion."
             ]
           },
           {
@@ -820,7 +837,7 @@
               "The <strong>email address from which you submit your application and to which your promo code is issued</strong> is your sole official identifier in the program."
             ],
             list: [
-              "All correspondence, confirmations, and requests (including agreeing on or changing your payout method and details) are accepted <strong>strictly from this email address</strong>.",
+              "All correspondence, confirmations, and requests (including requesting a payout or agreeing on / changing your payout method and details) are accepted <strong>strictly from this email address</strong>.",
               "Requests sent from any other email address are not processed and will be rejected.",
               "Maintaining access to your email account is entirely your responsibility. If you lose access to your email, transferring your balance or account to another address is not possible; contacting us from a new email is treated as registering a new independent partner."
             ]
@@ -847,20 +864,24 @@
         faqTitle: "Frequently Asked Questions",
         faqs: [
           {
-            q: "Why is the net base $5.00 if the user pays $6.99?",
-            a: "From $6.99, Apple deducts local VAT/sales taxes (up to 20–25% depending on the country) and the App Store commission. A fixed $5.00 net base keeps calculations simple and uniform across all countries."
+            q: "Do I need a blog or a large audience to join?",
+            a: "No. There are no requirements for followers or social media reach. You can simply recommend Ryomi to friends, classmates, coworkers, in group chats, or on any small social page."
+          },
+          {
+            q: "Why is the net base $5.00 / $10.00 if the user pays $6.99 / $13.99?",
+            a: "From $6.99 or $13.99, Apple deducts local VAT/sales taxes (up to 20–25% depending on the country) and the App Store commission. Fixed net bases keep calculations simple and uniform across all countries."
           },
           {
             q: "Do I need a login and password for my personal dashboard?",
             a: "No. You receive a long private link with no login required. Keep this link confidential."
           },
           {
-            q: "Where can I check where my payouts will be sent?",
-            a: "Your payout method and details are agreed upon via your registered email. For security reasons, full payment details are not published in your private dashboard — only your registered email and agreed payout method (or masked last digits) are displayed."
+            q: "When do I provide my payout details?",
+            a: "Only when you are ready to request a payout. Your payout method and details are agreed upon via your registered email. For security reasons, full payment details are never published in your private dashboard."
           },
           {
-            q: "When will I receive my first payout?",
-            a: "60 days after the end of your billing month, as soon as your payable balance covers the fee and technical minimum of your chosen payout method."
+            q: "When can I request my first payout?",
+            a: "60 calendar days after a sale is completed, its commission becomes available for withdrawal. You can request a payout at any time from your registered email as soon as your available balance covers the fee and technical minimum of your chosen payout method."
           },
           {
             q: "Can I change my payout method or details?",
@@ -872,17 +893,17 @@
           }
         ],
         applyTitle: "How to Apply",
-        applyIntro: "Send a free-form email to <strong>nicklimoapps@gmail.com</strong> and include:",
+        applyIntro: "Send a simple free-form email to <strong>nicklimoapps@gmail.com</strong> — no payout details needed to start:",
         applySteps: [
-          "Your real first and last name (in Latin characters for bank or Payoneer payouts)",
-          "Preferred payout method (bank transfer, Payoneer, PayPal, etc.) and account details — or a note that you would like to discuss cryptocurrency payouts",
-          "Confirmation: “I have read and accept the Ryomi Partner Program Terms.”"
+          "Write from the email address you want to use as your permanent account identifier",
+          "Include confirmation: “I have read and accept the Ryomi Partner Program Terms.”",
+          "Receive your reply with your unique partner code (30% off), your private stats link, and free 30-day promo access to Ryomi without watermarks"
         ],
         applyMailBtn: "Send Application Email",
         copyLabel: "Copy",
         copiedLabel: "Copied",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Hi,\n\nI would like to join the Ryomi Partner Program.\n\n1. First and last name: \n2. Preferred payout method (bank transfer / Payoneer / PayPal / discuss crypto) & account details: \n3. I have read and accept the Ryomi Partner Program Terms.\n",
+        mailBody: "Hi,\n\nI would like to join the Ryomi Partner Program.\n\nI have read and accept the Ryomi Partner Program Terms.\n",
         footerCopy: "© Ryomi. All rights reserved."
       },
 
@@ -893,21 +914,22 @@
         heroAppStoreBtn: "Ryomi im App Store laden",
         howTitle: "So funktioniert es",
         howParagraphs: [
-          "Sende eine formlose Bewerbungs-E-Mail an <strong>nicklimoapps@gmail.com</strong>. Gib deine gewünschte Auszahlungsmethode (Banküberweisung, Payoneer, PayPal usw.), deine realen Empfängerdaten (Vor- und Nachname sowie Kontodaten) und die Bestätigung an, dass du die Programmbedingungen akzeptierst.",
+          "Sende eine formlose E-Mail an <strong>nicklimoapps@gmail.com</strong> und bestätige, dass du die Programmbedingungen akzeptierst. Für den Start brauchst du weder einen Blog noch Follower oder Zahlungsdaten.",
           { highlight: true, html: "Diese E-Mail-Adresse dient als einzige Methode zu deiner Identifikation." },
-          "Das Partnerprogramm bietet einen <strong>kostenlosen Promo-Zugang zu Ryomi ohne Wasserzeichen</strong> zur Demonstration und Bewerbung der App. Um den Promo-Zugang zu erhalten und für Auszahlungen eingerichtet zu werden, musst du die gewählte Zahlungsmethode sowie reale Empfängerdaten (Vorname, Nachname und Kontodaten) angeben. <strong>Der kostenlose Promo-Zugang wird erst nach Überprüfung der Echtheit und Korrektheit dieser Angaben freigeschaltet.</strong>",
-          "Wenn du Auszahlungen in <strong>Kryptowährung</strong> erhalten möchtest, werden diese Option sowie die Bedingungen für den Promo-Zugang individuell per E-Mail besprochen.",
-          "In der Antwort-E-Mail erhältst du deinen persönlichen, einzigartigen Partner-Promo-Code zum Teilen. Dieser Partner-Code gewährt <strong>30 % Rabatt</strong> auf das Paket <strong>„Pick Any 3 Animations“</strong> (gilt für beide Paket-Slots).",
-          "Wie du den Partner-Code verbreitest, entscheidest du selbst: Posts, Reels, Shorts, Empfehlungen an Freunde oder beliebige andere Wege.",
-          "Zusammen mit dem Code erhältst du einen einzigartigen privaten Link, um die Aktivität deines Partner-Codes live zu verfolgen. Online im Browser siehst du, wie oft dein Code genutzt wurde, aus welchem Land der Kauf stammt, Rückerstattungen, den geschätzten Betrag, die eindeutige Kaufnummer (die letzten Ziffern der Apple-Transaktions-ID) sowie deine Auszahlungshistorie.",
-          "Alle Transaktionen werden über das Apple-System verifiziert und auf dem Server gespeichert. Versuche nicht, Käufe zu manipulieren — gefälschte Anfragen werden automatisch abgelehnt, und alle Rückerstattungen werden ebenfalls vom System erfasst und automatisch abgezogen."
+          "In der Antwort-E-Mail erhältst du deinen persönlichen Partner-Promo-Code, einen privaten Link zu deiner Live-Statistik sowie einen <strong>kostenlosen 30-Tage-Promo-Zugang zu Ryomi ohne Wasserzeichen</strong>, um die animierten Widgets zu zeigen.",
+          "Dein Partner-Code gewährt Käufern <strong>30 % Rabatt</strong> auf <strong>Pick Any 3 Animations</strong> ($9.99 → $6.99) und <strong>Everything Forever</strong> ($19.99 → $13.99) — und du verdienst feste <strong>30 % Provision</strong> an jedem Verkauf.",
+          "Wie du deinen Code teilst, entscheidest du selbst: Freunden, Kommilitonen oder Kollegen auf deinem iPhone zeigen, in Gruppenchats, Reels, Shorts oder auf jedem anderen Weg.",
+          "Online im Browser siehst du über deinen privaten Link, wie oft dein Code genutzt wurde, aus welchem Land der Kauf stammt, Rückerstattungen, geschätzte Einnahmen, die eindeutige Kaufnummer (die letzten Ziffern der Apple-Transaktions-ID) sowie deine Auszahlungshistorie.",
+          "Alle Transaktionen werden über das Apple-System verifiziert und auf dem Server gespeichert. Sobald du dein verfügbares Guthaben auszahlen möchtest, schreibst du einfach von deiner registrierten E-Mail-Adresse, um Zahlungsmethode und Kontodaten abzustimmen."
         ],
-        tiersTitle: "Provisionsstufen",
-        tiersIntro: "Die Provision wird auf Basis eines festen Nettobetrags von <strong>5,00 USD</strong> pro verkauftem Pick-3-Paket mit Partner-Code berechnet (dieser Betrag berücksichtigt bereits App-Store-Gebühren, regionale MwSt./Steuern und Wechselkursschwankungen für eine einfache und planbare Abrechnung).",
-        thVolume: "Nettoumsatz pro Zeitraum",
-        thRate: "Dein Satz",
-        tiersNotes: [
-          "<strong>So steigt dein Satz:</strong> Der erreichte Prozentsatz gilt für deinen gesamten Nettoumsatz des aktuellen Zeitraums. Fällt der Umsatz durch eine Rückerstattung während des Zeitraums oder der 60-tägigen Haltefrist unter eine Schwelle, wird der Satz automatisch anhand des tatsächlichen Umsatzes neu berechnet.",
+        commissionTitle: "Feste 30 % Provision",
+        commissionIntro: "Deine Provision beträgt pauschal <strong>30 %</strong> auf Basis eines festen Nettobetrags pro Verkauf (dieser berücksichtigt bereits App-Store-Gebühren, regionale MwSt./Steuern und Wechselkursdifferenzen für eine einfache, planbare Abrechnung).",
+        thProduct: "Berechtigter Kauf",
+        thPrice: "Preis (-30 %)",
+        thBase: "Nettobasis",
+        thPayout: "Deine 30 %",
+        commissionNotes: [
+          "<strong>Keine Fristen, kein Zurücksetzen:</strong> Deine Verkäufe und Einnahmen werden unbefristet gesammelt — ganz ohne monatliche Ziele, in deinem eigenen Tempo über Wochen, Monate oder ein Jahr.",
           "<strong>Große Creator und Agenturen:</strong> Wenn du eine große Reichweite hast und hohes Verkaufsvolumen planst, schreibe an <strong>nicklimoapps@gmail.com</strong> für individuelle Konditionen."
         ],
         termsTitle: "Offizielle Bedingungen des Partnerprogramms",
@@ -916,7 +938,7 @@
           {
             title: "1. Teilnahmeberechtigte Käufe",
             body: [
-              "Provision wird <strong>ausschließlich</strong> für bezahlte Käufe des Pakets „Pick Any 3 Animations“ mit angewendetem Partner-Code gutgeschrieben (beide Paket-Slots). Einzelne Animationen, „Unlock All Forever“ und der 30-Tage-Pass sind vom Partnerprogramm ausgeschlossen."
+              "Provision wird <strong>ausschließlich</strong> für bezahlte Käufe von „Pick Any 3 Animations“ (beide Paket-Slots) und „Everything Forever“ mit angewendetem Partner-Code gutgeschrieben. Einzelne Animationen und der 30-Tage-Pass sind vom Partnerprogramm ausgeschlossen."
             ]
           },
           {
@@ -928,38 +950,38 @@
           {
             title: "3. Feste Nettobasis und Preisänderungen",
             body: [
-              "Die Berechnung erfolgt in USD auf Grundlage einer festen Nettobasis pro Verkauf (derzeit <strong>5,00 USD</strong>), die Apple-Gebühren, lokale Steuern/MwSt. und Währungsschwankungen ausgleicht. Der Entwickler darf App-Store-Preise und Nettobasis anpassen. Änderungen gelten <strong>ausschließlich für neue Verkäufe</strong> und verändern niemals rückwirkend bereits erfasste Verkäufe."
+              "Die Berechnung erfolgt in USD mit einem festen Satz von <strong>30 %</strong> auf eine feste Nettobasis pro Verkauf (derzeit <strong>5,00 USD</strong> für „Pick Any 3 Animations“ und <strong>10,00 USD</strong> für „Everything Forever“), die Apple-Gebühren, lokale Steuern/MwSt. und Währungsschwankungen ausgleicht. Der Entwickler darf App-Store-Preise, Provisionssätze und Nettobasis anpassen. Änderungen gelten <strong>ausschließlich für neue Verkäufe</strong> und verändern niemals rückwirkend bereits erfasste Verkäufe."
             ]
           },
           {
-            title: "4. Abrechnungszeitraum und Regel für neue Partner",
+            title: "4. Unbefristetes Sammeln und Auszahlung auf Anfrage",
             body: [
-              "Der Abrechnungszeitraum entspricht dem Kalendermonat (vom 1. bis zum letzten Tag des Monats, UTC) und orientiert sich an der Finanzabrechnung von Apple."
+              "Es gibt keine monatlichen Abrechnungszeiträume, Mindestverkaufsziele oder Zähler-Resets. Deine Verkäufe und Einnahmen sammeln sich zeitlich unbegrenzt an."
             ],
             list: [
-              "<strong>Regel für Neueinsteiger:</strong> Wird dein Code erstellt, wenn bis zum Monatsende noch <strong>14 Tage oder weniger</strong> verbleiben, werden diese ersten Tage automatisch mit dem darauffolgenden vollen Kalendermonat zu einem ersten Abrechnungszeitraum zusammengefasst.",
-              "Nach Abschluss eines Zeitraums wird der Fortschrittszähler für den nächsten Zeitraum zurückgesetzt."
+              "Auszahlungen erfolgen <strong>auf deine Anfrage</strong> von deiner registrierten E-Mail-Adresse für jedes Guthaben, das die 60-tägige Haltefrist durchlaufen hat."
             ]
           },
           {
             title: "5. 60-tägige Haltefrist und Rückerstattungen",
             body: [
-              "Alle Verkäufe unterliegen einer obligatorischen Haltefrist von <strong>60 Kalendertagen</strong> nach Ende des Abrechnungszeitraums, um mit Apple-Auszahlungen synchron zu bleiben und vor App-Store-Rückerstattungen zu schützen."
+              "Jeder Verkauf unterliegt einer obligatorischen Haltefrist von <strong>60 Kalendertagen</strong> ab Kaufdatum, um mit Apple-Auszahlungen synchron zu bleiben und vor App-Store-Rückerstattungen zu schützen."
             ],
             list: [
-              "Bei einer Rückerstattung oder Stornierung (REFUND / REVOKE) wird der Verkauf automatisch storniert und der endgültige Provisionssatz sowie der Auszahlungsbetrag werden neu berechnet.",
-              "Sollte im seltenen Ausnahmefall nach Abschluss eines Zeitraums eine Rückerstattung oder Rückbuchung erfolgen, wird die entsprechende Provision vom künftigen Guthaben abgezogen."
+              "Bei einer Rückerstattung oder Stornierung (REFUND / REVOKE) wird der Verkauf automatisch storniert und die entsprechende Provision aus deinem Guthaben entfernt.",
+              "Sollte im seltenen Ausnahmefall nach einer Auszahlung eine Rückerstattung oder Rückbuchung erfolgen, wird die entsprechende Provision vom künftigen Guthaben abgezogen."
             ]
           },
           {
             title: "6. Auszahlungsmethoden, Mindestbetrag und Gebühren",
             list: [
+              "Zahlungsdaten sind bei der Anmeldung nicht erforderlich — Methode und Empfängerdaten werden erst bei deiner Auszahlungsanfrage über deine registrierte E-Mail abgestimmt.",
               "Auszahlungen erfolgen manuell über verfügbare Methoden — <strong>Banküberweisung, Payoneer, PayPal</strong> oder eine andere vereinbarte Option, abhängig von deinem Land, dem Betrag und den aktuellen Möglichkeiten der Zahlungssysteme. Auszahlungen in <strong>Kryptowährung</strong> werden individuell per E-Mail besprochen.",
-              "Der programmseitige Mindestbetrag liegt bei <strong>0 $</strong>. Der tatsächliche Mindestbetrag für eine Überweisung hängt von deinem Land, der gewählten Methode und den technischen Limits des Zahlungsanbieters ab. Liegt dein Guthaben darunter oder deckt die Gebühr nicht, verfällt es nicht, sondern wird automatisch auf den nächsten Zeitraum übertragen.",
+              "Der programmseitige Mindestbetrag liegt bei <strong>0 $</strong>. Der tatsächliche Mindestbetrag für eine Überweisung hängt von deinem Land, der gewählten Methode und den technischen Limits des Zahlungsanbieters ab. Liegt dein Guthaben darunter oder deckt die Gebühr nicht, verfällt es niemals und bleibt auf deinem Konto bestehen.",
               "<strong>Alle Gebühren des Zahlungsanbieters, Währungsumrechnungs-, Netzwerk- oder Empfängerbankgebühren werden vom Auszahlungsbetrag abgezogen.</strong>",
-              "Um verfügbare Auszahlungsmethoden, ungefähre Mindestbeträge und Gebühren für deine Situation vorab zu klären, schreibe an <strong>nicklimoapps@gmail.com</strong>.",
+              "Um verfügbare Auszahlungsmethoden, ungefähre Mindestbeträge und Gebühren für deine Situation zu klären, schreibe jederzeit an <strong>nicklimoapps@gmail.com</strong>.",
               "Je nach gewählter Methode (z. B. Banküberweisung oder Payoneer) verlangt der Zahlungsdienst den <strong>realen Vor- und Nachnamen des Kontoinhabers in lateinischen Buchstaben</strong> passend zu den Kontodaten (Überweisungen auf Konten Dritter sind in solchen Fällen nicht möglich). Du trägst die alleinige Verantwortung für die Richtigkeit der Angaben — falsch überwiesene Beträge können nicht wiederhergestellt oder erstattet werden.",
-              "Die Vergabe des kostenlosen Promo-Zugangs erfolgt manuell nach Prüfung der Zahlungsdaten und liegt im Ermessen des Entwicklers."
+              "Der kostenlose 30-Tage-Promo-Zugang zur App wird manuell als App-Store-Code vergeben und liegt im Ermessen des Entwicklers."
             ]
           },
           {
@@ -969,7 +991,7 @@
               "Die <strong>E-Mail-Adresse, von der deine Bewerbung gesendet und an die dein Code ausgegeben wurde</strong>, ist dein einziger offizieller Identifikator im Programm."
             ],
             list: [
-              "Die gesamte Kommunikation, Bestätigungen und Anfragen (einschließlich Abstimmung oder Änderung der Auszahlungsmethode und Kontodaten) werden <strong>ausschließlich von dieser E-Mail-Adresse</strong> akzeptiert.",
+              "Die gesamte Kommunikation, Bestätigungen und Anfragen (einschließlich Auszahlungsanfragen sowie Abstimmung oder Änderung von Zahlungsmethode und Kontodaten) werden <strong>ausschließlich von dieser E-Mail-Adresse</strong> akzeptiert.",
               "Anfragen von anderen E-Mail-Adressen werden nicht bearbeitet und abgelehnt.",
               "Die Sicherung des Zugangs zu deinem E-Mail-Postfach liegt allein in deiner Verantwortung. Bei Verlust des Zugangs ist eine Übertragung von Guthaben oder Konto auf eine andere Adresse ausgeschlossen; eine Nachricht von einer neuen E-Mail-Adresse gilt als Registrierung eines neuen, unabhängigen Partners."
             ]
@@ -996,20 +1018,24 @@
         faqTitle: "Häufig gestellte Fragen",
         faqs: [
           {
-            q: "Warum beträgt die Nettobasis 5,00 $, wenn der Nutzer 6,99 $ zahlt?",
-            a: "Von den 6,99 $ zieht Apple die lokale MwSt./Steuern (je nach Land bis zu 20–25 %) sowie die App-Store-Provision ab. Die feste Basis von 5,00 $ sorgt für eine einfache und einheitliche Berechnung weltweit."
+            q: "Brauche ich einen Blog oder eine große Reichweite, um teilzunehmen?",
+            a: "Nein. Es gibt keine Mindestanforderungen an Follower oder Social-Media-Kanäle. Du kannst die App einfach Freunden, Kommilitonen, Kollegen, in Gruppenchats oder auf einem kleinen Profil empfehlen."
+          },
+          {
+            q: "Warum beträgt die Nettobasis 5,00 $ / 10,00 $, wenn der Nutzer 6,99 $ / 13,99 $ zahlt?",
+            a: "Von den 6,99 $ bzw. 13,99 $ zieht Apple die lokale MwSt./Steuern (je nach Land bis zu 20–25 %) sowie die App-Store-Provision ab. Feste Nettobasen sorgen weltweit für eine einfache und einheitliche Berechnung."
           },
           {
             q: "Brauche ich Login und Passwort für das persönliche Dashboard?",
             a: "Nein. Du erhältst einen langen privaten Link ohne Anmeldung. Bewahre diesen Link vertraulich auf."
           },
           {
-            q: "Wo kann ich prüfen, wohin meine Auszahlungen gehen?",
-            a: "Deine Auszahlungsmethode und Kontodaten werden über deine registrierte E-Mail abgestimmt. Aus Sicherheitsgründen werden vollständige Zahlungsdaten nicht im privaten Dashboard veröffentlicht — dort erscheinen nur deine E-Mail-Adresse und die vereinbarte Methode (bzw. gekürzte Endziffern)."
+            q: "Wann muss ich meine Zahlungsdaten angeben?",
+            a: "Erst dann, wenn du eine Auszahlung anfordern möchtest. Methode und Daten werden über deine registrierte E-Mail abgestimmt. Aus Sicherheitsgründen werden vollständige Kontodaten niemals im privaten Dashboard angezeigt."
           },
           {
-            q: "Wann erhalte ich meine erste Auszahlung?",
-            a: "60 Tage nach Ende deines Abrechnungsmonats, sobald dein auszahlbares Guthaben die Gebühr und das technische Minimum der gewählten Auszahlungsmethode deckt."
+            q: "Wann kann ich meine erste Auszahlung anfordern?",
+            a: "60 Kalendertage nach dem jeweiligen Verkauf wird die Provision zur Auszahlung freigegeben. Du kannst sie jederzeit von deiner registrierten E-Mail-Adresse anfordern, sobald dein verfügbares Guthaben die Gebühr und das technische Minimum deiner gewählten Methode deckt."
           },
           {
             q: "Kann ich meine Auszahlungsmethode oder Kontodaten ändern?",
@@ -1021,17 +1047,17 @@
           }
         ],
         applyTitle: "So bewirbst du dich",
-        applyIntro: "Sende eine formlose E-Mail an <strong>nicklimoapps@gmail.com</strong> mit folgenden Angaben:",
+        applyIntro: "Sende eine kurze formlose E-Mail an <strong>nicklimoapps@gmail.com</strong> — für den Start sind keine Zahlungsdaten nötig:",
         applySteps: [
-          "Dein realer Vor- und Nachname (in lateinischen Buchstaben für Banküberweisung oder Payoneer)",
-          "Gewünschte Auszahlungsmethode (Banküberweisung, Payoneer, PayPal usw.) und Kontodaten — oder Hinweis, dass du Krypto-Auszahlungen besprechen möchtest",
-          "Bestätigung: „Ich habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.“"
+          "Schreibe von der E-Mail-Adresse, die dauerhaft als dein Konto-Identifikator dienen soll",
+          "Füge die Bestätigung hinzu: „Ich habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.“",
+          "Erhalte als Antwort deinen persönlichen Partner-Code (30 % Rabatt), deinen privaten Statistik-Link und den kostenlosen 30-Tage-Zugang ohne Wasserzeichen"
         ],
         applyMailBtn: "Bewerbung per E-Mail senden",
         copyLabel: "Kopieren",
         copiedLabel: "Kopiert",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Hallo,\n\nich möchte am Ryomi Partnerprogramm teilnehmen.\n\n1. Vor- und Nachname: \n2. Gewünschte Auszahlungsmethode (Banküberweisung / Payoneer / PayPal / Krypto besprechen) & Kontodaten: \n3. Ich habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.\n",
+        mailBody: "Hallo,\n\nich möchte am Ryomi Partnerprogramm teilnehmen.\n\nIch habe die Bedingungen des Ryomi Partnerprogramms gelesen und akzeptiere sie.\n",
         footerCopy: "© Ryomi. Alle Rechte vorbehalten."
       },
 
@@ -1042,21 +1068,22 @@
         heroAppStoreBtn: "Descargar Ryomi en App Store",
         howTitle: "Cómo funciona",
         howParagraphs: [
-          "Envía una solicitud en formato libre por correo electrónico a <strong>nicklimoapps@gmail.com</strong>. Indica el método de pago preferido (transferencia bancaria, Payoneer, PayPal, etc.), tus datos reales de destinatario (nombre, apellido y datos de la cuenta) y la confirmación de que aceptas las reglas del programa.",
+          "Envía un correo en formato libre a <strong>nicklimoapps@gmail.com</strong> confirmando que aceptas las reglas del programa. No necesitas un blog, seguidores ni datos bancarios para empezar.",
           { highlight: true, html: "Esta dirección de correo electrónico será el único medio para identificarte." },
-          "El programa de socios ofrece <strong>acceso promocional gratuito a Ryomi sin marca de agua</strong> para mostrar y promocionar la aplicación. Para recibir el acceso promocional y habilitar tus pagos, debes indicar el método elegido y tus datos reales (nombre, apellido y datos bancarios o de cuenta). <strong>El acceso gratuito se entrega únicamente tras verificar la autenticidad y exactitud de estos datos.</strong>",
-          "Si deseas recibir pagos en <strong>criptomonedas</strong>, esta opción y las condiciones para otorgar el acceso promocional se acuerdan de forma individual por correo electrónico.",
-          "En el correo de respuesta recibirás tu código promocional de socio único para compartir. Este código otorga un <strong>30 % de descuento</strong> en el paquete <strong>“Pick Any 3 Animations”</strong> (válido para ambos espacios del paquete).",
-          "Tú eliges cómo difundir tu código de socio: publicaciones, Reels, Shorts, recomendaciones a amigos o cualquier otro método.",
-          "Junto con el código recibirás un enlace privado único para seguir la actividad de tu código en tiempo real. En tu navegador verás cuántas veces se usó tu código, desde qué país se realizó la compra, reembolsos, ganancias estimadas, el número único de compra (últimos dígitos de la transacción de Apple) y tu historial de pagos.",
-          "Todas las transacciones se verifican a través del sistema de Apple y se registran en el servidor. No intentes inflar ni falsificar compras: las solicitudes falsas se rechazan automáticamente y todos los reembolsos también se registran y se descuentan automáticamente del cálculo."
+          "En el correo de respuesta recibirás tu código promocional de socio único, un enlace privado a tus estadísticas en tiempo real y <strong>acceso promocional gratuito a Ryomi durante 30 días sin marca de agua</strong> para mostrar los widgets en vivo.",
+          "Tu código de socio ofrece a los compradores un <strong>30 % de descuento</strong> en <strong>Pick Any 3 Animations</strong> ($9.99 → $6.99) y en <strong>Everything Forever</strong> ($19.99 → $13.99), y tú ganas una comisión fija del <strong>30 %</strong> por cada venta.",
+          "Tú decides cómo compartir tu código: mostrar tu iPhone a amigos, compañeros de estudio o trabajo, compartir en chats grupales, publicar Reels o Shorts, o cualquier otro método.",
+          "En tu navegador, mediante tu enlace privado, verás cuántas veces se usó tu código, el país de compra, reembolsos, ganancias estimadas, el número único de compra (últimos dígitos de la transacción de Apple) y tu historial de pagos.",
+          "Todas las transacciones se verifican a través del sistema de Apple y se registran en el servidor. Cuando quieras retirar tu saldo disponible, simplemente escríbenos desde tu correo registrado para acordar el método y los datos de pago."
         ],
-        tiersTitle: "Escala de comisiones",
-        tiersIntro: "La comisión se calcula sobre una base neta fija de <strong>$5.00 USD</strong> por cada paquete Pick 3 vendido con código de socio (esta base ya contempla la comisión del App Store, el IVA/impuestos locales de cada país y las diferencias cambiarias para que el cálculo sea siempre simple y predecible).",
-        thVolume: "Volumen neto por período",
-        thRate: "Tu porcentaje",
-        tiersNotes: [
-          "<strong>Cómo sube tu porcentaje:</strong> la tasa alcanzada se aplica a todo tu volumen neto del período actual. Si durante el período o los 60 días de retención ocurre un reembolso y tu volumen baja del umbral, el porcentaje se recalcula automáticamente según el volumen real.",
+        commissionTitle: "Comisión fija del 30 %",
+        commissionIntro: "Tu comisión es de un <strong>30 % fijo</strong> calculado sobre una base neta fija por venta (esta base ya contempla la comisión del App Store, el IVA/impuestos locales de cada país y las diferencias cambiarias para que el cálculo sea siempre simple y predecible).",
+        thProduct: "Compra elegible",
+        thPrice: "Precio (-30 %)",
+        thBase: "Base neta",
+        thPayout: "Tu 30 %",
+        commissionNotes: [
+          "<strong>Sin plazos ni reinicios:</strong> tus ventas y ganancias se acumulan de forma indefinida, sin metas mensuales — recomienda a tu propio ritmo durante semanas, meses o un año.",
           "<strong>Grandes creadores y agencias:</strong> si tienes una gran audiencia y planeas generar un alto volumen de tráfico, escríbenos a <strong>nicklimoapps@gmail.com</strong> para acordar condiciones personalizadas."
         ],
         termsTitle: "Términos oficiales del Programa de Socios",
@@ -1065,7 +1092,7 @@
           {
             title: "1. Compras elegibles",
             body: [
-              "La comisión se genera <strong>únicamente</strong> por compras pagadas del paquete “Pick Any 3 Animations” con un código de socio aplicado (ambos espacios del paquete). Las animaciones individuales, “Unlock All Forever” y el pase de 30 días no participan en el programa."
+              "La comisión se genera <strong>únicamente</strong> por compras pagadas de “Pick Any 3 Animations” (ambos espacios del paquete) y “Everything Forever” realizadas con un código de socio aplicado. Las animaciones individuales y el pase de 30 días no participan en el programa."
             ]
           },
           {
@@ -1077,38 +1104,38 @@
           {
             title: "3. Base neta fija y cambios de precio",
             body: [
-              "El cálculo se realiza en USD según una base neta fija por venta (actualmente <strong>$5.00 USD</strong>) que compensa la comisión de Apple, impuestos/IVA locales y fluctuaciones de divisas. El desarrollador puede modificar los precios del App Store y la base neta. Cualquier cambio se aplica <strong>solo a ventas nuevas</strong> y nunca altera retroactivamente ventas ya registradas."
+              "La comisión se calcula en USD con una tasa fija del <strong>30 %</strong> sobre una base neta fija por venta (actualmente <strong>$5.00 USD</strong> para “Pick Any 3 Animations” y <strong>$10.00 USD</strong> para “Everything Forever”), que compensa la comisión de Apple, impuestos/IVA locales y fluctuaciones de divisas. El desarrollador puede modificar los precios del App Store, los porcentajes y la base neta. Cualquier cambio se aplica <strong>solo a ventas nuevas</strong> y nunca altera retroactivamente ventas ya registradas."
             ]
           },
           {
-            title: "4. Período de facturación y regla para nuevos socios",
+            title: "4. Acumulación indefinida y pagos bajo solicitud",
             body: [
-              "El período de facturación corresponde al mes calendario (del día 1 al último día del mes, UTC) y está alineado con los reportes financieros de Apple."
+              "No existen períodos mensuales, cuotas mínimas de venta ni reinicios de progreso. Tus ventas y ganancias se acumulan sin límite de tiempo."
             ],
             list: [
-              "<strong>Regla para nuevos socios:</strong> si tu código se crea cuando quedan <strong>14 días o menos</strong> para finalizar el mes en curso, esos primeros días se combinan automáticamente con el siguiente mes calendario completo en un único primer período.",
-              "Al cerrar cada período, el contador de progreso se reinicia para el período siguiente."
+              "Los pagos se envían <strong>bajo tu solicitud</strong> desde tu correo electrónico registrado para cualquier saldo que ya haya cumplido el período de retención de 60 días."
             ]
           },
           {
             title: "5. Período de retención de 60 días y reembolsos",
             body: [
-              "Todas las ventas pasan por una retención obligatoria de <strong>60 días calendario</strong> tras el cierre del período de facturación para sincronizarse con los pagos de Apple y proteger contra reembolsos del App Store."
+              "Cada venta pasa por una retención obligatoria de <strong>60 días calendario</strong> desde la fecha de compra para sincronizarse con los pagos de Apple y proteger contra reembolsos del App Store."
             ],
             list: [
-              "Si una compra se reembolsa o revoca (REFUND / REVOKE), la venta se anula automáticamente y se recalculan tu porcentaje final y el monto a pagar.",
-              "En el caso poco frecuente de que llegue un reembolso o contracargo bancario después de cerrado el período, la comisión correspondiente se descuenta de tu saldo futuro."
+              "Si una compra se reembolsa o revoca (REFUND / REVOKE), la venta se anula automáticamente y su comisión se descuenta de tu saldo.",
+              "En el caso poco frecuente de que llegue un reembolso o contracargo bancario después de enviado un pago, la comisión correspondiente se descuenta de tu saldo futuro."
             ]
           },
           {
             title: "6. Métodos de pago, monto mínimo y comisiones",
             list: [
+              "No se solicitan datos bancarios al registrarse: el método y los datos de pago se acuerdan por tu correo registrado cuando solicitas un retiro.",
               "Los pagos se envían manualmente por los medios disponibles — <strong>transferencia bancaria, Payoneer, PayPal</strong> u otra opción acordada según tu país, monto y disponibilidad de los sistemas de pago. Los pagos en <strong>criptomonedas</strong> se acuerdan individualmente por correo electrónico.",
-              "El mínimo de pago por parte del programa es <strong>$0</strong>. El monto mínimo real de envío depende de tu país, del método elegido y de los límites técnicos del proveedor de pagos. Si tu saldo es menor o no cubre la comisión de transferencia, no caduca y se acumula automáticamente para el siguiente período.",
+              "El mínimo de pago por parte del programa es <strong>$0</strong>. El monto mínimo real de envío depende de tu país, del método elegido y de los límites técnicos del proveedor de pagos. Si tu saldo es menor o no cubre la comisión de transferencia, nunca caduca y permanece acumulado en tu cuenta.",
               "<strong>Todas las comisiones del proveedor de pagos, conversión de divisas, red o banco receptor se descuentan del monto del pago.</strong>",
-              "Si deseas confirmar de antemano los métodos disponibles, el mínimo estimado y las comisiones para tu caso, escribe a <strong>nicklimoapps@gmail.com</strong> antes de empezar o antes del pago.",
+              "Si deseas confirmar los métodos disponibles, el mínimo estimado y las comisiones para tu caso, escribe en cualquier momento a <strong>nicklimoapps@gmail.com</strong>.",
               "Según el método elegido (como transferencia bancaria o Payoneer), el servicio de pagos exige el <strong>nombre y apellido reales del titular en caracteres latinos</strong> coincidentes con los datos de la cuenta (en esos casos no se realizan transferencias a cuentas de terceros). El socio es totalmente responsable de la exactitud de los datos proporcionados: los fondos enviados con datos incorrectos no se recuperan ni se reembolsan.",
-              "La entrega del acceso promocional gratuito a la aplicación se realiza manualmente tras verificar los datos de pago y queda a discreción del desarrollador."
+              "El acceso promocional gratuito por 30 días a la aplicación se entrega manualmente mediante un código del App Store y queda a discreción del desarrollador."
             ]
           },
           {
@@ -1118,7 +1145,7 @@
               "El <strong>correo electrónico desde el cual enviaste la solicitud y al cual se emitió tu código</strong> es tu único identificador oficial en el programa."
             ],
             list: [
-              "Toda comunicación, confirmación o solicitud (incluida la coordinación o cambio del método de pago y datos bancarios) se acepta <strong>exclusivamente desde este correo electrónico</strong>.",
+              "Toda comunicación, confirmación o solicitud (incluida la solicitud de pago y la coordinación o cambio del método de pago y datos bancarios) se acepta <strong>exclusivamente desde este correo electrónico</strong>.",
               "Las solicitudes enviadas desde cualquier otro correo no se atienden y serán rechazadas.",
               "Mantener el acceso a tu correo es total responsabilidad del socio. Si pierdes acceso a tu correo, no es posible transferir el saldo ni la cuenta a otra dirección; escribir desde un correo nuevo se considera un registro de socio nuevo e independiente."
             ]
@@ -1145,20 +1172,24 @@
         faqTitle: "Preguntas frecuentes",
         faqs: [
           {
-            q: "¿Por qué la base neta es de $5.00 si el usuario paga $6.99?",
-            a: "De los $6.99, Apple descuenta el IVA/impuestos locales (hasta 20–25 % según el país) y la comisión del App Store. La base fija de $5.00 mantiene el cálculo simple y uniforme para todos los países."
+            q: "¿Necesito un blog o una gran audiencia para participar?",
+            a: "No. No hay requisitos de seguidores ni de redes sociales. Puedes recomendar Ryomi simplemente a amigos, compañeros de clase o trabajo, en grupos de chat o en cualquier cuenta pequeña."
+          },
+          {
+            q: "¿Por qué la base neta es de $5.00 / $10.00 si el usuario paga $6.99 / $13.99?",
+            a: "De los $6.99 o $13.99, Apple descuenta el IVA/impuestos locales (hasta 20–25 % según el país) y la comisión del App Store. Las bases fijas mantienen el cálculo simple y uniforme para todos los países."
           },
           {
             q: "¿Necesito usuario y contraseña para mi panel personal?",
             a: "No. Recibirás un enlace privado largo sin inicio de sesión. Guárdalo de forma confidencial."
           },
           {
-            q: "¿Dónde puedo verificar adónde se enviará mi dinero?",
-            a: "El método y los datos de pago se acuerdan a través de tu correo registrado. Por seguridad, los datos bancarios completos no se publican en el panel privado; allí solo se muestran tu correo registrado y el método acordado (o los últimos dígitos parciales)."
+            q: "¿Cuándo debo enviar mis datos de pago?",
+            a: "Solo cuando quieras solicitar un retiro. El método y los datos se acuerdan a través de tu correo registrado. Por seguridad, tus datos bancarios completos nunca se publican en el panel privado."
           },
           {
-            q: "¿Cuándo recibiré mi primer pago?",
-            a: "60 días después de finalizar tu mes de facturación, en cuanto tu saldo disponible cubra la comisión y el mínimo técnico del método de pago elegido."
+            q: "¿Cuándo puedo solicitar mi primer pago?",
+            a: "60 días calendario después de cada venta, su comisión pasa a tu saldo disponible. Puedes pedir el retiro en cualquier momento desde tu correo registrado en cuanto tu saldo cubra la comisión y el mínimo técnico del método elegido."
           },
           {
             q: "¿Puedo cambiar mi método de pago o mis datos?",
@@ -1170,17 +1201,17 @@
           }
         ],
         applyTitle: "Cómo solicitar acceso",
-        applyIntro: "Envía un correo en formato libre a <strong>nicklimoapps@gmail.com</strong> indicando:",
+        applyIntro: "Envía un correo breve en formato libre a <strong>nicklimoapps@gmail.com</strong> — no hace falta enviar datos bancarios para empezar:",
         applySteps: [
-          "Tu nombre y apellido reales (en caracteres latinos para transferencia bancaria o Payoneer)",
-          "Método de pago preferido (transferencia bancaria, Payoneer, PayPal, etc.) y datos de cuenta — o indica si deseas conversar sobre pagos en criptomonedas",
-          "Confirmación: “He leído y acepto los Términos del Programa de Socios de Ryomi.”"
+          "Escribe desde la dirección de correo que será tu identificador permanente",
+          "Incluye la confirmación: “He leído y acepto los Términos del Programa de Socios de Ryomi.”",
+          "Recibe en respuesta tu código de socio único (30 % de descuento), tu enlace privado de estadísticas y acceso gratuito de 30 días a Ryomi sin marca de agua"
         ],
         applyMailBtn: "Enviar solicitud por correo",
         copyLabel: "Copiar",
         copiedLabel: "Copiado",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Hola,\n\nQuiero unirme al Programa de Socios de Ryomi.\n\n1. Nombre y apellido: \n2. Método de pago preferido (transferencia bancaria / Payoneer / PayPal / hablar sobre cripto) y datos de cuenta: \n3. He leído y acepto los Términos del Programa de Socios de Ryomi.\n",
+        mailBody: "Hola,\n\nQuiero unirme al Programa de Socios de Ryomi.\n\nHe leído y acepto los Términos del Programa de Socios de Ryomi.\n",
         footerCopy: "© Ryomi. Todos los derechos reservados."
       },
 
@@ -1191,21 +1222,22 @@
         heroAppStoreBtn: "Télécharger Ryomi sur l’App Store",
         howTitle: "Comment ça fonctionne",
         howParagraphs: [
-          "Envoyez votre demande en format libre par e-mail à <strong>nicklimoapps@gmail.com</strong>. Indiquez le mode de paiement souhaité (virement bancaire, Payoneer, PayPal, etc.), vos coordonnées réelles de bénéficiaire (nom, prénom et coordonnées de compte) ainsi que votre confirmation d’acceptation des règles du programme.",
+          "Envoyez un simple e-mail en format libre à <strong>nicklimoapps@gmail.com</strong> confirmant que vous acceptez les règles du programme. Aucun blog, nombre d’abonnés ni coordonnées bancaires ne sont requis pour commencer.",
           { highlight: true, html: "Cette adresse e-mail sera votre unique moyen d’identification." },
-          "Le programme partenaire offre un <strong>accès promotionnel gratuit à Ryomi sans filigrane</strong> pour présenter et promouvoir l’application. Pour recevoir cet accès et activer vos paiements, vous devez fournir votre mode de règlement ainsi que vos données réelles (nom, prénom et coordonnées de compte). <strong>L’accès gratuit est accordé uniquement après vérification de l’authenticité et de l’exactitude de ces informations.</strong>",
-          "Si vous souhaitez être payé en <strong>cryptomonnaie</strong>, cette option ainsi que les conditions d’attribution de l’accès promotionnel sont discutées individuellement par e-mail.",
-          "En réponse, vous recevrez votre code promo partenaire unique à diffuser. Ce code offre <strong>30 % de réduction</strong> sur le pack <strong>« Pick Any 3 Animations »</strong> (valable sur les deux emplacements du pack).",
-          "Vous choisissez librement comment partager votre code partenaire : publications, Reels, Shorts, recommandations à vos amis ou tout autre moyen.",
-          "Avec votre code, vous recevrez un lien privé unique pour suivre l’activité de votre code en ligne et en temps réel. Dans votre navigateur, vous verrez le nombre d’utilisations, le pays d’achat, les remboursements, le montant estimé, le numéro unique d’achat (les derniers chiffres de la transaction Apple) ainsi que l’historique des paiements.",
-          "Toutes les transactions sont vérifiées par le système Apple et enregistrées sur le serveur. N’essayez pas de gonfler artificiellement les achats : les requêtes falsifiées sont automatiquement rejetées et tous les remboursements sont également pris en compte et automatiquement déduits."
+          "En réponse, vous recevrez votre code promo partenaire unique, un lien privé vers vos statistiques en temps réel et un <strong>accès promotionnel gratuit de 30 jours à Ryomi sans filigrane</strong> pour présenter les widgets animés.",
+          "Votre code partenaire offre aux acheteurs <strong>30 % de réduction</strong> sur <strong>Pick Any 3 Animations</strong> (9,99 $ → 6,99 $) et <strong>Everything Forever</strong> (19,99 $ → 13,99 $), et vous touchez une commission fixe de <strong>30 %</strong> sur chaque vente.",
+          "Vous choisissez librement comment partager votre code : montrer votre écran à vos amis, camarades ou collègues, partager dans des groupes de discussion, publier des Reels ou Shorts, ou tout autre moyen.",
+          "En ligne dans votre navigateur via votre lien privé, vous verrez le nombre d’utilisations de votre code, le pays d’achat, les remboursements, les gains estimés, le numéro unique d’achat (les derniers chiffres de la transaction Apple) ainsi que votre historique de paiements.",
+          "Toutes les transactions sont vérifiées par le système Apple et enregistrées sur le serveur. Lorsque vous souhaitez retirer vos gains disponibles, écrivez-nous simplement depuis votre adresse e-mail enregistrée pour convenir du mode et des coordonnées de paiement."
         ],
-        tiersTitle: "Barème des commissions",
-        tiersIntro: "La commission est calculée sur une base nette fixe de <strong>5,00 USD</strong> par pack Pick 3 vendu avec un code partenaire (cette base tient déjà compte de la commission App Store, de la TVA/taxes locales et des écarts de change afin que le calcul reste simple et prévisible).",
-        thVolume: "Volume net par période",
-        thRate: "Votre taux",
-        tiersNotes: [
-          "<strong>Fonctionnement des paliers :</strong> le taux atteint s’applique à l’ensemble de votre volume net de la période en cours. Si un remboursement pendant la période ou la retenue de 60 jours fait repasser votre volume sous un seuil, le taux est automatiquement recalculé selon le volume réel.",
+        commissionTitle: "Commission fixe de 30 %",
+        commissionIntro: "Votre commission est fixe à <strong>30 %</strong>, calculée sur une base nette fixe par vente (cette base tient déjà compte de la commission App Store, de la TVA/taxes locales et des écarts de change afin que le calcul reste simple et prévisible).",
+        thProduct: "Achat éligible",
+        thPrice: "Prix (-30 %)",
+        thBase: "Base nette",
+        thPayout: "Vos 30 %",
+        commissionNotes: [
+          "<strong>Sans limite de durée ni remise à zéro :</strong> vos ventes et gains s’accumulent indéfiniment, sans objectif mensuel — avancez à votre rythme sur plusieurs semaines, mois ou une année.",
           "<strong>Grands créateurs et agences :</strong> si vous disposez d’une large audience et prévoyez un volume important, écrivez à <strong>nicklimoapps@gmail.com</strong> pour convenir de conditions personnalisées."
         ],
         termsTitle: "Conditions officielles du Programme Partenaire",
@@ -1214,7 +1246,7 @@
           {
             title: "1. Achats éligibles",
             body: [
-              "La commission est versée <strong>uniquement</strong> pour les achats payés du pack « Pick Any 3 Animations » effectués avec un code partenaire appliqué (les deux emplacements du pack). Les animations individuelles, « Unlock All Forever » et le pass 30 jours ne sont pas inclus dans le programme."
+              "La commission est versée <strong>uniquement</strong> pour les achats payés de « Pick Any 3 Animations » (les deux emplacements du pack) et de « Everything Forever » effectués avec un code partenaire appliqué. Les animations individuelles et le pass 30 jours ne sont pas inclus dans le programme."
             ]
           },
           {
@@ -1226,38 +1258,38 @@
           {
             title: "3. Base nette fixe et évolution des prix",
             body: [
-              "Le calcul s’effectue en USD sur une base nette fixe par vente (actuellement <strong>5,00 USD</strong>) couvrant les frais Apple, taxes/TVA locales et fluctuations de devises. Le développeur peut modifier les prix sur l’App Store et la base nette. Toute modification s’applique <strong>uniquement aux nouvelles ventes</strong> et ne modifie jamais rétroactivement les ventes déjà enregistrées."
+              "La commission est calculée en USD au taux fixe de <strong>30 %</strong> sur une base nette fixe par vente (actuellement <strong>5,00 USD</strong> pour « Pick Any 3 Animations » et <strong>10,00 USD</strong> pour « Everything Forever »), couvrant les frais Apple, taxes/TVA locales et fluctuations de devises. Le développeur peut modifier les prix sur l’App Store, le taux et la base nette. Toute modification s’applique <strong>uniquement aux nouvelles ventes</strong> et ne modifie jamais rétroactivement les ventes déjà enregistrées."
             ]
           },
           {
-            title: "4. Période de calcul et règle pour les nouveaux partenaires",
+            title: "4. Cumul illimité et paiement sur demande",
             body: [
-              "La période de calcul correspond au mois calendaire (du 1er au dernier jour du mois, UTC) et s’aligne sur les rapports financiers d’Apple."
+              "Il n’existe ni période mensuelle, ni quota minimum de ventes, ni remise à zéro. Vos ventes et gains s’accumulent sans limite de durée."
             ],
             list: [
-              "<strong>Règle pour les nouveaux partenaires :</strong> si votre code est créé lorsqu’il reste <strong>14 jours ou moins</strong> avant la fin du mois en cours, ces premiers jours sont automatiquement fusionnés avec le mois calendaire complet suivant en une seule première période.",
-              "À la fin de chaque période, le compteur de progression est réinitialisé pour la période suivante."
+              "Les paiements sont déclenchés <strong>sur votre demande</strong> envoyée depuis votre adresse e-mail enregistrée pour tout solde ayant passé la retenue de 60 jours."
             ]
           },
           {
             title: "5. Période de retenue de 60 jours et remboursements",
             body: [
-              "Toutes les ventes sont soumises à une période de retenue obligatoire de <strong>60 jours calendaires</strong> après la fin de la période de calcul afin de se synchroniser avec les versements Apple et de couvrir les remboursements App Store."
+              "Chaque vente est soumise à une période de retenue obligatoire de <strong>60 jours calendaires</strong> à compter de la date d’achat afin de se synchroniser avec les versements Apple et de couvrir les remboursements App Store."
             ],
             list: [
-              "En cas de remboursement ou révocation (REFUND / REVOKE), la vente est automatiquement annulée et votre taux final ainsi que le montant à verser sont recalculés.",
-              "Dans le rare cas d’un remboursement ou d’une contestation bancaire après clôture de la période, la commission correspondante est déduite de votre solde futur."
+              "En cas de remboursement ou révocation (REFUND / REVOKE), la vente est automatiquement annulée et sa commission est retirée de votre solde.",
+              "Dans le rare cas d’un remboursement ou d’une contestation bancaire après versement, la commission correspondante est déduite de votre solde futur."
             ]
           },
           {
             title: "6. Modes de paiement, seuil minimum et frais",
             list: [
+              "Aucune coordonnée bancaire n’est requise à l’inscription : le mode de paiement et les coordonnées sont convenus par votre e-mail enregistré lorsque vous demandez un versement.",
               "Les paiements sont effectués manuellement par les moyens disponibles — <strong>virement bancaire, Payoneer, PayPal</strong> ou autre option convenue selon votre pays, le montant et les possibilités des systèmes de paiement. Les paiements en <strong>cryptomonnaie</strong> sont discutés individuellement par e-mail.",
-              "Le seuil minimum du programme est de <strong>0 $</strong>. Le montant minimum effectif d’envoi dépend de votre pays, du mode choisi et des limites techniques du prestataire de paiement. Si votre solde est inférieur ou ne couvre pas les frais de transfert, il n’expire pas et est automatiquement reporté à la période suivante.",
+              "Le seuil minimum du programme est de <strong>0 $</strong>. Le montant minimum effectif d’envoi dépend de votre pays, du mode choisi et des limites techniques du prestataire de paiement. Si votre solde est inférieur ou ne couvre pas les frais de transfert, il n’expire jamais et reste sur votre compte.",
               "<strong>Tous les frais du prestataire de paiement, de conversion de devises, de réseau ou de la banque bénéficiaire sont déduits du montant versé.</strong>",
-              "Pour connaître à l’avance les modes disponibles, les seuils indicatifs et les frais applicables à votre situation, écrivez à <strong>nicklimoapps@gmail.com</strong> avant de commencer ou avant le paiement.",
+              "Pour connaître les modes disponibles, les seuils indicatifs et les frais applicables à votre situation, écrivez à tout moment à <strong>nicklimoapps@gmail.com</strong>.",
               "Selon la méthode choisie (virement bancaire ou Payoneer par exemple), le prestataire exige le <strong>nom et le prénom réels du titulaire en caractères latins</strong> correspondant aux coordonnées du compte (les virements vers des comptes tiers ne sont pas autorisés dans ce cas). Vous êtes seul responsable de l’exactitude des données transmises : les fonds envoyés vers des coordonnées erronées ne peuvent être ni récupérés ni remboursés.",
-              "L’attribution de l’accès promotionnel gratuit à l’application se fait manuellement après vérification des coordonnées de paiement et reste à la discrétion du développeur."
+              "L’accès promotionnel gratuit de 30 jours à l’application est attribué manuellement via un code App Store et reste à la discrétion du développeur."
             ]
           },
           {
@@ -1267,7 +1299,7 @@
               "L’<strong>adresse e-mail utilisée pour votre demande et sur laquelle votre code a été envoyé</strong> est votre unique identifiant officiel dans le programme."
             ],
             list: [
-              "Toute correspondance, confirmation ou demande (y compris le choix ou la modification du mode de paiement et des coordonnées) est acceptée <strong>exclusivement depuis cette adresse e-mail</strong>.",
+              "Toute correspondance, confirmation ou demande (y compris les demandes de paiement ainsi que le choix ou la modification du mode de paiement et des coordonnées) est acceptée <strong>exclusivement depuis cette adresse e-mail</strong>.",
               "Les demandes envoyées depuis une autre adresse e-mail ne sont pas traitées et sont refusées.",
               "La conservation de l’accès à votre boîte e-mail relève de votre entière responsabilité. En cas de perte d’accès, aucun transfert de solde ou de compte vers une autre adresse n’est possible ; tout contact depuis un nouvel e-mail est traité comme l’inscription d’un nouveau partenaire indépendant."
             ]
@@ -1294,20 +1326,24 @@
         faqTitle: "Questions fréquentes",
         faqs: [
           {
-            q: "Pourquoi la base nette est-elle de 5,00 $ si l’utilisateur paie 6,99 $ ?",
-            a: "Sur 6,99 $, Apple prélève la TVA/taxes locales (jusqu’à 20–25 % selon le pays) ainsi que la commission App Store. La base fixe de 5,00 $ rend le calcul simple et uniforme dans le monde entier."
+            q: "Ai-je besoin d’un blog ou d’une grande audience pour participer ?",
+            a: "Non. Aucun nombre minimum d’abonnés n’est exigé. Vous pouvez simplement recommander Ryomi à vos amis, camarades, collègues, dans des groupes de discussion ou sur n’importe quel petit compte."
+          },
+          {
+            q: "Pourquoi la base nette est-elle de 5,00 $ / 10,00 $ si l’utilisateur paie 6,99 $ / 13,99 $ ?",
+            a: "Sur 6,99 $ ou 13,99 $, Apple prélève la TVA/taxes locales (jusqu’à 20–25 % selon le pays) ainsi que la commission App Store. Les bases fixes rendent le calcul simple et uniforme dans le monde entier."
           },
           {
             q: "Ai-je besoin d’un identifiant et d’un mot de passe pour mon tableau de bord ?",
             a: "Non. Vous recevez un long lien privé sans connexion requise. Conservez ce lien en lieu sûr."
           },
           {
-            q: "Où puis-je vérifier les coordonnées de paiement enregistrées ?",
-            a: "Le mode de paiement et les coordonnées sont convenus via votre e-mail enregistré. Par sécurité, les données bancaires complètes ne sont pas affichées dans le tableau de bord privé — seuls votre e-mail et la méthode choisie (ou les derniers chiffres masqués) y figurent."
+            q: "Quand dois-je fournir mes coordonnées de paiement ?",
+            a: "Uniquement lorsque vous souhaitez demander un versement. Le mode et les coordonnées sont convenus via votre e-mail enregistré. Par sécurité, vos coordonnées bancaires complètes ne figurent jamais dans le tableau de bord privé."
           },
           {
-            q: "Quand recevrai-je mon premier paiement ?",
-            a: "60 jours après la fin de votre mois de calcul, dès que votre solde payable couvre les frais et le minimum technique du mode de paiement choisi."
+            q: "Quand puis-je demander mon premier paiement ?",
+            a: "60 jours calendaires après une vente, sa commission devient disponible au retrait. Vous pouvez demander le versement à tout moment depuis votre e-mail enregistré dès que votre solde couvre les frais et le minimum technique du mode choisi."
           },
           {
             q: "Puis-je modifier mon mode de paiement ou mes coordonnées ?",
@@ -1319,17 +1355,17 @@
           }
         ],
         applyTitle: "Comment postuler",
-        applyIntro: "Envoyez un e-mail en format libre à <strong>nicklimoapps@gmail.com</strong> en indiquant :",
+        applyIntro: "Envoyez un simple e-mail en format libre à <strong>nicklimoapps@gmail.com</strong> — aucune coordonnée bancaire requise pour commencer :",
         applySteps: [
-          "Votre nom et prénom réels (en caractères latins pour un virement bancaire ou Payoneer)",
-          "Mode de paiement souhaité (virement bancaire, Payoneer, PayPal, etc.) et coordonnées de compte — ou précisez si vous souhaitez discuter des paiements en cryptomonnaie",
-          "Confirmation : « J’ai lu et j’accepte les conditions du Programme Partenaire Ryomi. »"
+          "Écrivez depuis l’adresse e-mail qui servira d’identifiant permanent pour votre compte",
+          "Indiquez la confirmation : « J’ai lu et j’accepte les conditions du Programme Partenaire Ryomi. »",
+          "Recevez en réponse votre code partenaire unique (30 % de réduction), votre lien privé de statistiques et un accès gratuit de 30 jours à Ryomi sans filigrane"
         ],
         applyMailBtn: "Envoyer la demande par e-mail",
         copyLabel: "Copier",
         copiedLabel: "Copié",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Bonjour,\n\nJe souhaite rejoindre le Programme Partenaire Ryomi.\n\n1. Nom et prénom : \n2. Mode de paiement souhaité (virement bancaire / Payoneer / PayPal / discuter crypto) et coordonnées : \n3. J’ai lu et j’accepte les conditions du Programme Partenaire Ryomi.\n",
+        mailBody: "Bonjour,\n\nJe souhaite rejoindre le Programme Partenaire Ryomi.\n\nJ’ai lu et j’accepte les conditions du Programme Partenaire Ryomi.\n",
         footerCopy: "© Ryomi. Tous droits réservés."
       },
 
@@ -1340,21 +1376,22 @@
         heroAppStoreBtn: "Baixar Ryomi na App Store",
         howTitle: "Como funciona",
         howParagraphs: [
-          "Envie uma solicitação em formato livre para o e-mail <strong>nicklimoapps@gmail.com</strong>. Informe o método de pagamento preferido (transferência bancária, Payoneer, PayPal, etc.), seus dados reais de beneficiário (nome, sobrenome e dados da conta) e a confirmação de que aceita as regras do programa.",
+          "Envie um e-mail simples em formato livre para <strong>nicklimoapps@gmail.com</strong> confirmando que aceita as regras do programa. Você não precisa de blog, seguidores nem dados bancários para começar.",
           { highlight: true, html: "Este endereço de e-mail será o único meio de identificação da sua conta." },
-          "O programa de parceiros oferece <strong>acesso promocional gratuito ao Ryomi sem marca d’água</strong> para demonstração e divulgação do aplicativo. Para receber o acesso promocional e habilitar os pagamentos, você precisa informar o método escolhido e seus dados reais (nome, sobrenome e dados da conta). <strong>O acesso gratuito é liberado somente após a verificação da autenticidade e exatidão dessas informações.</strong>",
-          "Se você quiser receber pagamentos em <strong>criptomoedas</strong>, essa opção e as condições para liberação do acesso promocional são discutidas individualmente por e-mail.",
-          "Na resposta por e-mail, você receberá seu código promocional de parceiro exclusivo para divulgar. Esse código oferece <strong>30% de desconto</strong> no pacote <strong>“Pick Any 3 Animations”</strong> (válido para os dois espaços do pacote).",
-          "Você escolhe livremente como divulgar o código: posts, Reels, Shorts, indicação para amigos ou qualquer outro canal.",
-          "Junto com o código, você receberá um link privado exclusivo para acompanhar o desempenho do seu código online em tempo real. No navegador, você verá quantas vezes seu código foi usado, o país da compra, reembolsos, valor estimado, número único da compra (últimos dígitos da transação da Apple) e seu histórico de pagamentos.",
-          "Todas as transações são verificadas pelo sistema da Apple e registradas no servidor. Não tente forjar ou inflar compras — solicitações falsas são rejeitadas automaticamente e todos os reembolsos também são registrados e descontados automaticamente do cálculo."
+          "Na resposta por e-mail, você receberá seu código promocional de parceiro exclusivo, um link privado para acompanhar estatísticas em tempo real e <strong>acesso promocional gratuito ao Ryomi por 30 dias sem marca d’água</strong> para demonstrar os widgets animados.",
+          "Seu código de parceiro oferece <strong>30% de desconto</strong> em <strong>Pick Any 3 Animations</strong> ($9.99 → $6.99) e <strong>Everything Forever</strong> ($19.99 → $13.99), e você ganha uma comissão fixa de <strong>30%</strong> em cada venda.",
+          "Você escolhe livremente como divulgar seu código: mostrar seu iPhone para amigos, colegas de estudo ou trabalho, compartilhar em grupos, postar Reels ou Shorts, ou qualquer outro canal.",
+          "No navegador, pelo seu link privado, você verá quantas vezes seu código foi usado, o país da compra, reembolsos, ganhos estimados, número único da compra (últimos dígitos da transação da Apple) e seu histórico de pagamentos.",
+          "Todas as transações são verificadas pelo sistema da Apple e registradas no servidor. Quando quiser sacar seu saldo disponível, basta escrever do seu e-mail cadastrado para combinarmos o método e os dados de pagamento."
         ],
-        tiersTitle: "Tabela de comissões",
-        tiersIntro: "A comissão é calculada sobre uma base líquida fixa de <strong>$5.00 USD</strong> por pacote Pick 3 vendido com código de parceiro (essa base já considera a taxa da App Store, impostos/IVA locais e variações cambiais para manter o cálculo simples e previsível).",
-        thVolume: "Volume líquido no período",
-        thRate: "Sua taxa",
-        tiersNotes: [
-          "<strong>Como funciona a progressão de faixa:</strong> o percentual atingido aplica-se a todo o seu volume líquido do período atual. Se um reembolso durante o período ou durante os 60 dias de retenção reduzir o volume abaixo do limite, a taxa será recalculada automaticamente conforme o volume real.",
+        commissionTitle: "Comissão fixa de 30%",
+        commissionIntro: "Sua comissão é fixa em <strong>30%</strong>, calculada sobre uma base líquida fixa por venda (essa base já considera a taxa da App Store, impostos/IVA locais e variações cambiais para manter o cálculo simples e previsível).",
+        thProduct: "Compra elegível",
+        thPrice: "Preço (-30%)",
+        thBase: "Base líquida",
+        thPayout: "Seus 30%",
+        commissionNotes: [
+          "<strong>Sem prazos nem reinícios:</strong> suas vendas e ganhos acumulam indefinidamente, sem metas mensais — indique no seu próprio ritmo ao longo de semanas, meses ou um ano.",
           "<strong>Grandes criadores e agências:</strong> se você tem uma grande audiência e planeja alto volume de vendas, escreva para <strong>nicklimoapps@gmail.com</strong> para combinarmos condições personalizadas."
         ],
         termsTitle: "Termos Oficiais do Programa de Parceiros",
@@ -1363,7 +1400,7 @@
           {
             title: "1. Compras elegíveis",
             body: [
-              "A comissão é gerada <strong>apenas</strong> em compras pagas do pacote “Pick Any 3 Animations” com código de parceiro aplicado (ambos os espaços do pacote). Animações avulsas, “Unlock All Forever” e o passe de 30 dias não participam do programa."
+              "A comissão é gerada <strong>apenas</strong> em compras pagas de “Pick Any 3 Animations” (ambos os espaços do pacote) e “Everything Forever” com código de parceiro aplicado. Animações avulsas e o passe de 30 dias não participam do programa."
             ]
           },
           {
@@ -1375,38 +1412,38 @@
           {
             title: "3. Base líquida fixa e alterações de preço",
             body: [
-              "O cálculo é feito em USD sobre uma base líquida fixa por venda (atualmente <strong>$5.00 USD</strong>), que compensa a taxa da Apple, impostos/IVA regionais e variações cambiais. O desenvolvedor pode alterar preços na App Store e a base líquida. Alterações aplicam-se <strong>somente a novas vendas</strong> e nunca alteram retroativamente vendas já registradas."
+              "A comissão é calculada em USD à taxa fixa de <strong>30%</strong> sobre uma base líquida fixa por venda (atualmente <strong>$5.00 USD</strong> para “Pick Any 3 Animations” e <strong>$10.00 USD</strong> para “Everything Forever”), que compensa a taxa da Apple, impostos/IVA regionais e variações cambiais. O desenvolvedor pode alterar preços na App Store, taxas e a base líquida. Alterações aplicam-se <strong>somente a novas vendas</strong> e nunca alteram retroativamente vendas já registradas."
             ]
           },
           {
-            title: "4. Período de apuração e regra para novos parceiros",
+            title: "4. Acúmulo vitalício e pagamentos sob solicitação",
             body: [
-              "O período de apuração segue o mês calendário (do dia 1 ao último dia do mês, UTC) e acompanha o calendário financeiro da Apple."
+              "Não há períodos mensais, cotas mínimas de vendas nem reinício de progresso. Suas vendas e ganhos acumulam por tempo indeterminado."
             ],
             list: [
-              "<strong>Regra para novos parceiros:</strong> se seu código for criado faltando <strong>14 dias ou menos</strong> para o fim do mês atual, esses primeiros dias serão automaticamente somados ao mês calendário completo seguinte em um único primeiro período.",
-              "Ao encerrar o período, o contador de progresso zera para o período seguinte."
+              "Os pagamentos são feitos <strong>mediante sua solicitação</strong> enviada pelo e-mail cadastrado para qualquer saldo que já tenha concluído o período de retenção de 60 dias."
             ]
           },
           {
             title: "5. Período de retenção de 60 dias e reembolsos",
             body: [
-              "Todas as vendas passam por uma retenção obrigatória de <strong>60 dias corridos</strong> após o fim do período de apuração para sincronização com os repasses da Apple e proteção contra reembolsos da App Store."
+              "Cada venda passa por uma retenção obrigatória de <strong>60 dias corridos</strong> a partir da data da compra para sincronização com os repasses da Apple e proteção contra reembolsos da App Store."
             ],
             list: [
-              "Em caso de reembolso ou revogação (REFUND / REVOKE), a venda é anulada automaticamente e sua taxa final e valor a receber são recalculados.",
-              "No caso raro de um reembolso ou estorno bancário ocorrer após o fechamento do período, a comissão correspondente será descontada do seu saldo futuro."
+              "Em caso de reembolso ou revogação (REFUND / REVOKE), a venda é anulada automaticamente e sua comissão é removida do saldo.",
+              "No caso raro de um reembolso ou estorno bancário ocorrer após um pagamento já enviado, a comissão correspondente será descontada do seu saldo futuro."
             ]
           },
           {
             title: "6. Métodos de pagamento, valor mínimo e taxas",
             list: [
+              "Dados bancários não são solicitados no cadastro: o método e os dados de recebimento são combinados pelo seu e-mail cadastrado quando você solicitar um saque.",
               "Os pagamentos são feitos manualmente pelos meios disponíveis — <strong>transferência bancária, Payoneer, PayPal</strong> ou outra opção acordada, conforme seu país, valor e disponibilidade dos sistemas de pagamento. Pagamentos em <strong>criptomoedas</strong> são discutidos individualmente por e-mail.",
-              "O valor mínimo de saque do programa é <strong>$0</strong>. O valor mínimo efetivo de envio depende do seu país, do método escolhido e dos limites técnicos do provedor de pagamento. Saldos menores ou insuficientes para cobrir a taxa de transferência não expiram e acumulam automaticamente para o próximo período.",
+              "O valor mínimo de saque do programa é <strong>$0</strong>. O valor mínimo efetivo de envio depende do seu país, do método escolhido e dos limites técnicos do provedor de pagamento. Saldos menores ou insuficientes para cobrir a taxa nunca expiram e permanecem acumulados na sua conta.",
               "<strong>Todas as taxas do provedor de pagamento, conversão de moeda, rede ou banco destinatário são descontadas do valor do pagamento.</strong>",
-              "Para confirmar antecipadamente os métodos disponíveis, mínimos estimados e taxas para o seu caso, escreva para <strong>nicklimoapps@gmail.com</strong> antes de começar ou antes do pagamento.",
+              "Para confirmar os métodos disponíveis, mínimos estimados e taxas para o seu caso, escreva a qualquer momento para <strong>nicklimoapps@gmail.com</strong>.",
               "Dependendo do método escolhido (como transferência bancária ou Payoneer), o provedor exige <strong>nome e sobrenome reais do titular em caracteres latinos</strong> compatíveis com os dados da conta (transferências para contas de terceiros não são realizadas nesses casos). O parceiro é totalmente responsável pela exatidão dos dados fornecidos — valores enviados com dados incorretos não podem ser recuperados nem ressarcidos.",
-              "A concessão do acesso promocional gratuito ao aplicativo é feita manualmente após verificação dos dados de pagamento e fica a critério do desenvolvedor."
+              "O acesso promocional gratuito de 30 dias ao aplicativo é concedido manualmente por meio de um código da App Store e fica a critério do desenvolvedor."
             ]
           },
           {
@@ -1416,7 +1453,7 @@
               "O <strong>e-mail pelo qual você enviou a solicitação e recebeu seu código</strong> é o seu único identificador oficial no programa."
             ],
             list: [
-              "Toda correspondência, confirmação e solicitação (inclusive definição ou alteração do método de pagamento e dados bancários) é aceita <strong>exclusivamente a partir desse e-mail</strong>.",
+              "Toda correspondência, confirmação e solicitação (inclusive pedidos de saque e definição ou alteração do método de pagamento e dados bancários) é aceita <strong>exclusivamente a partir desse e-mail</strong>.",
               "Solicitações enviadas de outros endereços de e-mail não serão atendidas e serão recusadas.",
               "Manter o acesso ao seu e-mail é de inteira responsabilidade do parceiro. Em caso de perda de acesso, não é possível transferir saldo ou conta para outro endereço; contato de um novo e-mail será tratado como cadastro de um novo parceiro independente."
             ]
@@ -1443,20 +1480,24 @@
         faqTitle: "Perguntas frequentes",
         faqs: [
           {
-            q: "Por que a base líquida é $5.00 se o usuário paga $6.99?",
-            a: "Dos $6.99, a Apple retém impostos locais/IVA (até 20–25% dependendo do país) e a comissão da App Store. A base fixa de $5.00 torna o cálculo simples e padronizado para todos os países."
+            q: "Preciso ter um blog ou muitos seguidores para participar?",
+            a: "Não. Não existe exigência de seguidores ou redes sociais. Você pode simplesmente indicar o Ryomi para amigos, colegas de escola ou faculdade, em grupos de chat ou em qualquer perfil pequeno."
+          },
+          {
+            q: "Por que a base líquida é $5.00 / $10.00 se o usuário paga $6.99 / $13.99?",
+            a: "Dos $6.99 ou $13.99, a Apple retém impostos locais/IVA (até 20–25% dependendo do país) e a comissão da App Store. Bases líquidas fixas tornam o cálculo simples e padronizado para todos os países."
           },
           {
             q: "Preciso de login e senha para acessar meu painel pessoal?",
             a: "Não. Você recebe um link privado longo sem necessidade de login. Mantenha esse link em sigilo."
           },
           {
-            q: "Onde posso conferir para onde o dinheiro será enviado?",
-            a: "O método e os dados de pagamento são combinados pelo seu e-mail cadastrado. Por segurança, dados completos de conta não são publicados no painel privado — apenas seu e-mail e o método acordado (ou últimos dígitos mascarados) aparecem lá."
+            q: "Quando devo informar meus dados de pagamento?",
+            a: "Apenas quando quiser solicitar um pagamento. O método e os dados são combinados pelo seu e-mail cadastrado. Por segurança, dados completos de conta nunca são exibidos no painel privado."
           },
           {
-            q: "Quando receberei meu primeiro pagamento?",
-            a: "60 dias após o encerramento do seu mês de apuração, assim que seu saldo disponível cobrir a taxa e o mínimo técnico do método de pagamento escolhido."
+            q: "Quando posso solicitar meu primeiro pagamento?",
+            a: "60 dias corridos após cada venda, a comissão fica disponível para saque. Você pode solicitar o envio a qualquer momento pelo seu e-mail cadastrado assim que o saldo disponível cobrir a taxa e o mínimo técnico do método escolhido."
           },
           {
             q: "Posso alterar meu método de pagamento ou dados bancários?",
@@ -1468,17 +1509,17 @@
           }
         ],
         applyTitle: "Como se candidatar",
-        applyIntro: "Envie um e-mail em formato livre para <strong>nicklimoapps@gmail.com</strong> informando:",
+        applyIntro: "Envie um e-mail simples em formato livre para <strong>nicklimoapps@gmail.com</strong> — não é preciso informar dados bancários para começar:",
         applySteps: [
-          "Seu nome e sobrenome reais (em caracteres latinos para transferência bancária ou Payoneer)",
-          "Método de pagamento preferido (transferência bancária, Payoneer, PayPal, etc.) e dados da conta — ou informe se deseja discutir pagamentos em criptomoedas",
-          "Confirmação: “Li e aceito os Termos do Programa de Parceiros Ryomi.”"
+          "Escreva a partir do e-mail que será o identificador permanente da sua conta",
+          "Inclua a confirmação: “Li e aceito os Termos do Programa de Parceiros Ryomi.”",
+          "Receba na resposta seu código de parceiro exclusivo (30% de desconto), seu link privado de estatísticas e acesso gratuito de 30 dias ao Ryomi sem marca d’água"
         ],
         applyMailBtn: "Enviar solicitação por e-mail",
         copyLabel: "Copiar",
         copiedLabel: "Copiado",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Olá,\n\nGostaria de participar do Programa de Parceiros Ryomi.\n\n1. Nome e sobrenome: \n2. Método de pagamento preferido (transferência bancária / Payoneer / PayPal / discutir cripto) e dados da conta: \n3. Li e aceito os Termos do Programa de Parceiros Ryomi.\n",
+        mailBody: "Olá,\n\nGostaria de participar do Programa de Parceiros Ryomi.\n\nLi e aceito os Termos do Programa de Parceiros Ryomi.\n",
         footerCopy: "© Ryomi. Todos os direitos reservados."
       },
 
@@ -1489,21 +1530,22 @@
         heroAppStoreBtn: "Скачать Ryomi в App Store",
         howTitle: "Как это работает",
         howParagraphs: [
-          "Вы присылаете заявку на электронную почту <strong>nicklimoapps@gmail.com</strong> в свободной форме. Укажите выбранный способ выплаты (банковский перевод, Payoneer, PayPal и др.), реальные данные получателя (имя, фамилию и реквизиты счёта) и подтверждение, что вы принимаете правила программы.",
+          "Пришлите письмо в свободной форме на <strong>nicklimoapps@gmail.com</strong> с подтверждением, что вы принимаете правила программы. Для старта не нужен блог, подписчики или платёжные реквизиты.",
           { highlight: true, html: "Этот электронный адрес будет являться единственным способом вашей идентификации." },
-          "Партнёрская программа предоставляет <strong>бесплатный промо-доступ к Ryomi без водяного знака</strong> для демонстрации и продвижения приложения. Для получения промо-доступа и подключения к выплатам необходимо указать выбранный способ расчётов и реальные данные получателя — имя, фамилию и реквизиты счёта. <strong>Бесплатный доступ к приложению выдаётся только после проверки подлинности и корректности этих реквизитов.</strong>",
-          "Если вы хотите получать выплаты в <strong>криптовалюте</strong> — этот вариант и условия выдачи промо-доступа обсуждаются индивидуально по почте.",
-          "Ответным письмом вы получите специальный уникальный партнёрский промокод, который будете распространять. Этот партнёрский промокод даёт <strong>скидку 30%</strong> на пакет <strong>«Выбери 3 анимации»</strong> (Pick Any 3 Animations — действует на оба слота пакета).",
-          "Способ распространения партнёрского промокода вы выбираете самостоятельно: посты, Reels, Shorts, рекомендации друзьям или любые другие способы.",
-          "Вместе с промокодом вы получите уникальную приватную ссылку для отслеживания работы вашего партнёрского промокода. В браузере в режиме онлайн вы будете видеть, сколько раз воспользовались вашим промокодом, из какой страны совершена покупка, возвраты, расчётную сумму и уникальный номер покупки (последние цифры транзакции Apple), а также историю выплат.",
-          "Все транзакции подтверждаются через систему Apple и фиксируются на сервере. Не пытайтесь накручивать покупки — поддельные запросы автоматически отклоняются, а все возвраты также учитываются системой и автоматически вычитаются из расчёта."
+          "Ответным письмом вы получите ваш уникальный партнёрский промокод, приватную ссылку на онлайн-статистику и <strong>бесплатный промо-доступ к Ryomi на 30 дней без водяного знака</strong> для демонстрации и продвижения приложения.",
+          "Ваш партнёрский промокод даёт покупателям <strong>скидку 30%</strong> на <strong>Pick Any 3 Animations</strong> ($9.99 → $6.99) и <strong>Everything Forever</strong> ($19.99 → $13.99), а вы получаете фиксированные <strong>30% комиссии</strong> с каждой продажи.",
+          "Способ распространения вы выбираете самостоятельно: показывайте виджеты друзьям, одногруппникам или коллегам, делитесь в чатах, снимайте Reels, Shorts или используйте любые другие способы.",
+          "В браузере по приватной ссылке в режиме онлайн вы будете видеть, сколько раз воспользовались вашим промокодом, из какой страны совершена покупка, возвраты, расчётную сумму, уникальный номер покупки (последние цифры транзакции Apple) и историю выплат.",
+          "Все транзакции подтверждаются через систему Apple и фиксируются на сервере. Когда захотите вывести доступные средства — просто напишите со своего зарегистрированного email, чтобы согласовать способ выплаты и реквизиты."
         ],
-        tiersTitle: "Процентная шкала",
-        tiersIntro: "Комиссия рассчитывается от фиксированной чистой базы <strong>$5.00 USD</strong> за одну проданную копию пакета Pick 3 по партнёрскому коду (эта база уже учитывает комиссию App Store, налоги/НДС разных стран и курсовые разницы, чтобы расчёт всегда был простым и предсказуемым).",
-        thVolume: "Чистый объём за период",
-        thRate: "Ваша ставка",
-        tiersNotes: [
-          "<strong>Как работает рост ставки:</strong> достигнутый процент применяется ко всему чистому объёму за текущий период. Если в течение периода или 60-дневного холда происходит возврат и объём опускается ниже порога, ставка автоматически пересчитывается по фактическому объёму.",
+        commissionTitle: "Фиксированная ставка 30%",
+        commissionIntro: "Ваша комиссия — фиксированные <strong>30%</strong> от чистой базы за каждую продажу (чистая база уже учитывает комиссию App Store, налоги/НДС разных стран и курсовые разницы, чтобы расчёт всегда был простым и предсказуемым).",
+        thProduct: "Участвующая покупка",
+        thPrice: "Цена (-30%)",
+        thBase: "Чистая база",
+        thPayout: "Ваши 30%",
+        commissionNotes: [
+          "<strong>Бессрочно и без обнулений:</strong> никаких месячных планов и сбросов — продажи и баланс копятся бессрочно, в вашем собственном темпе за недели, месяцы или год.",
           "<strong>Крупным блогерам и агентствам:</strong> если у вас большая аудитория и вы планируете высокий объём трафика — напишите на <strong>nicklimoapps@gmail.com</strong>, мы согласуем индивидуальные условия."
         ],
         termsTitle: "Официальные правила партнёрской программы",
@@ -1512,7 +1554,7 @@
           {
             title: "1. Участвующие покупки",
             body: [
-              "Вознаграждение начисляется <strong>только</strong> за оплаченные покупки пакета «Pick Any 3 Animations» с применённым партнёрским кодом (оба слота пакета). Поштучные анимации, пакет «Unlock All Forever» и 30-дневный пропуск в партнёрской программе не участвуют."
+              "Вознаграждение начисляется <strong>только</strong> за оплаченные покупки пакетов «Pick Any 3 Animations» (оба слота пакета) и «Everything Forever» с применённым партнёрским кодом. Поштучные анимации и 30-дневный пропуск в партнёрской программе не участвуют."
             ]
           },
           {
@@ -1524,38 +1566,38 @@
           {
             title: "3. Фиксированная чистая база и изменение цен",
             body: [
-              "Расчёт комиссии ведётся в USD по фиксированной чистой базе за 1 продажу (текущее значение — <strong>$5.00 USD</strong>), которая компенсирует комиссию Apple, налоги/НДС стран покупателей и колебания валют. Разработчик вправе изменять цены в App Store и размер чистой базы. Любые изменения применяются <strong>только к новым продажам</strong> и никогда не пересчитывают уже зафиксированные прошлые покупки."
+              "Расчёт комиссии ведётся в USD по фиксированной ставке <strong>30%</strong> от чистой базы за 1 продажу (текущие значения — <strong>$5.00 USD</strong> для «Pick Any 3 Animations» и <strong>$10.00 USD</strong> для «Everything Forever»), которая компенсирует комиссию Apple, налоги/НДС стран покупателей и колебания валют. Разработчик вправе изменять цены в App Store, размер ставки и чистой базы. Любые изменения применяются <strong>только к новым продажам</strong> и никогда не пересчитывают уже зафиксированные прошлые покупки."
             ]
           },
           {
-            title: "4. Расчётный период и правило для новых партнёров",
+            title: "4. Бессрочное накопление и выплаты по запросу",
             body: [
-              "Расчётный период привязан к календарному месяцу (с 1-го по последнее число месяца по UTC) и синхронизирован с финансовой отчётностью Apple."
+              "В программе нет календарных расчётных периодов, месячных планов и обнулений. Ваши продажи и начисления накапливаются бессрочно."
             ],
             list: [
-              "<strong>Правило для новичков:</strong> если ваш код создан, когда до конца текущего месяца осталось <strong>14 дней или меньше</strong>, ваши первые дни автоматически объединяются со следующим полным календарным месяцем в один общий первый расчётный период.",
-              "По завершении периода счётчик прогресса для следующего периода обнуляется."
+              "Выплаты производятся <strong>по вашему запросу</strong> с зарегистрированного email за любые средства, прошедшие 60-дневный период удержания."
             ]
           },
           {
             title: "5. Период удержания (холд 60 дней) и возвраты",
             body: [
-              "Все продажи проходят обязательный период удержания <strong>60 календарных дней</strong> после окончания расчётного периода. Это необходимо для синхронизации с выплатами Apple и защиты от возвратов App Store."
+              "Каждая продажа проходит обязательный период удержания <strong>60 календарных дней</strong> с даты покупки. Это необходимо для синхронизации с выплатами Apple и защиты от возвратов App Store."
             ],
             list: [
-              "При возврате покупки (REFUND / REVOKE) продажа автоматически аннулируется, а итоговая ставка и сумма к выплате пересчитываются.",
-              "В редком случае, если возврат или банковский чарджбэк поступил после закрытия периода, соответствующая сумма комиссии вычитается из вашего будущего баланса."
+              "При возврате покупки (REFUND / REVOKE) продажа автоматически аннулируется, а начисленная за неё комиссия списывается с баланса.",
+              "В редком случае, если возврат или банковский чарджбэк поступил после отправки выплаты, соответствующая сумма комиссии вычитается из вашего будущего баланса."
             ]
           },
           {
             title: "6. Способы выплат, порог и комиссии",
             list: [
+              "Платёжные реквизиты не требуются при регистрации — способ выплаты и реквизиты получателя согласуются по вашему зарегистрированному email при запросе выплаты.",
               "Выплаты производятся вручную доступными способами — <strong>банковским переводом, через Payoneer, PayPal</strong> или другим согласованным способом, в зависимости от вашей страны, суммы и текущих возможностей платёжных систем. Выплаты в <strong>криптовалюте</strong> обсуждаются индивидуально по email.",
-              "Минимальный порог выплаты со стороны программы — <strong>$0</strong>. Фактическая минимальная сумма к отправке зависит от вашей страны, выбранного способа и технических ограничений платёжного провайдера. Если накопленная сумма меньше этого минимума или не покрывает комиссию перевода — она не сгорает и автоматически переносится на следующий период.",
+              "Минимальный порог выплаты со стороны программы — <strong>$0</strong>. Фактическая минимальная сумма к отправке зависит от вашей страны, выбранного способа и технических ограничений платёжного провайдера. Если накопленная сумма меньше этого минимума или не покрывает комиссию перевода — она не сгорает и остаётся на вашем балансе бессрочно.",
               "<strong>Все комиссии платёжного провайдера, конвертации валют, сети или банка-получателя вычитаются из суммы выплаты.</strong>",
-              "Если вы хотите заранее уточнить доступные способы выплат, ориентировочный минимум и комиссии для вашей ситуации — напишите на <strong>nicklimoapps@gmail.com</strong> до начала работы или перед выплатой.",
+              "Если вы хотите заранее уточнить доступные способы выплат, ориентировочный минимум и комиссии для вашей ситуации — напишите на <strong>nicklimoapps@gmail.com</strong> в любой момент.",
               "В зависимости от выбранного способа (например, для банковского перевода или Payoneer) платёжный сервис требует <strong>реальные имя и фамилию владельца счёта латиницей</strong>, совпадающие с реквизитами (переводы на счета третьих лиц в таких случаях не проводятся). Вы несёте полную ответственность за точность переданных данных — средства, отправленные по неверным реквизитам, не восстанавливаются и не компенсируются.",
-              "Выдача бесплатного промо-доступа к приложению осуществляется вручную после проверки платёжных реквизитов и остаётся на усмотрение разработчика."
+              "Выдача бесплатного промо-доступа на 30 дней осуществляется вручную через код App Store и остаётся на усмотрение разработчика."
             ]
           },
           {
@@ -1565,7 +1607,7 @@
               "Ваш <strong>email, с которого подана заявка и на который выдан промокод</strong>, является вашим единственным официальным идентификатором в программе."
             ],
             list: [
-              "Вся переписка, подтверждения и любые запросы (в том числе согласование или смена способа выплаты и реквизитов) принимаются <strong>исключительно с этого email</strong>.",
+              "Вся переписка, подтверждения и любые запросы (в том числе запрос выплаты, согласование или смена способа выплаты и реквизитов) принимаются <strong>исключительно с этого email</strong>.",
               "Запросы с других адресов электронной почты не рассматриваются и отклоняются.",
               "Сохранность доступа к почтовому ящику — полностью ваша ответственность. При утере доступа к почте перенос баланса или аккаунта на другой адрес невозможен; обращение с нового email рассматривается как регистрация нового независимого партнёра."
             ]
@@ -1592,20 +1634,24 @@
         faqTitle: "Частые вопросы",
         faqs: [
           {
-            q: "Почему база $5.00, если пользователь платит $6.99?",
-            a: "Из $6.99 Apple удерживает местный НДС/налоги (до 20–25% в зависимости от страны) и комиссию App Store. Фиксированная база $5.00 делает расчёт простым и единым для всех стран."
+            q: "Нужен ли блог или большая аудитория для участия?",
+            a: "Нет, никаких требований к числу подписчиков или наличию соцсетей нет. Вы можете просто рекомендовать Ryomi друзьям, одногруппникам, коллегам, в чатах или в любом небольшом блоге."
+          },
+          {
+            q: "Почему чистая база $5.00 / $10.00, если пользователь платит $6.99 / $13.99?",
+            a: "Из $6.99 или $13.99 Apple удерживает местный НДС/налоги (до 20–25% в зависимости от страны) и комиссию App Store. Фиксированная чистая база делает расчёт простым и единым для всех стран."
           },
           {
             q: "Нужен ли логин и пароль для личного кабинета?",
             a: "Нет, вы получаете длинную приватную ссылку. Храните её в секрете."
           },
           {
-            q: "Где я могу проверить, куда придут деньги?",
-            a: "Способ выплаты и реквизиты согласовываются по вашему зарегистрированному email. В целях безопасности полные платёжные данные в личном кабинете не публикуются — там отображаются только ваш email и согласованный способ выплаты (либо последние символы реквизитов)."
+            q: "Когда нужно указывать реквизиты для выплат?",
+            a: "Только когда вы будете готовы запросить выплату. Способ и реквизиты согласуются по вашему зарегистрированному email. В целях безопасности полные платёжные данные в личном кабинете никогда не публикуются."
           },
           {
-            q: "Когда придёт первая выплата?",
-            a: "Через 60 дней после окончания вашего расчётного месяца, как только сумма на балансе «К выплате» покроет комиссию и технический минимум выбранного способа выплаты."
+            q: "Когда можно запросить первую выплату?",
+            a: "Через 60 календарных дней после каждой продажи начисление переходит в баланс «К выплате». Запросить перевод можно в любой момент со своего зарегистрированного email, как только доступная сумма покроет комиссию и технический минимум выбранного способа."
           },
           {
             q: "Могу ли я изменить способ выплаты или реквизиты?",
@@ -1617,17 +1663,17 @@
           }
         ],
         applyTitle: "Как подать заявку",
-        applyIntro: "Отправьте письмо в свободной форме на <strong>nicklimoapps@gmail.com</strong> и укажите:",
+        applyIntro: "Отправьте простое письмо в свободной форме на <strong>nicklimoapps@gmail.com</strong> — реквизиты для старта не нужны:",
         applySteps: [
-          "Ваши реальные имя и фамилию (латиницей — для банковского перевода или Payoneer)",
-          "Выбранный способ выплаты (банковский перевод, Payoneer, PayPal и др.) и реквизиты счёта — либо напишите, что хотите обсудить выплату в криптовалюте",
-          "Подтверждение: «Я прочитал(а) и принимаю правила партнёрской программы Ryomi»"
+          "Напишите с того email, который будет вашим постоянным идентификатором в программе",
+          "Укажите подтверждение: «Я прочитал(а) и принимаю правила партнёрской программы Ryomi»",
+          "Получите в ответ ваш уникальный промокод (скидка 30%), приватную ссылку на статистику и бесплатный промо-доступ к Ryomi на 30 дней без водяного знака"
         ],
         applyMailBtn: "Отправить заявку на почту",
         copyLabel: "Копировать",
         copiedLabel: "Скопировано",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "Здравствуйте!\n\nХочу участвовать в партнёрской программе Ryomi.\n\n1. Имя и фамилия: \n2. Способ выплаты (банковский перевод / Payoneer / PayPal / обсудить крипту) и реквизиты: \n3. Я прочитал(а) и принимаю правила партнёрской программы Ryomi.\n",
+        mailBody: "Здравствуйте!\n\nХочу участвовать в партнёрской программе Ryomi.\n\nЯ прочитал(а) и принимаю правила партнёрской программы Ryomi.\n",
         footerCopy: "© Ryomi. Все права защищены."
       },
 
@@ -1638,21 +1684,22 @@
         heroAppStoreBtn: "App Store で Ryomi をダウンロード",
         howTitle: "仕組み",
         howParagraphs: [
-          "自由形式で <strong>nicklimoapps@gmail.com</strong> まで応募メールをお送りください。ご希望の受取方法（銀行振込、Payoneer、PayPal など）、正確な受取人情報（氏名および口座情報）、およびプログラム規約に同意する旨をご記載ください。",
+          "プログラム規約に同意する旨を記載し、自由形式で <strong>nicklimoapps@gmail.com</strong> までメールをお送りください。開始時にブログやフォロワー数、口座情報は必要ありません。",
           { highlight: true, html: "このメールアドレスが、ご本人様を確認する唯一の手段となります。" },
-          "本パートナープログラムでは、アプリの紹介・デモ用に<strong>透かしなしの無料プロモアクセス</strong>を提供しています。プロモアクセスの発行および報酬受取設定を行うには、ご希望の受取方法と正確な受取人情報（氏名および口座情報）をご提出いただく必要があります。<strong>無料プロモアクセスは、ご提出いただいた情報の真正性および正確性を確認した後に発行されます。</strong>",
-          "<strong>暗号資産（仮想通貨）</strong>での受取をご希望の場合、対応可否およびプロモアクセス発行条件についてはメールにて個別にご相談ください。",
-          "返信メールにて、共有用の固有パートナープロモコードをお送りします。このパートナーコードを使うと、<strong>「Pick Any 3 Animations」</strong>パックが <strong>30% オフ</strong>になります（両方のパックスロットに適用）。",
-          "パートナーコードの共有方法は自由です。SNS 投稿、Reels、Shorts、友人への紹介など、お好きな方法で広めていただけます。",
-          "コードと一緒に、利用状況をリアルタイムで確認できる専用の非公開リンクをお送りします。ブラウザ上で、コードの使用回数、購入者の国、返金、見込み報酬額、購入固有番号（Apple トランザクション ID の末尾数桁）、および支払い履歴をオンラインで確認できます。",
-          "すべての取引は Apple のシステムを通じて検証され、サーバーに記録されます。購入の不正な水増しは行わないでください。偽装されたリクエストは自動的に拒否され、すべての返金もシステムで記録され計算から自動的に差し引かれます。"
+          "返信メールにて、専用のパートナープロモコード、リアルタイム統計を確認できる非公開リンク、およびアプリ紹介用の<strong>透かしなし無料プロモアクセス（30日間）</strong>をお送りします。",
+          "パートナーコードを使うと、購入者は <strong>Pick Any 3 Animations</strong>（$9.99 → $6.99）および <strong>Everything Forever</strong>（$19.99 → $13.99）を <strong>30% オフ</strong>で購入でき、あなたにはすべての売上に対して一律 <strong>30% の報酬</strong>が発生します。",
+          "紹介方法は自由です。友人・同級生・同僚に画面を見せたり、グループチャット、Reels、Shorts など、お好きな方法で広めていただけます。",
+          "専用の非公開リンクからブラウザ上で、コードの使用回数、購入者の国、返金、見込み報酬額、購入固有番号（Apple トランザクション ID の末尾数桁）、支払い履歴をオンラインでいつでも確認できます。",
+          "すべての取引は Apple のシステムで検証され、サーバーに記録されます。出金可能な残高を引き出したいタイミングで、登録メールアドレスからご連絡いただき、受取方法と口座情報をご相談ください。"
         ],
-        tiersTitle: "報酬率テーブル",
-        tiersIntro: "報酬は、パートナーコード経由で販売された Pick 3 パック 1件あたりの固定純額ベース <strong>$5.00 USD</strong> を基準に計算されます（App Store 手数料、各国の消費税・VAT、為替差を考慮した固定ベースにより、シンプルで予測しやすい計算を実現しています）。",
-        thVolume: "期間内の純売上額",
-        thRate: "報酬率",
-        tiersNotes: [
-          "<strong>ランクアップの仕組み：</strong>達成した報酬率は、当期の純売上額全体に適用されます。期間中または60日間の保留期間中に返金が発生し売上額が基準を下回った場合、実際の売上額に応じて報酬率が自動的に再計算されます。",
+        commissionTitle: "一律 30% 報酬",
+        commissionIntro: "報酬は 1件あたりの固定純額ベースに対して一律 <strong>30%</strong> です（App Store 手数料、各国の消費税・VAT、為替差を考慮した固定ベースにより、シンプルで予測しやすい計算を実現しています）。",
+        thProduct: "対象商品",
+        thPrice: "価格 (-30%)",
+        thBase: "純額ベース",
+        thPayout: "報酬 (30%)",
+        commissionNotes: [
+          "<strong>期限なし・リセットなし：</strong>月間ノルマやリセットはありません。数週間、数か月、1年とご自身のペースで無期限に積み上げられます。",
           "<strong>大規模クリエイター・代理店の方へ：</strong>大きなフォロワー基盤をお持ちで高い販売ボリュームが見込まれる場合は、<strong>nicklimoapps@gmail.com</strong> までご連絡ください。個別条件をご相談いただけます。"
         ],
         termsTitle: "パートナープログラム公式規約",
@@ -1661,7 +1708,7 @@
           {
             title: "1. 対象となる購入",
             body: [
-              "報酬の対象は、パートナーコードを適用して決済された「Pick Any 3 Animations」パックの購入（両スロット対象）<strong>のみ</strong>です。単品アニメーション、「Unlock All Forever」、30日間パスは対象外です。"
+              "報酬の対象は、パートナーコードを適用して決済された「Pick Any 3 Animations」（両スロット対象）および「Everything Forever」の購入<strong>のみ</strong>です。単品アニメーションおよび 30日間パスは対象外です。"
             ]
           },
           {
@@ -1673,38 +1720,38 @@
           {
             title: "3. 固定純額ベースと価格変更",
             body: [
-              "報酬は 1件あたりの固定純額ベース（現在 <strong>$5.00 USD</strong>）をもとに USD で計算されます。開発者は App Store 価格および純額ベースを変更する権利を有しますが、変更は<strong>新規売上のみ</strong>に適用され、確定済みの過去売上を遡って変更することはありません。"
+              "報酬は 1件あたりの固定純額ベース（現在「Pick Any 3 Animations」は <strong>$5.00 USD</strong>、「Everything Forever」は <strong>$10.00 USD</strong>）に対して一律 <strong>30%</strong> で USD 計算されます。開発者は App Store 価格、報酬率および純額ベースを変更する権利を有しますが、変更は<strong>新規売上のみ</strong>に適用され、確定済みの過去売上を遡って変更することはありません。"
             ]
           },
           {
-            title: "4. 集計期間と新規パートナー優遇ルール",
+            title: "4. 無期限累積とリクエスト制の支払い",
             body: [
-              "集計期間は暦月（UTC 基準で毎月1日〜末日）とし、Apple の財務レポートサイクルと連動します。"
+              "月次の集計期間、最低販売ノルマ、進捗リセットはありません。売上および報酬残高は無期限に累積されます。"
             ],
             list: [
-              "<strong>新規パートナールール：</strong>コード発行時点で当月末までの残り日数が <strong>14日以下</strong>の場合、その初月の日数は翌暦月全体と自動的に合算され、1つの初回集計期間として扱われます。",
-              "各期間の終了後、次期に向けて進捗カウンターはリセットされます。"
+              "支払いは、60日間の保留期間を通過した残高について、登録メールアドレスからの<strong>ご依頼（リクエスト）に応じて</strong>実施されます。"
             ]
           },
           {
             title: "5. 60日間の保留期間と返金",
             body: [
-              "Apple からの入金スケジュールとの同期および App Store 返金への対策として、すべての売上は集計期間終了後 <strong>60暦日間</strong>の保留期間を経ます。"
+              "Apple からの入金スケジュールとの同期および App Store 返金への対策として、すべての売上は購入日から <strong>60暦日間</strong>の保留期間を経ます。"
             ],
             list: [
-              "購入が返金・取消（REFUND / REVOKE）された場合、その売上は自動的に無効となり、最終報酬率および支払額が再計算されます。",
-              "稀に期間確定後に返金やチャージバックが発生した場合は、該当する報酬額が次回以降の残高から差し引かれます。"
+              "購入が返金・取消（REFUND / REVOKE）された場合、その売上は自動的に無効となり、該当する報酬が残高から差し引かれます。",
+              "稀に送金完了後に返金やチャージバックが発生した場合は、該当する報酬額が次回以降の残高から差し引かれます。"
             ]
           },
           {
             title: "6. 支払い方法、最低支払額、手数料",
             list: [
+              "応募時に口座情報は不要です。受取方法と口座情報は、出金をご依頼いただく際に登録メールアドレス経由で合意します。",
               "報酬は、お住まいの国、金額、決済システムの状況に応じて、<strong>銀行振込、Payoneer、PayPal</strong>、または合意したその他の方法で手動送金されます。<strong>暗号資産</strong>での受け取りはメールにて個別にご相談ください。",
-              "プログラム側の最低支払額は <strong>$0</strong> です。実際の最低送金額は国、選択した受取方法、決済プロバイダーの技術的制限により異なります。残高が最低額未満または手数料を下回る場合も失効せず、自動的に翌期へ繰り越されます。",
+              "プログラム側の最低支払額は <strong>$0</strong> です。実際の最低送金額は国、選択した受取方法、決済プロバイダーの技術的制限により異なります。残高が最低額未満または手数料を下回る場合も失効せず、そのまま無期限に保持されます。",
               "<strong>決済プロバイダー手数料、通貨換算手数料、ネットワーク手数料、受取銀行手数料はすべて支払額から差し引かれます。</strong>",
-              "ご利用可能な受取方法や目安となる最低額・手数料を事前に確認したい場合は、開始前または送金前に <strong>nicklimoapps@gmail.com</strong> までお問い合わせください。",
+              "ご利用可能な受取方法や目安となる最低額・手数料は、いつでも <strong>nicklimoapps@gmail.com</strong> までお問い合わせください。",
               "銀行振込や Payoneer など選択した方法によっては、口座情報と一致する<strong>口座名義人の実名（ローマ字）</strong>の提出が必要です（第三者名義口座への送金は不可）。受取情報の正確性についてはパートナーご自身の責任となり、誤った情報への送金は復旧・補償できません。",
-              "アプリの無料プロモアクセスは、受取情報の確認後に開発者の裁量により手動で発行されます。"
+              "30日間の無料プロモアクセスは App Store コードとして開発者の裁量により手動で発行されます。"
             ]
           },
           {
@@ -1714,7 +1761,7 @@
               "<strong>応募メールを送信し、コードの通知を受け取ったメールアドレス</strong>が、本プログラムにおける唯一の公式識別子となります。"
             ],
             list: [
-              "すべての連絡、確認、各種依頼（受取方法・口座情報の相談や変更を含む）は、<strong>この登録メールアドレスからのみ</strong>受け付けます。",
+              "すべての連絡、確認、各種依頼（出金依頼や受取方法・口座情報の相談・変更を含む）は、<strong>この登録メールアドレスからのみ</strong>受け付けます。",
               "他のメールアドレスからの依頼は一切受け付けず、却下されます。",
               "メールアカウントへのアクセス管理はすべてパートナーご自身の責任です。アクセスを失った場合、残高やアカウントの別アドレスへの移行はできません。新しいメールアドレスからの連絡は、別の新規パートナーとしての登録扱いとなります。"
             ]
@@ -1741,20 +1788,24 @@
         faqTitle: "よくある質問",
         faqs: [
           {
-            q: "ユーザーは $6.99 を支払うのに、なぜ純額ベースは $5.00 なのですか？",
-            a: "$6.99 から Apple が各国の消費税・VAT（国により最大20〜25%）および App Store 手数料を差し引くためです。固定の $5.00 ベースにより、全世界でシンプルかつ均一な計算が可能になります。"
+            q: "参加するためにブログや多くのフォロワーは必要ですか？",
+            a: "いいえ。フォロワー数や SNS の条件は一切ありません。友人、同級生、同僚、グループチャット、小さな SNS アカウントなどで気軽に紹介していただけます。"
+          },
+          {
+            q: "ユーザーは $6.99 / $13.99 を支払うのに、なぜ純額ベースは $5.00 / $10.00 なのですか？",
+            a: "$6.99 や $13.99 から Apple が各国の消費税・VAT（国により最大20〜25%）および App Store 手数料を差し引くためです。固定ベースにより、全世界でシンプルかつ均一な計算が可能になります。"
           },
           {
             q: "専用ダッシュボードにログイン ID やパスワードは必要ですか？",
             a: "いいえ。ログイン不要の長い非公開リンクをお送りします。リンクは厳重に保管してください。"
           },
           {
-            q: "報酬の送金先はどこで確認できますか？",
-            a: "受取方法および口座情報は登録メールアドレス経由で合意されます。セキュリティのため、専用ダッシュボードには完全な口座情報は表示されず、登録メールアドレスと合意済みの受取方法（または末尾の一部）のみが表示されます。"
+            q: "口座情報や受取方法はいつ伝えればよいですか？",
+            a: "出金を依頼されるタイミングのみで構いません。受取方法と口座情報は登録メールアドレス経由で合意されます。セキュリティのため、完全な口座情報は専用ダッシュボードには表示されません。"
           },
           {
-            q: "初回支払いはいつになりますか？",
-            a: "集計月の終了から60日後、支払可能残高が選択した受取方法の手数料および技術的最低額を上回った時点で送金されます。"
+            q: "初回出金はいつ依頼できますか？",
+            a: "各売上の購入日から60暦日が経過すると出金可能残高に移行します。残高が選択した受取方法の手数料および技術的最低額を上回っていれば、登録メールアドレスからいつでも出金を依頼できます。"
           },
           {
             q: "受取方法や口座情報を変更できますか？",
@@ -1766,17 +1817,17 @@
           }
         ],
         applyTitle: "応募方法",
-        applyIntro: "<strong>nicklimoapps@gmail.com</strong> 宛に自由形式で以下をご記載のうえ送信してください。",
+        applyIntro: "<strong>nicklimoapps@gmail.com</strong> 宛に自由形式で簡単なメールをお送りください（開始時の口座情報は不要です）。",
         applySteps: [
-          "ご本人の実名（銀行振込・Payoneer の場合はローマ字表記）",
-          "ご希望の受取方法（銀行振込、Payoneer、PayPal など）および口座情報（暗号資産での受取を相談したい場合はその旨）",
-          "同意の記載：「Ryomi パートナープログラム規約を読み、同意します。」"
+          "アカウントの永続的な識別子として使用するメールアドレスから送信する",
+          "同意の記載を含める：「Ryomi パートナープログラム規約を読み、同意します。」",
+          "返信にて、専用パートナーコード（30% オフ）、非公開の統計リンク、透かしなしの無料プロモアクセス（30日間）を受け取る"
         ],
         applyMailBtn: "応募メールを作成する",
         copyLabel: "コピー",
         copiedLabel: "コピー済み",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "こんにちは。\n\nRyomi パートナープログラムへの参加を希望します。\n\n1. お名前（ローマ字）：\n2. ご希望の受取方法（銀行振込 / Payoneer / PayPal / 暗号資産を相談）と口座情報：\n3. Ryomi パートナープログラム規約を読み、同意します。\n",
+        mailBody: "こんにちは。\n\nRyomi パートナープログラムへの参加を希望します。\n\nRyomi パートナープログラム規約を読み、同意します。\n",
         footerCopy: "© Ryomi. All rights reserved."
       },
 
@@ -1787,21 +1838,22 @@
         heroAppStoreBtn: "App Store에서 Ryomi 다운로드",
         howTitle: "진행 방식",
         howParagraphs: [
-          "<strong>nicklimoapps@gmail.com</strong>으로 자유 형식의 신청 이메일을 보내주세요. 원하시는 정산 수단(은행 송금, Payoneer, PayPal 등), 실제 수취인 정보(실명 및 계좌 정보), 그리고 프로그램 규정 동의 여부를 기재해 주세요.",
+          "프로그램 약관에 동의한다는 내용과 함께 <strong>nicklimoapps@gmail.com</strong>으로 자유 형식의 이메일을 보내주세요. 시작할 때 블로그, 팔로워 수, 정산 계좌 정보는 필요하지 않습니다.",
           { highlight: true, html: "이 이메일 주소는 귀하를 식별하는 유일한 수단으로 사용됩니다." },
-          "파트너 프로그램은 앱 시연 및 홍보를 위해 <strong>워터마크 없는 무료 프로모션 액세스</strong>를 제공합니다. 프로모션 액세스를 발급받고 정산을 연동하려면 선택한 정산 수단과 실제 수취인 정보(실명 및 계좌 정보)를 제출해야 합니다. <strong>무료 액세스는 해당 정보의 진위와 정확성을 확인한 후에만 제공됩니다.</strong>",
-          "<strong>암호화폐</strong> 정산을 원하시는 경우, 가능 여부 및 프로모션 액세스 제공 조건은 이메일을 통해 개별 협의합니다.",
-          "답장 이메일로 홍보에 사용할 고유 파트너 프로모션 코드를 보내드립니다. 이 파트너 코드는 <strong>“Pick Any 3 Animations”</strong> 팩에 <strong>30% 할인</strong>을 제공합니다(두 개의 팩 슬롯 모두 적용).",
-          "파트너 코드 홍보 방식은 자유롭게 선택할 수 있습니다. 게시물, 릴스, 쇼츠, 지인 추천 등 어떤 방식이든 가능합니다.",
-          "코드와 함께 파트너 코드 실적을 실시간으로 확인할 수 있는 전용 비공개 링크가 제공됩니다. 웹 브라우저에서 코드 사용 횟수, 구매 국가, 환불 내역, 예상 수익, 고유 구매 번호(Apple 거래 ID 끝자리), 정산 내역을 온라인으로 확인할 수 있습니다.",
-          "모든 거래는 Apple 시스템을 통해 검증되어 서버에 기록됩니다. 허위 구매를 시도하지 마세요 — 위조된 요청은 자동으로 거부되며, 모든 환불 역시 시스템에 반영되어 정산에서 자동 차감됩니다."
+          "답장 이메일로 고유 파트너 프로모션 코드, 실시간 통계 전용 비공개 링크, 그리고 앱 시연을 위한 <strong>워터마크 없는 30일 무료 프로모션 액세스</strong>를 보내드립니다.",
+          "파트너 코드를 사용하면 구매자는 <strong>Pick Any 3 Animations</strong>($9.99 → $6.99) 및 <strong>Everything Forever</strong>($19.99 → $13.99)에서 <strong>30% 할인</strong>을 받으며, 귀하는 모든 판매에 대해 고정 <strong>30% 수수료</strong>를 받습니다.",
+          "홍보 방식은 자유입니다. 친구, 동기, 직장 동료에게 화면을 직접 보여주거나 단체 채팅방, 릴스, 쇼츠 등 어떤 방식으로든 공유할 수 있습니다.",
+          "전용 비공개 링크를 통해 웹 브라우저에서 코드 사용 횟수, 구매 국가, 환불 내역, 예상 수익, 고유 구매 번호(Apple 거래 ID 끝자리), 정산 내역을 실시간으로 확인할 수 있습니다.",
+          "모든 거래는 Apple 시스템을 통해 검증되어 서버에 기록됩니다. 출금 가능한 수익을 정산받고 싶을 때 등록된 이메일로 연락해 정산 수단과 계좌 정보를 협의하시면 됩니다."
         ],
-        tiersTitle: "수수료 구간",
-        tiersIntro: "수수료는 파트너 코드로 판매된 Pick 3 팩 1건당 고정 순매출 기준 <strong>$5.00 USD</strong>로 계산됩니다(App Store 수수료, 국가별 부가가치세/세금, 환율 변동을 반영하여 항상 단순하고 예측 가능하게 정산됩니다).",
-        thVolume: "기간별 순매출",
-        thRate: "적용 비율",
-        tiersNotes: [
-          "<strong>구간 상승 방식:</strong> 달성한 비율은 해당 기간의 전체 순매출에 적용됩니다. 기간 중 또는 60일 보류 기간 중 환불이 발생해 매출이 기준 아래로 내려가면 실제 매출에 따라 비율이 자동으로 재계산됩니다.",
+        commissionTitle: "고정 30% 수수료",
+        commissionIntro: "수수료는 판매 1건당 고정 순매출 기준의 <strong>30% 고정</strong>으로 계산됩니다(App Store 수수료, 국가별 부가가치세/세금, 환율 변동을 반영하여 항상 단순하고 예측 가능하게 정산됩니다).",
+        thProduct: "대상 상품",
+        thPrice: "가격 (-30%)",
+        thBase: "순매출 기준",
+        thPayout: "수익 (30%)",
+        commissionNotes: [
+          "<strong>기한 없음 · 초기화 없음:</strong> 월별 목표나 초기화가 없습니다. 몇 주, 몇 달, 1년에 걸쳐 본인의 속도로 무기한 누적할 수 있습니다.",
           "<strong>대형 크리에이터 및 에이전시:</strong> 대규모 팔로워를 보유하고 높은 판매량을 계획 중이라면 <strong>nicklimoapps@gmail.com</strong>으로 문의해 별도 조건을 협의할 수 있습니다."
         ],
         termsTitle: "공식 파트너 프로그램 약관",
@@ -1810,7 +1862,7 @@
           {
             title: "1. 정산 대상 구매",
             body: [
-              "수수료는 파트너 코드가 적용된 “Pick Any 3 Animations” 팩의 유료 구매(두 슬롯 모두 해당)에 <strong>한해서만</strong> 지급됩니다. 개별 애니메이션, “Unlock All Forever”, 30일 이용권은 프로그램 대상에서 제외됩니다."
+              "수수료는 파트너 코드가 적용된 “Pick Any 3 Animations”(두 슬롯 모두 해당) 및 “Everything Forever”의 유료 구매에 <strong>한해서만</strong> 지급됩니다. 개별 애니메이션과 30일 이용권은 프로그램 대상에서 제외됩니다."
             ]
           },
           {
@@ -1822,38 +1874,38 @@
           {
             title: "3. 고정 순매출 기준 및 가격 변경",
             body: [
-              "정산은 판매 1건당 고정 순매출 기준(현재 <strong>$5.00 USD</strong>)을 바탕으로 USD로 계산됩니다. 개발자는 App Store 가격과 순매출 기준을 변경할 수 있으며, 변경 사항은 <strong>신규 판매에만 적용</strong>되고 이미 기록된 과거 판매에는 소급 적용되지 않습니다."
+              "수수료는 판매 1건당 고정 순매출 기준(현재 “Pick Any 3 Animations” <strong>$5.00 USD</strong>, “Everything Forever” <strong>$10.00 USD</strong>)의 <strong>30% 고정</strong>으로 USD 계산됩니다. 개발자는 App Store 가격, 수수료율 및 순매출 기준을 변경할 수 있으며, 변경 사항은 <strong>신규 판매에만 적용</strong>되고 이미 기록된 과거 판매에는 소급 적용되지 않습니다."
             ]
           },
           {
-            title: "4. 정산 기간 및 신규 파트너 규정",
+            title: "4. 무기한 누적 및 요청 시 정산",
             body: [
-              "정산 기간은 달력 월 기준(UTC 1일~말일)이며 Apple 재무 보고 일정과 연동됩니다."
+              "월별 정산 기간, 최소 판매 할당량 또는 초기화가 없습니다. 판매 실적과 잔액은 기한 없이 누적됩니다."
             ],
             list: [
-              "<strong>신규 파트너 규정:</strong> 코드 생성 시점 기준으로 당월 말까지 <strong>14일 이하</strong>가 남은 경우, 해당 잔여 일수는 다음 달 전체와 자동으로 합산되어 하나의 첫 정산 기간으로 집계됩니다.",
-              "기간이 종료되면 다음 기간을 위해 진행도 카운터가 초기화됩니다."
+              "정산은 60일 보류 기간을 통과한 잔액에 대해 등록된 이메일 주소로 <strong>출금을 요청하실 때</strong> 진행됩니다."
             ]
           },
           {
             title: "5. 60일 보류 기간 및 환불",
             body: [
-              "모든 판매는 Apple 정산 일정 동기화 및 App Store 환불 방지를 위해 정산 기간 종료 후 <strong>60일(달력 기준)</strong>의 필수 보류 기간을 거칩니다."
+              "모든 판매는 Apple 정산 일정 동기화 및 App Store 환불 방지를 위해 구매일로부터 <strong>60일(달력 기준)</strong>의 필수 보류 기간을 거칩니다."
             ],
             list: [
-              "구매가 환불 또는 취소(REFUND / REVOKE)되면 해당 판매는 자동 무효 처리되며 최종 수수료율과 지급액이 재계산됩니다.",
-              "드물게 기간 마감 이후 환불이나 카드사 지불 거절이 발생할 경우 해당 수수료는 향후 잔액에서 차감됩니다."
+              "구매가 환불 또는 취소(REFUND / REVOKE)되면 해당 판매는 자동 무효 처리되며 해당 수수료가 잔액에서 차감됩니다.",
+              "드물게 정산 송금 이후 환불이나 카드사 지불 거절이 발생할 경우 해당 수수료는 향후 잔액에서 차감됩니다."
             ]
           },
           {
             title: "6. 정산 수단, 최소 기준 및 수수료",
             list: [
+              "가입 시 계좌 정보는 필요하지 않습니다. 정산 수단과 수취인 정보는 출금을 요청할 때 등록된 이메일을 통해 협의합니다.",
               "정산금은 국가, 금액 및 결제 시스템 지원 여부에 따라 <strong>은행 송금, Payoneer, PayPal</strong> 또는 협의된 기타 수단으로 수동 송금됩니다. <strong>암호화폐</strong> 정산은 이메일을 통해 개별 협의합니다.",
-              "프로그램 자체 최소 지급 기준은 <strong>$0</strong>입니다. 실제 최소 송금액은 국가, 선택한 정산 수단 및 결제 제공업체의 기술적 제한에 따라 달라집니다. 잔액이 최소 기준이나 수수료 미만인 경우에도 소멸되지 않으며 다음 기간으로 자동 이월됩니다.",
+              "프로그램 자체 최소 지급 기준은 <strong>$0</strong>입니다. 실제 최소 송금액은 국가, 선택한 정산 수단 및 결제 제공업체의 기술적 제한에 따라 달라집니다. 잔액이 최소 기준이나 수수료 미만인 경우에도 절대 소멸되지 않고 그대로 유지됩니다.",
               "<strong>결제 제공업체 수수료, 환전 수수료, 네트워크 수수료 및 수취 은행 수수료는 모두 지급액에서 차감됩니다.</strong>",
-              "거주 국가에서 이용 가능한 정산 수단, 예상 최소 금액 및 수수료를 미리 확인하려면 시작 전 또는 정산 전에 <strong>nicklimoapps@gmail.com</strong>으로 문의해 주세요.",
+              "이용 가능한 정산 수단, 예상 최소 금액 및 수수료는 언제든 <strong>nicklimoapps@gmail.com</strong>으로 문의해 확인하실 수 있습니다.",
               "선택한 수단(은행 송금, Payoneer 등)에 따라 결제 서비스는 계좌 정보와 일치하는 <strong>예금주 영문 실명</strong>을 요구합니다(이 경우 제3자 계좌 송금은 불가). 제공한 정보의 정확성에 대한 책임은 전적으로 파트너에게 있으며, 잘못된 정보로 송금된 금액은 복구되거나 보상되지 않습니다.",
-              "앱 무료 프로모션 액세스는 정산 정보 확인 후 개발자의 재량에 따라 수동으로 발급됩니다."
+              "30일 무료 프로모션 액세스는 App Store 코드를 통해 개발자의 재량에 따라 수동으로 발급됩니다."
             ]
           },
           {
@@ -1863,7 +1915,7 @@
               "<strong>신청서를 보내고 코드를 발급받은 이메일 주소</strong>가 본 프로그램에서 귀하의 유일한 공식 식별자입니다."
             ],
             list: [
-              "모든 연락, 확인 및 요청(정산 수단 및 계좌 정보 협의·변경 포함)은 <strong>반드시 이 등록 이메일 주소로만</strong> 접수됩니다.",
+              "모든 연락, 확인 및 요청(출금 요청, 정산 수단 및 계좌 정보 협의·변경 포함)은 <strong>반드시 이 등록 이메일 주소로만</strong> 접수됩니다.",
               "다른 이메일 주소로 보낸 요청은 처리되지 않으며 거절됩니다.",
               "이메일 계정 접근 권한 관리는 전적으로 파트너 본인의 책임입니다. 이메일 접근 권한을 잃은 경우 다른 주소로 잔액이나 계정을 이전할 수 없으며, 새 이메일로 연락 시 별도의 신규 파트너 등록으로 간주됩니다."
             ]
@@ -1890,20 +1942,24 @@
         faqTitle: "자주 묻는 질문",
         faqs: [
           {
-            q: "사용자는 $6.99를 결제하는데 왜 순매출 기준이 $5.00인가요?",
-            a: "$6.99에서 Apple이 국가별 부가가치세/세금(최대 20~25%)과 App Store 수수료를 공제하기 때문입니다. 고정 $5.00 기준을 통해 전 세계 모든 국가에 단순하고 일관된 계산을 적용합니다."
+            q: "참여하려면 블로그나 많은 팔로워가 필요한가요?",
+            a: "아니요. 팔로워 수나 SNS 조건은 전혀 없습니다. 친구, 동기, 직장 동료, 단체 채팅방 또는 작은 소셜 계정에 편하게 추천하실 수 있습니다."
+          },
+          {
+            q: "사용자는 $6.99 / $13.99를 결제하는데 왜 순매출 기준이 $5.00 / $10.00인가요?",
+            a: "$6.99 또는 $13.99에서 Apple이 국가별 부가가치세/세금(최대 20~25%)과 App Store 수수료를 공제하기 때문입니다. 고정 기준을 통해 전 세계 모든 국가에 단순하고 일관된 계산을 적용합니다."
           },
           {
             q: "개인 대시보드에 로그인 아이디와 비밀번호가 필요한가요?",
             a: "아니요. 별도 로그인 없이 접속할 수 있는 긴 비공개 링크가 제공됩니다. 링크를 안전하게 보관하세요."
           },
           {
-            q: "정산금이 어디로 입금되는지 어디서 확인할 수 있나요?",
-            a: "정산 수단과 계좌 정보는 등록된 이메일로 협의됩니다. 보안을 위해 개인 대시보드에는 전체 계좌 정보가 공개되지 않으며, 등록 이메일과 협의된 정산 수단(또는 일부 마스킹된 끝자리)만 표시됩니다."
+            q: "정산 계좌 정보는 언제 제출하면 되나요?",
+            a: "출금을 요청하실 때만 알려주시면 됩니다. 정산 수단과 계좌 정보는 등록된 이메일로 협의되며, 보안을 위해 전체 계좌 정보는 개인 대시보드에 표시되지 않습니다."
           },
           {
-            q: "첫 정산은 언제 받게 되나요?",
-            a: "정산 월 종료 후 60일이 지나고, 지급 가능 잔액이 선택한 정산 수단의 수수료 및 기술적 최소 송금액을 넘으면 지급됩니다."
+            q: "첫 정산은 언제 요청할 수 있나요?",
+            a: "각 판매의 구매일로부터 60일(달력 기준)이 지나면 해당 수수료가 출금 가능 잔액으로 전환됩니다. 잔액이 선택한 정산 수단의 수수료 및 기술적 최소 송금액을 넘으면 등록된 이메일로 언제든 출금을 요청할 수 있습니다."
           },
           {
             q: "정산 수단이나 계좌 정보를 변경할 수 있나요?",
@@ -1915,17 +1971,17 @@
           }
         ],
         applyTitle: "지원 방법",
-        applyIntro: "<strong>nicklimoapps@gmail.com</strong>으로 자유 형식의 이메일을 보내 아래 내용을 포함해 주세요.",
+        applyIntro: "<strong>nicklimoapps@gmail.com</strong>으로 간단한 자유 형식 이메일을 보내주세요 — 시작 시 계좌 정보는 필요하지 않습니다.",
         applySteps: [
-          "실명 (은행 송금 또는 Payoneer 이용 시 영문 표기)",
-          "선호하는 정산 수단(은행 송금, Payoneer, PayPal 등) 및 계좌 정보 — 또는 암호화폐 정산 협의 요청",
-          "동의 문구: “Ryomi 파트너 프로그램 약관을 읽고 이에 동의합니다.”"
+          "계정의 영구 식별자로 사용할 이메일 주소에서 작성해 주세요",
+          "동의 문구를 포함해 주세요: “Ryomi 파트너 프로그램 약관을 읽고 이에 동의합니다.”",
+          "답장으로 고유 파트너 코드(30% 할인), 비공개 통계 링크, 워터마크 없는 30일 무료 프로모션 액세스를 받으세요"
         ],
         applyMailBtn: "신청 이메일 보내기",
         copyLabel: "복사",
         copiedLabel: "복사됨",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "안녕하세요,\n\nRyomi 파트너 프로그램에 참여하고 싶습니다.\n\n1. 실명(영문): \n2. 선호 정산 수단(은행 송금 / Payoneer / PayPal / 암호화폐 협의) 및 계좌 정보: \n3. Ryomi 파트너 프로그램 약관을 읽고 이에 동의합니다.\n",
+        mailBody: "안녕하세요,\n\nRyomi 파트너 프로그램에 참여하고 싶습니다.\n\nRyomi 파트너 프로그램 약관을 읽고 이에 동의합니다.\n",
         footerCopy: "© Ryomi. All rights reserved."
       },
 
@@ -1936,21 +1992,22 @@
         heroAppStoreBtn: "在 App Store 下载 Ryomi",
         howTitle: "运作方式",
         howParagraphs: [
-          "请以自由格式发送申请邮件至 <strong>nicklimoapps@gmail.com</strong>。邮件中请注明您选择的结算方式（银行转账、Payoneer、PayPal 等）、真实收款人信息（姓名及账户信息），并确认您接受本计划规则。",
+          "请以自由格式发送申请邮件至 <strong>nicklimoapps@gmail.com</strong>，确认您接受本计划条款即可。开始参与无需博客、粉丝数量或收款账户信息。",
           { highlight: true, html: "此电子邮箱地址将作为识别您身份的唯一凭证。" },
-          "合作伙伴计划提供<strong>无水印的 Ryomi 免费推广体验权限</strong>，方便您展示和推广应用。为获取推广权限并开通结算，您需提供所选结算方式及真实的收款人姓名与账户信息。<strong>免费推广权限仅在核验所提供收款信息的真实性与准确性后发放。</strong>",
-          "如您希望通过<strong>加密货币</strong>结算，相关方式及免费推广权限的发放条件将通过邮件单独沟通确认。",
-          "我们会在回复邮件中发送您专属的合作伙伴优惠码用于推广。使用该优惠码购买 <strong>“Pick Any 3 Animations”</strong> 组合包可享受 <strong>7折（立减30%）</strong>优惠（适用于两个组合包名额）。",
-          "推广方式完全由您自主决定：图文帖子、Reels、Shorts、推荐给朋友或任何其他方式均可。",
-          "随优惠码一同发送的还有一个专属私密链接，您可在浏览器中实时在线查看优惠码的使用次数、买家国家/地区、退款记录、预计收益、唯一购买编号（Apple 交易 ID 后几位数字）以及历史结算记录。",
-          "所有交易均通过 Apple 系统验证并记录在服务器上。请勿尝试刷单或伪造购买——伪造请求会被系统自动拦截，所有退款也会同步记录并自动从结算中扣除。"
+          "我们会在回复邮件中发送您的专属合作优惠码、实时数据统计私密链接，以及用于展示推广的<strong>无水印 Ryomi 30 天免费推广体验权限</strong>。",
+          "使用您的合作优惠码，买家购买 <strong>Pick Any 3 Animations</strong>（$9.99 → $6.99）和 <strong>Everything Forever</strong>（$19.99 → $13.99）均可享受 <strong>7折（立减 30%）</strong>优惠，您将从每笔销售中获得固定 <strong>30% 佣金</strong>。",
+          "推广方式完全由您自主决定：直接向朋友、同学或同事展示屏幕，在群聊中分享，发布 Reels 或 Shorts，或任何其他方式均可。",
+          "通过专属私密链接，您可在浏览器中实时在线查看优惠码的使用次数、买家国家/地区、退款记录、预计收益、唯一购买编号（Apple 交易 ID 后几位数字）以及历史结算记录。",
+          "所有交易均通过 Apple 系统验证并记录在服务器上。当您准备提取可用收益时，只需通过注册邮箱联系我们，协商确定结算方式及收款信息即可。"
         ],
-        tiersTitle: "分成比例",
-        tiersIntro: "佣金按每份通过合作优惠码售出的 Pick 3 组合包固定净基数 <strong>$5.00 USD</strong> 计算（该基数已综合考虑 App Store 抽成、各国增值税/税费及汇率波动，确保结算始终清晰可预期）。",
-        thVolume: "周期净销售额",
-        thRate: "您的分成比例",
-        tiersNotes: [
-          "<strong>阶梯升级规则：</strong>达到的分成比例适用于您当期全部净销售额。如在周期内或 60 天冻结期内发生退款导致销售额回落至门槛以下，系统将按实际销售额自动重新计算比例。",
+        commissionTitle: "固定 30% 分成",
+        commissionIntro: "您的佣金为每笔销售固定净基数的固定 <strong>30%</strong>（该基数已综合考虑 App Store 抽成、各国增值税/税费及汇率波动，确保结算始终清晰可预期）。",
+        thProduct: "适用购买项目",
+        thPrice: "优惠价 (-30%)",
+        thBase: "净基数",
+        thPayout: "您的 30%",
+        commissionNotes: [
+          "<strong>无期限、不清零：</strong>没有月度考核或重置，您的销售与余额将永久累计，可按自己的节奏跨周、跨月或跨年持续赚取。",
           "<strong>大型创作者与机构：</strong>如果您拥有较大粉丝规模并计划带来较高转化量，欢迎发邮件至 <strong>nicklimoapps@gmail.com</strong> 洽谈定制合作方案。"
         ],
         termsTitle: "合作伙伴计划官方条款",
@@ -1959,7 +2016,7 @@
           {
             title: "1. 适用购买项目",
             body: [
-              "佣金<strong>仅</strong>针对使用合作优惠码付费购买的 “Pick Any 3 Animations” 组合包（两个名额均适用）。单个动画、 “Unlock All Forever” 以及 30 天通行证不参与合作伙伴分成。"
+              "佣金<strong>仅</strong>针对使用合作优惠码付费购买的 “Pick Any 3 Animations”（两个名额均适用）和 “Everything Forever”。单个动画及 30 天通行证不参与合作伙伴分成。"
             ]
           },
           {
@@ -1971,38 +2028,38 @@
           {
             title: "3. 固定净基数与价格调整",
             body: [
-              "佣金以 USD 计价，按每笔销售固定净基数（当前为 <strong>$5.00 USD</strong>）核算，用以覆盖 Apple 抽成、地区税费/增值税及汇率差异。开发者有权调整 App Store 售价及净基数，任何调整<strong>仅适用于新产生的销售</strong>，绝不追溯修改已记录的历史订单。"
+              "佣金以 USD 计价，按每笔销售固定净基数（当前 “Pick Any 3 Animations” 为 <strong>$5.00 USD</strong>，“Everything Forever” 为 <strong>$10.00 USD</strong>）的固定 <strong>30%</strong> 核算，用以覆盖 Apple 抽成、地区税费/增值税及汇率差异。开发者有权调整 App Store 售价、分成比例及净基数，任何调整<strong>仅适用于新产生的销售</strong>，绝不追溯修改已记录的历史订单。"
             ]
           },
           {
-            title: "4. 结算周期与新伙伴规则",
+            title: "4. 永久累计与按需结算",
             body: [
-              "结算周期按自然月计算（UTC 每月 1 日至月末最后一天），并与 Apple 财务结算周期对齐。"
+              "本计划不设自然月考核周期、最低销量门槛或进度清零。您的销售与收益将永久累计。"
             ],
             list: [
-              "<strong>新伙伴规则：</strong>若您的优惠码创建时距离当月末剩余 <strong>14 天或更少</strong>，首月剩余天数将自动与下一个完整自然月合并，作为一个共同的首个结算周期。",
-              "每个周期结束后，下一周期的阶梯进度将重新归零计算。"
+              "所有已通过 60 天冻结期的余额，均由您通过注册邮箱<strong>主动申请结算</strong>后为您打款。"
             ]
           },
           {
             title: "5. 60 天冻结期与退款处理",
             body: [
-              "所有销售在结算周期结束后均需经过 <strong>60 个自然日</strong>的强制冻结期，以同步 Apple 回款并防范 App Store 退款风险。"
+              "每笔销售自购买之日起均需经过 <strong>60 个自然日</strong>的强制冻结期，以同步 Apple 回款并防范 App Store 退款风险。"
             ],
             list: [
-              "若发生退款或撤销（REFUND / REVOKE），对应订单将自动作废，您的最终分成比例及应结金额将重新计算。",
-              "在极少数情况下，若周期关闭后出现退款或银行拒付，相应佣金将从您后续余额中扣除。"
+              "若发生退款或撤销（REFUND / REVOKE），对应订单将自动作废，其对应佣金将从余额中扣除。",
+              "在极少数情况下，若打款完成后出现退款或银行拒付，相应佣金将从您后续余额中扣除。"
             ]
           },
           {
             title: "6. 结算方式、起付门槛与手续费",
             list: [
+              "申请加入时无需提供收款信息；结算方式与收款账户仅在您申请提现时通过注册邮箱协商确认。",
               "结算款项由开发者通过可用方式手动支付——包括<strong>银行转账、Payoneer、PayPal</strong>或双方协商的其他方式，具体取决于您的国家/地区、金额及支付系统支持情况。<strong>加密货币</strong>结算通过邮件单独协商。",
-              "本计划自身起付门槛为 <strong>$0</strong>。实际最低打款金额取决于您所在国家/地区、所选方式及支付服务商的技术限制。若累计余额低于该门槛或不足以覆盖转账手续费，余额不会作废，将自动滚存至下一周期。",
+              "本计划自身起付门槛为 <strong>$0</strong>。实际最低打款金额取决于您所在国家/地区、所选方式及支付服务商的技术限制。若累计余额低于该门槛或不足以覆盖转账手续费，余额永不作废，将继续保留在您的账户中。",
               "<strong>所有支付服务商手续费、货币兑换费、网络手续费或收款银行费用均从结算金额中扣除。</strong>",
-              "如需提前确认您所在地区的可用结算方式、参考最低金额及手续费，请在开始推广前或打款前发邮件至 <strong>nicklimoapps@gmail.com</strong> 咨询。",
+              "如需了解您所在地区的可用结算方式、参考最低金额及手续费，欢迎随时发邮件至 <strong>nicklimoapps@gmail.com</strong> 咨询。",
               "根据所选方式（例如银行转账或 Payoneer），支付服务商要求提供与账户一致的<strong>账户持有人真实拉丁字母姓名</strong>（此类方式不支持转账至第三方账户）。您须对所提供信息的准确性负全部责任——因信息有误导致的错付资金无法找回，亦不予补发。",
-              "免费推广体验权限在核验收款信息后由开发者手动发放，并保留最终决定权。"
+              "30 天免费推广体验权限由开发者通过 App Store 兑换码手动发放，并保留最终决定权。"
             ]
           },
           {
@@ -2012,7 +2069,7 @@
               "<strong>您提交申请并接收优惠码的电子邮箱地址</strong>是您在本计划中的唯一官方身份标识。"
             ],
             list: [
-              "所有沟通、确认及任何变更请求（包括协商或更换结算方式及收款信息）<strong>仅接受来自该注册邮箱的邮件</strong>。",
+              "所有沟通、确认及任何请求（包括提现申请以及协商或更换结算方式与收款信息）<strong>仅接受来自该注册邮箱的邮件</strong>。",
               "来自任何其他邮箱的请求均不予受理并直接拒绝。",
               "保管邮箱访问权限完全由您自行负责。若丢失邮箱权限，无法将余额或账户转移至其他邮箱；使用新邮箱联系将视为新注册的独立合作伙伴。"
             ]
@@ -2039,20 +2096,24 @@
         faqTitle: "常见问题",
         faqs: [
           {
-            q: "用户支付 $6.99，为什么净基数是 $5.00？",
-            a: "用户支付的 $6.99 中，Apple 会扣除当地增值税/销售税（视国家/地区最高达 20–25%）以及 App Store 抽成。固定 $5.00 净基数让全球各地区的计算都简单统一。"
+            q: "参加计划需要有博客或大量粉丝吗？",
+            a: "不需要。对粉丝数或社交媒体账号没有任何要求。您可以直接推荐给朋友、同学、同事，在群聊中分享，或发布在任何小型社交账号上。"
+          },
+          {
+            q: "用户支付 $6.99 / $13.99，为什么净基数是 $5.00 / $10.00？",
+            a: "用户支付的 $6.99 或 $13.99 中，Apple 会扣除当地增值税/销售税（视国家/地区最高达 20–25%）以及 App Store 抽成。固定净基数让全球各地区的计算都简单统一。"
           },
           {
             q: "查看个人数据看板需要账号和密码吗？",
             a: "不需要。您会收到一条免登录的专属长链接，请妥善保管，切勿泄露。"
           },
           {
-            q: "在哪里可以核对我的收款信息？",
-            a: "结算方式与收款信息通过您绑定的注册邮箱协商确认。为保护隐私安全，个人看板不会展示完整账户信息，仅显示您的注册邮箱及已确认的结算方式（或隐藏后的末位字符）。"
+            q: "什么时候需要提供收款信息？",
+            a: "仅在您准备申请提现时提供即可。结算方式与收款信息通过您绑定的注册邮箱协商确认。为保护隐私安全，个人看板绝不会展示完整账户信息。"
           },
           {
-            q: "什么时候能收到第一笔结算？",
-            a: "在您的结算月结束 60 天后，只要可结算余额足以覆盖所选结算方式的手续费及技术最低转账额，就会为您打款。"
+            q: "什么时候可以申请第一笔结算？",
+            a: "每笔销售在购买满 60 个自然日后即转入可提现余额。只要可提现余额足以覆盖所选结算方式的手续费及技术最低转账额，您可随时通过注册邮箱申请提现。"
           },
           {
             q: "可以更换结算方式或收款信息吗？",
@@ -2064,17 +2125,17 @@
           }
         ],
         applyTitle: "如何申请",
-        applyIntro: "请以自由格式发邮件至 <strong>nicklimoapps@gmail.com</strong>，并注明以下信息：",
+        applyIntro: "请以自由格式发一封简短邮件至 <strong>nicklimoapps@gmail.com</strong> — 开始参与无需提供收款信息：",
         applySteps: [
-          "您的真实姓名（银行转账或 Payoneer 请填写拼音/拉丁字母）",
-          "首选结算方式（银行转账、Payoneer、PayPal 等）及账户信息——或注明您希望沟通加密货币结算",
-          "确认声明：“我已阅读并接受 Ryomi 合作伙伴计划条款。”"
+          "使用您希望作为永久账户标识的电子邮箱发送邮件",
+          "注明确认声明：“我已阅读并接受 Ryomi 合作伙伴计划条款。”",
+          "在回复邮件中获取您的专属合作优惠码（7折优惠）、私密统计链接，以及无水印的 Ryomi 30 天免费推广体验权限"
         ],
         applyMailBtn: "发送申请邮件",
         copyLabel: "复制",
         copiedLabel: "已复制",
         mailSubject: "Ryomi Partner Program Application",
-        mailBody: "您好，\n\n我希望加入 Ryomi 合作伙伴计划。\n\n1. 真实姓名（拼音/英文）：\n2. 首选结算方式（银行转账 / Payoneer / PayPal / 沟通加密货币）及账户信息：\n3. 我已阅读并接受 Ryomi 合作伙伴计划条款。\n",
+        mailBody: "您好，\n\n我希望加入 Ryomi 合作伙伴计划。\n\n我已阅读并接受 Ryomi 合作伙伴计划条款。\n",
         footerCopy: "© Ryomi. 保留所有权利。"
       }
     };
@@ -2119,11 +2180,13 @@
         return `<p>${item}</p>`;
       }).join("");
 
-      document.getElementById("tiersTitle").textContent = t.tiersTitle;
-      document.getElementById("tiersIntro").innerHTML = t.tiersIntro;
-      document.getElementById("thVolume").textContent = t.thVolume;
-      document.getElementById("thRate").textContent = t.thRate;
-      document.getElementById("tiersNotes").innerHTML = t.tiersNotes.map(n => `<li>${n}</li>`).join("");
+      document.getElementById("commissionTitle").textContent = t.commissionTitle;
+      document.getElementById("commissionIntro").innerHTML = t.commissionIntro;
+      document.getElementById("thProduct").textContent = t.thProduct;
+      document.getElementById("thPrice").textContent = t.thPrice;
+      document.getElementById("thBase").textContent = t.thBase;
+      document.getElementById("thPayout").textContent = t.thPayout;
+      document.getElementById("commissionNotes").innerHTML = t.commissionNotes.map(n => `<li>${n}</li>`).join("");
 
       document.getElementById("termsTitle").textContent = t.termsTitle;
       document.getElementById("termsIntro").textContent = t.termsIntro;
